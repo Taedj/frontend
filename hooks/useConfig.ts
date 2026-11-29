@@ -15,6 +15,7 @@ export interface Config {
   address: string;
   home_background_image: string;
   profile_image: string;
+  cv_pdf_url: string;
 }
 
 const useConfig = () => {
