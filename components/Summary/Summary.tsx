@@ -6,6 +6,7 @@ import Skills from "./Skills";
 import SummaryBox from "./SummaryBox";
 import useEducations from "../../hooks/useEducations";
 import useExperiences from "../../hooks/useExperiences";
+import useConfig from "../../hooks/useConfig";
 
 interface EducationItem {
   title: string;
@@ -27,6 +28,9 @@ const formatYear = (item: EducationItem) => {
 const Summary = () => {
   const { data: educations } = useEducations();
   const { data: experiences } = useExperiences();
+  const { data: config } = useConfig();
+
+  const cvUrl = config?.cv_pdf_url || "https://drive.google.com/file/d/10VLnaJYqIIAWewj0FjhsW7pirz07s2Hj/view?usp=sharing";
 
   return (
     <section id="Resume" className="bg-bg-dark text-white py-24 px-6">
@@ -82,7 +86,7 @@ const Summary = () => {
 
         {/* Download CV */}
         <div className="flex justify-center mt-16">
-          <a href="https://drive.google.com/file/d/10VLnaJYqIIAWewj0FjhsW7pirz07s2Hj/view?usp=sharing" download="My_CV.pdf">
+          <a href={cvUrl} download="My_CV.pdf">
             <Button
               color={colors.backgroundTextDarkColor}
               height="5.2rem"

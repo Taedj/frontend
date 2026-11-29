@@ -4,6 +4,7 @@ import Button from "../Button/Button";
 
 const VerticalList = () => {
   const { data: config } = useConfig();
+  const cvUrl = config?.cv_pdf_url || "https://drive.google.com/file/d/10VLnaJYqIIAWewj0FjhsW7pirz07s2Hj/view?usp=sharing";
   return (
     <div className="flex flex-col px-5 mt-12 font-semibold">
       <ul className="text-2xl list-none w-[26.5rem] divide-y divide-border">
@@ -21,7 +22,7 @@ const VerticalList = () => {
           <span className="font-bold">From:</span> Khroub, Constantine
         </li>
       </ul>
-      <a href="https://drive.google.com/file/d/10VLnaJYqIIAWewj0FjhsW7pirz07s2Hj/view?usp=sharing" download="My_CV.pdf">
+      <a href={cvUrl} download="My_CV.pdf">
         <Button
           color="white"
           width="19.5rem"
