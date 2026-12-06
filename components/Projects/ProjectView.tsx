@@ -25,7 +25,12 @@ const WHATSAPP_NUMBER = '213657293332';
 
 function isVideoAsset(src: string): boolean {
   const clean = src.split('?')[0].toLowerCase();
-  return clean.endsWith('.mp4') || clean.endsWith('.webm') || clean.endsWith('.mov');
+  return (
+    clean.endsWith('.mp4') ||
+    clean.endsWith('.webm') ||
+    clean.endsWith('.mov') ||
+    clean.endsWith('.m4v')
+  );
 }
 
 function MediaFrame({
@@ -45,6 +50,8 @@ function MediaFrame({
 }) {
   const embed = getYouTubeEmbedUrl(youtubeUrl);
   const [imgError, setImgError] = useState(false);
+  // If youtubeUrl is actually a direct .mp4/.webm/.gif/.png link from Django Admin, render it directly
+  const effectiveSrc = !embed && youtubeUrl ? youtubeUrl : src;
 
   const inner = embed ? (
     <iframe
@@ -54,9 +61,9 @@ function MediaFrame({
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
       allowFullScreen
     />
-  ) : src && isVideoAsset(src) ? (
+  ) : effectiveSrc && isVideoAsset(effectiveSrc) ? (
     <video
-      src={src}
+      src={effectiveSrc}
       poster={poster}
       autoPlay
       muted
@@ -65,9 +72,9 @@ function MediaFrame({
       controls
       className="w-full h-full object-contain bg-[#06080B]"
     />
-  ) : src && !imgError ? (
+  ) : effectiveSrc && !imgError ? (
     <img
-      src={src}
+      src={effectiveSrc}
       alt={alt}
       onError={() => setImgError(true)}
       className="w-full h-full object-contain bg-[#06080B]"

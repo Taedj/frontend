@@ -1,4 +1,4 @@
-import { getAllManifestCards } from '@/lib/ecosystem';
+import { getMergedManifestCards } from '@/lib/ecosystem';
 import { getProjects } from '@/lib/github';
 import { NextResponse } from 'next/server';
 
@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 
 export async function GET() {
   // 1. Prefer synced rich trilingual manifests (includes Stepcrolio & all 6 products)
-  const manifestCards = getAllManifestCards();
+  const manifestCards = await getMergedManifestCards();
   if (manifestCards.length > 0) {
     return NextResponse.json(manifestCards);
   }

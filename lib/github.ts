@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import type { ProjectManifest } from '@/types/ecosystem';
-import { getAllManifestCards, getManifestBySlug } from '@/lib/ecosystem';
+import { getMergedManifestBySlug, getMergedManifestCards } from '@/lib/ecosystem';
 
 const GITHUB_USERNAME = 'Taedj';
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
@@ -189,7 +189,7 @@ async function getRepoInfo(repoName: string): Promise<GitHubRepo | null> {
  * Fetches all projects that have a CONTROL_WEBSITE folder
  */
 export async function getProjects() {
-  const manifestCards = getAllManifestCards();
+  const manifestCards = await getMergedManifestCards();
   if (manifestCards.length > 0) {
     return manifestCards;
   }
@@ -693,7 +693,7 @@ function manifestToProjectDetails(m: ProjectManifest): ProjectDetails {
 }
 
 export async function getProjectBySlug(slug: string): Promise<ProjectDetails | null> {
-  const manifest = getManifestBySlug(slug);
+  const manifest = await getMergedManifestBySlug(slug);
   if (manifest) {
     return manifestToProjectDetails(manifest);
   }

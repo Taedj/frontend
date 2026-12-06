@@ -92,11 +92,22 @@ export default function ProjectsHubClient({ projects }: { projects: EcosystemCar
                     href={`/projects/${project.slug}`}
                     className="h-52 relative bg-[#12161F] overflow-hidden block"
                   >
-                    <img
-                      src={project.image}
-                      alt={project.name}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
+                    {/\.(mp4|webm|mov|m4v)(\?|$)/i.test(project.image) ? (
+                      <video
+                        src={project.image}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <img
+                        src={project.image}
+                        alt={project.name}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
                     <span className="absolute top-4 right-4 rounded-full bg-black/80 border border-white/15 px-3 py-1 text-[11px] font-bold text-emerald-400 uppercase">
                       {categoryText}

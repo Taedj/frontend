@@ -104,6 +104,112 @@ export function getAllManifestCards(): EcosystemCardSummary[] {
   return getAllManifests().map(toCardSummary);
 }
 
+const BACKEND_URL =
+  process.env.NEXT_PUBLIC_API_URL || 'https://sticky-grata-tidjanizitouni-028d59c3.koyeb.app';
+
+function isCustomBackendMedia(url: string | undefined, slug: string): boolean {
+  if (!url) return false;
+  if (url.startsWith('http://') || url.startsWith('https://')) return true;
+  // Local override is only treated as custom if it isn't the legacy 0033 PNG default
+  const s = slug.toLowerCase();
+  const legacyDefaults = new Set([
+    `/assets/projects/${s}/card.png`,
+    `/assets/projects/${s}/cover.png`,
+    `/assets/projects/${s}/logo.png`,
+    `/assets/projects/${s}/feature1.png`,
+    `/assets/projects/${s}/feature2.png`,
+    `/assets/projects/${s}/feature3.png`,
+  ]);
+  return !legacyDefaults.has(url);
+}
+
+export async function getMergedManifestCards(): Promise<EcosystemCardSummary[]> {
+  const cards = getAllManifestCards();
+  try {
+    const res = await fetch(`${BACKEND_URL.replace(/\/$/, '')}/home/ecosystem-projects/`, {
+      cache: 'no-store',
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(2500),
+    });
+    if (!res.ok) return cards;
+    const raw = await res.json();
+    const list = (Array.isArray(raw) ? raw : raw?.results) as Array<Record<string, unknown>> | undefined;
+    if (!Array.isArray(list)) return cards;
+
+    const bySlug = new Map(list.map((item) => [String(item.slug || '').toLowerCase(), item]));
+    return cards.map((card) => {
+      const remote = bySlug.get(card.slug.toLowerCase());
+      if (!remote) return card;
+      const remoteImg = typeof remote.image === 'string' ? remote.image : '';
+      const remoteVid = typeof remote.videoPreview === 'string' ? remote.videoPreview : '';
+      return {
+        ...card,
+        image: isCustomBackendMedia(remoteImg, card.slug) ? remoteImg : card.image,
+        thumbnail: isCustomBackendMedia(remoteImg, card.slug) ? remoteImg : card.thumbnail,
+        imageUrl: isCustomBackendMedia(remoteImg, card.slug) ? remoteImg : card.imageUrl,
+        videoPreview: remoteVid || card.videoPreview,
+      };
+    });
+  } catch {
+    return cards;
+  }
+}
+
+export async function getMergedManifestBySlug(slug: string): Promise<ProjectManifest | null> {
+  const manifest = getManifestBySlug(slug);
+  if (!manifest) return null;
+
+  try {
+    const res = await fetch(
+      `${BACKEND_URL.replace(/\/$/, '')}/home/ecosystem-projects/${slug}/`,
+      {
+        cache: 'no-store',
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(2500),
+      }
+    );
+    if (!res.ok) return manifest;
+    const remote = (await res.json()) as {
+      image?: string;
+      hero?: { image?: string; videoUrl?: string };
+      chapters?: Array<{ image?: string; video_url?: string }>;
+    };
+
+    const nextHero = { ...manifest.hero };
+    if (remote.hero?.image && isCustomBackendMedia(remote.hero.image, slug)) {
+      nextHero.media = remote.hero.image;
+    }
+    if (remote.hero?.videoUrl !== undefined && remote.hero.videoUrl !== '') {
+      nextHero.videoLink = remote.hero.videoUrl;
+    }
+
+    const nextChapters = manifest.chapters.map((ch, idx) => {
+      const rc = remote.chapters?.[idx];
+      if (!rc) return ch;
+      return {
+        ...ch,
+        media: rc.image && isCustomBackendMedia(rc.image, slug) ? rc.image : ch.media,
+        videoLink: rc.video_url ? rc.video_url : ch.videoLink,
+      };
+    });
+
+    return {
+      ...manifest,
+      card: {
+        ...manifest.card,
+        image:
+          remote.image && isCustomBackendMedia(remote.image, slug)
+            ? remote.image
+            : manifest.card.image,
+      },
+      hero: nextHero,
+      chapters: nextChapters,
+    };
+  } catch {
+    return manifest;
+  }
+}
+
 /**
  * Robust YouTube embed URL extractor supporting watch?v=, youtu.be/, shorts/, and embed/
  */

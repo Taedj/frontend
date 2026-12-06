@@ -137,27 +137,31 @@ const Projects = () => {
                     href={`/projects/${project.slug}`}
                     className="h-48 bg-[#1a1f26] relative overflow-hidden border-b border-white/5 block"
                   >
-                    {isHovered && project.videoPreview ? (
-                      <video
-                        src={project.videoPreview}
-                        poster={imgPath}
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <img
-                        src={imgPath}
-                        alt={project.name}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).style.opacity = '0.3';
-                          (e.target as HTMLImageElement).style.filter = 'grayscale(1)';
-                        }}
-                      />
-                    )}
+                    {(() => {
+                      const activeMedia = isHovered && project.videoPreview ? project.videoPreview : imgPath;
+                      const isVid = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(activeMedia);
+                      return isVid ? (
+                        <video
+                          src={activeMedia}
+                          poster={/\.(mp4|webm|mov|m4v)(\?|$)/i.test(imgPath) ? undefined : imgPath}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <img
+                          src={activeMedia}
+                          alt={project.name}
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                          onError={(e) => {
+                            (e.target as HTMLImageElement).style.opacity = '0.3';
+                            (e.target as HTMLImageElement).style.filter = 'grayscale(1)';
+                          }}
+                        />
+                      );
+                    })()}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none z-20" />
                     <div className="absolute top-5 right-5 z-30">
                       <span className="text-[10px] font-black tracking-widest uppercase px-3 py-1.5 rounded bg-black/80 border border-white/10 text-emerald-400">
