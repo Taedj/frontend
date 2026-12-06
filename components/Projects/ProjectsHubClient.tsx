@@ -1,63 +1,47 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { FaArrowLeft, FaBookOpen, FaExternalLinkAlt, FaSearch } from 'react-icons/fa';
+import { FaArrowLeft, FaBookOpen, FaExternalLinkAlt } from 'react-icons/fa';
 import { MdArrowForward } from 'react-icons/md';
 import type { EcosystemCardSummary } from '@/types/ecosystem';
 import { LanguageSwitcher, useEcosystemLocale } from './EcosystemLocaleProvider';
 
 export default function ProjectsHubClient({ projects }: { projects: EcosystemCardSummary[] }) {
   const { lang, isRtl, t } = useEcosystemLocale();
-  const [query, setQuery] = useState('');
-  const [platform, setPlatform] = useState('All');
 
   const ui = {
     en: {
       back: 'Back to Portfolio',
       title: 'Taedj Dev Ecosystem',
-      subtitle: 'Explore every desktop, mobile, web, and engineering product with live demos, technical manuals, and licensing.',
-      search: 'Search products or technologies...',
-      all: 'All Platforms',
+      subtitle:
+        'Explore every desktop, mobile, web, and engineering product with live demos, technical manuals, and licensing.',
       official: 'Official Page',
       manual: 'Technical Manual',
-      empty: 'No matching projects found.',
+      empty: 'No projects published yet.',
       rights: 'All rights reserved.',
     },
     fr: {
       back: 'Retour au Portfolio',
       title: 'Écosystème Taedj Dev',
-      subtitle: 'Découvrez chaque solution desktop, mobile, web et scientifique avec démos, manuels techniques et licences.',
-      search: 'Rechercher un produit ou une technologie...',
-      all: 'Toutes les plateformes',
+      subtitle:
+        'Découvrez chaque solution desktop, mobile, web et scientifique avec démos, manuels techniques et licences.',
       official: 'Page Officielle',
       manual: 'Manuel Technique',
-      empty: 'Aucun projet correspondant.',
+      empty: 'Aucun projet publié pour le moment.',
       rights: 'Tous droits réservés.',
     },
     ar: {
       back: 'العودة إلى المعرض',
       title: 'منظومة تيدج ديف',
-      subtitle: 'استكشف جميع برمجيات سطح المكتب والهاتف والويب والهندسة مع العروض الحية والأدلة التقنية.',
-      search: 'ابحث عن منتج أو تقنية...',
-      all: 'جميع المنصات',
+      subtitle:
+        'استكشف جميع برمجيات سطح المكتب والهاتف والويب والهندسة مع العروض الحية والأدلة التقنية.',
       official: 'الصفحة الرسمية',
       manual: 'الدليل التقني',
-      empty: 'لا توجد مشاريع مطابقة.',
+      empty: 'لا توجد مشاريع منشورة بعد.',
       rights: 'جميع الحقوق محفوظة.',
     },
   }[lang];
-
-  const platforms = Array.from(new Set(projects.flatMap((p) => p.platforms || [])));
-
-  const filtered = projects.filter((p) => {
-    const matchesPlatform = platform === 'All' || (p.platforms || []).includes(platform);
-    const q = query.trim().toLowerCase();
-    if (!q) return matchesPlatform;
-    const desc = p.descriptionLocalized ? t(p.descriptionLocalized) : p.description;
-    const hay = `${p.name} ${p.category} ${desc} ${(p.techStack || []).join(' ')}`.toLowerCase();
-    return matchesPlatform && hay.includes(q);
-  });
 
   return (
     <div
@@ -87,41 +71,11 @@ export default function ProjectsHubClient({ projects }: { projects: EcosystemCar
           <p className="text-base md:text-xl text-neutral-400 leading-relaxed">{ui.subtitle}</p>
         </div>
 
-        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-          <div className="relative flex-grow max-w-md">
-            <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={ui.search}
-              className="w-full rounded-2xl border border-white/10 bg-[#0D1117] pl-11 pr-4 py-3 text-sm outline-none focus:border-emerald-500"
-            />
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {['All', ...platforms].map((plat) => (
-              <button
-                key={plat}
-                type="button"
-                onClick={() => setPlatform(plat)}
-                className={`rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer border ${
-                  platform === plat
-                    ? 'bg-emerald-500 text-black border-emerald-500'
-                    : 'bg-[#0D1117] text-neutral-300 border-white/10 hover:border-emerald-500/40'
-                }`}
-              >
-                {plat === 'All' ? ui.all : plat}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {filtered.length === 0 ? (
+        {projects.length === 0 ? (
           <div className="py-20 text-center text-neutral-500 text-lg">{ui.empty}</div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filtered.map((project) => {
+            {projects.map((project) => {
               const categoryText = project.categoryLocalized
                 ? t(project.categoryLocalized)
                 : project.category;
@@ -134,7 +88,10 @@ export default function ProjectsHubClient({ projects }: { projects: EcosystemCar
                   key={project.slug}
                   className="flex flex-col rounded-3xl border border-white/10 bg-[#0D1117] overflow-hidden hover:border-emerald-500/40 transition-all group"
                 >
-                  <Link href={`/projects/${project.slug}`} className="h-52 relative bg-[#12161F] overflow-hidden block">
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="h-52 relative bg-[#12161F] overflow-hidden block"
+                  >
                     <img
                       src={project.image}
                       alt={project.name}
