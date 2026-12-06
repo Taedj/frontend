@@ -18,9 +18,9 @@
   },
   "card": {
     "description": {
-      "en": "Turn raw student details into a live, zero-JS GitHub Pages portfolio in 4 steps—with 6 templates, JSON Resume, PDF/ZIP export, and local-first backups.",
-      "fr": "Transformez votre parcours étudiant en un portfolio GitHub Pages en 4 étapes : 6 modèles, JSON Resume, export PDF/ZIP et sauvegardes locales.",
-      "ar": "حوّل بياناتك الدراسية ومشاريعك إلى موقع بورتفوليو احترافي على GitHub Pages في 4 خطوات بدون برمجة وبـ 6 قوالب جاهزة."
+      "en": "Turn your background and work into a live, zero-JS GitHub Pages portfolio in 4 steps—with 6 templates, JSON Resume, PDF/ZIP export, and local-first backups.",
+      "fr": "Transformez votre parcours et vos réalisations en un portfolio GitHub Pages en 4 étapes : 6 modèles, JSON Resume, export PDF/ZIP et sauvegardes locales.",
+      "ar": "حوّل مسارك المهني أو الأكاديمي وأعمالك إلى موقع بورتفوليو احترافي على GitHub Pages في 4 خطوات بدون برمجة وبـ 6 قوالب جاهزة."
     },
     "image": "/assets/projects/stepcrolio/card.png",
     "videoPreview": "/assets/projects/stepcrolio/cover.webm",
@@ -29,9 +29,9 @@
   "hero": {
     "title": { "en": "Stepcrolio", "fr": "Stepcrolio", "ar": "ستيبكروليو (Stepcrolio)" },
     "subtitle": {
-      "en": "A gentle 4-step portfolio builder for students: Information -> Content -> Design -> Publish directly to your own GitHub Pages with zero hosting fees and zero secrets in output.",
-      "fr": "Un créateur de portfolio en 4 étapes pour étudiants : Informations -> Contenu -> Design -> Publication directe sur GitHub Pages, gratuitement et sans code.",
-      "ar": "منشئ بورتفوليو في 4 خطوات للطلاب: المعلومات -> المحتوى -> التصميم -> النشر المباشر على GitHub Pages مجاناً وبدون برمجة."
+      "en": "A gentle 4-step portfolio builder for everyone—developers, researchers, freelancers, creatives, and students: Information -> Content -> Design -> Publish directly to GitHub Pages with zero hosting fees.",
+      "fr": "Un créateur de portfolio en 4 étapes pour tous — développeurs, chercheurs, freelances, créatifs et étudiants : Informations -> Contenu -> Design -> Publication sur GitHub Pages, gratuitement et sans code.",
+      "ar": "منشئ بورتفوليو في 4 خطوات للجميع — للمطورين والباحثين والمستقلين والمبدعين والطلاب: المعلومات -> المحتوى -> التصميم -> النشر المباشر على GitHub Pages مجاناً وبدون برمجة."
     },
     "heroType": "web",
     "media": "/assets/projects/stepcrolio/cover.webm",
@@ -52,14 +52,14 @@
   },
   "metrics": [
     { "value": "6", "label": { "en": "Curated Static Templates", "fr": "Modèles Professionnels", "ar": "قوالب احترافية" } },
-    { "value": "4 Steps", "label": { "en": "Guided Student Workflow", "fr": "Parcours Guidé en 4 Étapes", "ar": "مسار موجه من 4 خطوات" } },
+    { "value": "4 Steps", "label": { "en": "Guided Portfolio Workflow", "fr": "Parcours Guidé en 4 Étapes", "ar": "مسار موجه من 4 خطوات" } },
     { "value": "0 JS", "label": { "en": "Pure Hardened HTML/CSS Output", "fr": "Sortie HTML/CSS Pure", "ar": "مخرجات HTML/CSS صافية" } },
     { "value": "10x", "label": { "en": "Rotating IndexedDB Backups", "fr": "Sauvegardes IndexedDB Auto", "ar": "نسخ احتياطية تلقائية" } }
   ],
   "chapters": [
     {
       "id": "guided-flow",
-      "title": { "en": "4-Step Student Flow & Multi-Workspace", "fr": "Parcours Étudiant 4 Étapes & Multi-Espaces", "ar": "مسار 4 خطوات ومساحات عمل متعددة" },
+      "title": { "en": "4-Step Guided Flow & Multi-Workspace", "fr": "Parcours 4 Étapes & Multi-Espaces", "ar": "مسار 4 خطوات ومساحات عمل متعددة" },
       "description": {
         "en": "Fill in your profile, education, skills, projects, publications, and certifications with drag-free reordering, photo resize, and instant sample data.",
         "fr": "Renseignez profil, études, compétences, projets et certificats avec réorganisation fluide, recadrage photo et données d'exemple.",
@@ -104,9 +104,9 @@
     }
   ],
   "vision": {
-    "en": "Every student deserves a fast, clean, permanent portfolio on their own domain—with zero hosting bills.",
-    "fr": "Chaque étudiant mérite un portfolio rapide, propre et permanent sans frais d'hébergement.",
-    "ar": "يستحق كل طالب موقع أعمال احترافياً وسريعاً ودائماً بدون أي تكاليف استضافة."
+    "en": "Everyone deserves a fast, clean, permanent portfolio on their own domain—with zero hosting bills.",
+    "fr": "Chacun mérite un portfolio rapide, propre et permanent sans frais d'hébergement.",
+    "ar": "يستحق كل شخص موقع أعمال احترافياً وسريعاً ودائماً بدون أي تكاليف استضافة."
   },
   "pricing": {
     "showCurrencyToggle": false,
@@ -114,7 +114,7 @@
     "plans": [
       {
         "id": "free-builder",
-        "name": { "en": "Student Free", "fr": "Étudiant Gratuit", "ar": "مجاني للطلاب" },
+        "name": { "en": "Free Forever", "fr": "Gratuit Pour Tous", "ar": "مجاني للجميع" },
         "subtitle": { "en": "Full Builder & GitHub Pages", "fr": "Créateur Complet & GitHub Pages", "ar": "المنشئ الكامل + النشر المجاني" },
         "highlighted": true,
         "price": { "en": "100% Free", "fr": "100% Gratuit", "ar": "مجاني 100%" },
@@ -151,8 +151,8 @@
     "external": true
   },
   "report": {
-    "en": "# 4-Step Student Portfolio Engine\nStepcrolio guides students through **Information -> Content -> Design -> Publish** with zero coding required.\n\n# 6 Pure-CSS Templates & SEO\n- **Templates**: Minimal Professional, Modern Developer, Academic Portfolio, Creative Studio, Bento Grid, and Editorial Writer.\n- **Zero-JS Output**: Generated sites have 0 KB JavaScript, built-in JSON-LD `Person` schema, OpenGraph/Twitter tags, and SVG OG card.\n\n# Local-First Privacy & GitHub Security\n- **IndexedDB**: Stores workspaces locally with 10 rotating automatic backups.\n- **Memory-Only GitHub Token**: Never persisted in `localStorage` or Firestore.",
-    "fr": "# Moteur Portfolio Étudiant en 4 Étapes\nStepcrolio guide les étudiants de **Informations -> Contenu -> Design -> Publication** sans aucune ligne de code.\n\n# 6 Modèles HTML/CSS Purs & SEO\n- **Modèles** : Minimal, Modern Developer, Academic, Creative Studio, Bento et Editorial.\n- **Sortie Zéro-JS** : Sites statiques sans JavaScript avec schéma JSON-LD `Person` et balises OpenGraph.\n\n# Confidentialité Locale & Sécurité GitHub\n- **IndexedDB** : 10 sauvegardes automatiques locales.\n- **Jeton en Mémoire** : Aucun secret enregistré dans `localStorage`.",
-    "ar": "# محرك إنشاء البورتفوليو في 4 خطوات\nيرشد Stepcrolio الطلاب عبر **المعلومات -> المحتوى -> التصميم -> النشر** دون أي برمجة.\n\n# 6 قوالب صافية وتحسين محركات البحث\n- **القوالب**: البسيط، المطور الحديث، الأكاديمي، الإبداعي، Bento، والتحريري.\n- **مخرجات بدون جافاسكريبت**: مواقع سريعة وآمنة مع دعم JSON-LD وOpenGraph.\n\n# الخصوصية المحلية وأمان GitHub\n- **IndexedDB**: حفظ محلي مع 10 نسخ احتياطية متجددة.\n- **أمان الرموز**: رمز GitHub يبقى في الذاكرة المؤقتة فقط."
+    "en": "# 4-Step Portfolio Engine for Everyone\nStepcrolio guides developers, researchers, freelancers, creatives, and students through **Information -> Content -> Design -> Publish** with zero coding required.\n\n# 6 Pure-CSS Templates & SEO\n- **Templates**: Minimal Professional, Modern Developer, Academic Portfolio, Creative Studio, Bento Grid, and Editorial Writer.\n- **Zero-JS Output**: Generated sites have 0 KB JavaScript, built-in JSON-LD `Person` schema, OpenGraph/Twitter tags, and SVG OG card.\n\n# Local-First Privacy & GitHub Security\n- **IndexedDB**: Stores workspaces locally with 10 rotating automatic backups.\n- **Memory-Only GitHub Token**: Never persisted in `localStorage` or Firestore.",
+    "fr": "# Moteur Portfolio en 4 Étapes pour Tous\nStepcrolio guide développeurs, chercheurs, freelances, créatifs et étudiants de **Informations -> Contenu -> Design -> Publication** sans aucune ligne de code.\n\n# 6 Modèles HTML/CSS Purs & SEO\n- **Modèles** : Minimal, Modern Developer, Academic, Creative Studio, Bento et Editorial.\n- **Sortie Zéro-JS** : Sites statiques sans JavaScript avec schéma JSON-LD `Person` et balises OpenGraph.\n\n# Confidentialité Locale & Sécurité GitHub\n- **IndexedDB** : 10 sauvegardes automatiques locales.\n- **Jeton en Mémoire** : Aucun secret enregistré dans `localStorage`.",
+    "ar": "# محرك إنشاء البورتفوليو في 4 خطوات للجميع\nيرشد Stepcrolio المطورين والباحثين والمستقلين والمبدعين والطلاب عبر **المعلومات -> المحتوى -> التصميم -> النشر** دون أي برمجة.\n\n# 6 قوالب صافية وتحسين محركات البحث\n- **القوالب**: البسيط، المطور الحديث، الأكاديمي، الإبداعي، Bento، والتحريري.\n- **مخرجات بدون جافاسكريبت**: مواقع سريعة وآمنة مع دعم JSON-LD وOpenGraph.\n\n# الخصوصية المحلية وأمان GitHub\n- **IndexedDB**: حفظ محلي مع 10 نسخ احتياطية متجددة.\n- **أمان الرموز**: رمز GitHub يبقى في الذاكرة المؤقتة فقط."
   }
 }
