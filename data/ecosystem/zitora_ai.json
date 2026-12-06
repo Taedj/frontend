@@ -1,0 +1,158 @@
+{
+  "slug": "zitora_ai",
+  "name": "Zitora AI",
+  "brand": "Taedj Dev",
+  "category": { "en": "AI Academic Suite", "fr": "Suite IA Académique", "ar": "منصة ذكاء اصطناعي أكاديمية" },
+  "status": "live",
+  "badge": { "en": "Web + Desktop AI", "fr": "Web + Bureau IA", "ar": "ويب + سطح مكتب" },
+  "archetype": "academic-platform",
+  "privacyProfile": "zitora_ai",
+  "platforms": ["Web App", "Windows Desktop", "Firebase + Supabase"],
+  "techStack": ["Google Gemini", "DeepL API", "PDF.js & Mammoth.js", "CustomTkinter Desktop", "Firebase Auth & Functions", "Supabase pgvector"],
+  "capabilities": {
+    "hasRegister": false,
+    "hasDashboard": false,
+    "hasPricing": true,
+    "hasFeatures": true,
+    "demoUrl": "https://zitora-ai.web.app"
+  },
+  "card": {
+    "description": {
+      "en": "AI-powered academic thesis & document suite: automated PDF/DOCX analysis, defense Q&A prep, AI-text humanizer, DeepL translation, and semantic memory.",
+      "fr": "Suite IA pour mémoires et thèses : analyse PDF/DOCX, questions de soutenance, humanisation IA, traduction DeepL et mémoire vectorielle.",
+      "ar": "منصة ذكاء اصطناعي لتحليل الأطروحات والرسائل الجامعية: تحليل PDF/DOCX، أسئلة المناقشة، إنسانة النصوص، وترجمة DeepL."
+    },
+    "image": "/assets/projects/zitora_ai/card.png",
+    "videoPreview": "/assets/projects/zitora_ai/cover.webm",
+    "logo": "/assets/projects/zitora_ai/logo.png"
+  },
+  "hero": {
+    "title": { "en": "Zitora AI", "fr": "Zitora AI", "ar": "زيتورا AI" },
+    "subtitle": {
+      "en": "Analyze theses, memoirs, and research PDFs with Google Gemini—complete with scoring, error detection, defense questions, AI humanization, and DeepL translation on Web & Windows.",
+      "fr": "Analysez thèses, mémoires et PDF avec Google Gemini : notation, détection d'erreurs, questions de soutenance, humanisation IA et traduction DeepL sur Web et Windows.",
+      "ar": "حلّل الأطروحات والمذكرات العلمية عبر Google Gemini: تقييم شامل، كشف الأخطاء، أسئلة المناقشة، إنسانة النصوص، وترجمة DeepL على الويب وويندوز."
+    },
+    "heroType": "web",
+    "media": "/assets/projects/zitora_ai/cover.webm",
+    "poster": "/assets/projects/zitora_ai/cover.png",
+    "primaryCta": {
+      "label": { "en": "Open Zitora AI Web", "fr": "Ouvrir Zitora AI Web", "ar": "افتح زيتورا AI على الويب" },
+      "link": "https://zitora-ai.web.app",
+      "external": true
+    },
+    "secondaryCta": {
+      "label": { "en": "Technical Manual", "fr": "Manuel Technique", "ar": "الدليل التقني" },
+      "link": "/projects/zitora_ai/features"
+    },
+    "tertiaryCta": {
+      "label": { "en": "Privacy Policy", "fr": "Confidentialité", "ar": "سياسة الخصوصية" },
+      "link": "/projects/zitora_ai/privacy-policy"
+    }
+  },
+  "metrics": [
+    { "value": "PDF + DOCX", "label": { "en": "Client & Desktop Parsing", "fr": "Extraction PDF & DOCX", "ar": "تحليل ملفات PDF وDOCX" } },
+    { "value": "L1 + L2", "label": { "en": "IndexedDB + pgvector Memory", "fr": "Mémoire IndexedDB + pgvector", "ar": "ذاكرة تخزين مزدوجة" } },
+    { "value": "DeepL", "label": { "en": "Server-Side Smart Translation", "fr": "Traduction Intelligente DeepL", "ar": "ترجمة ذكية عبر DeepL" } },
+    { "value": "$0 / mo", "label": { "en": "Free-Tier Cloud Architecture", "fr": "Architecture Cloud Zéro Coût", "ar": "بنية سحابية مجانية" } }
+  ],
+  "chapters": [
+    {
+      "id": "pdf-analysis",
+      "title": { "en": "Automated Thesis & Memoir Analysis", "fr": "Analyse Automatique de Mémoires & Thèses", "ar": "التحليل الآلي للأطروحات والمذكرات" },
+      "description": {
+        "en": "Extracts full PDF and DOCX structure via PDF.js and Mammoth.js, then runs Google Gemini evaluation to produce quality scores, error detection, defense questions, and exportable HTML reports.",
+        "fr": "Extrait le contenu PDF/DOCX via PDF.js et Mammoth.js et génère avec Gemini des scores, corrections, questions de soutenance et rapports HTML.",
+        "ar": "يستخرج نصوص PDF وDOCX بدقة، ثم يحللها عبر Gemini لإصدار تقييم رقمي، كشف الأخطاء، أسئلة المناقشة، وتقارير HTML قابلة للتصدير."
+      },
+      "highlights": {
+        "en": ["Chapter-by-chapter scoring & structural critique", "Automated defense jury Q&A preparation", "Runs on both Web SPA and Windows Desktop (.exe)"],
+        "fr": ["Notation détaillée par chapitre", "Préparation automatique aux questions du jury", "Disponible en Web App et Bureau Windows (.exe)"],
+        "ar": ["تقييم مفصل لكل فصل ونقد منهجي", "توليد أسئلة لجنة المناقشة تلقائياً", "متاح كتطبيق ويب وبرنامج ويندوز"]
+      },
+      "media": "/assets/projects/zitora_ai/feature1.png"
+    },
+    {
+      "id": "humanizer",
+      "title": { "en": "AI Detector & Academic Humanizer", "fr": "Détecteur IA & Humaniseur Académique", "ar": "كاشف النصوص الذكية وإنسانة الصياغة" },
+      "description": {
+        "en": "Identifies robotic AI phrasing and rewrites passages into natural, scholarly prose with side-by-side diff inspection.",
+        "fr": "Détecte les tournures robotiques générées par IA et réécrit les passages en style académique naturel avec comparaison côte à côte.",
+        "ar": "يكتشف الصياغة الآلية ويعيد صياغة الفقرات بأسلوب أكاديمي طبيعي مع مقارنة الفروقات مباشرة."
+      },
+      "highlights": {
+        "en": ["AI-pattern detection & readability polish", "Interactive diff comparison", "Preserves technical terminology & citations"],
+        "fr": ["Détection IA et amélioration du style", "Comparateur visuel des modifications", "Préserve la terminologie et les citations"],
+        "ar": ["كشف أنماط الذكاء الاصطناعي وتحسين الأسلوب", "مقارنة بصرية للتعديلات", "الحفاظ على المصطلحات العلمية والمراجع"]
+      },
+      "media": "/assets/projects/zitora_ai/feature2.png"
+    },
+    {
+      "id": "translation-memory",
+      "title": { "en": "Smart DeepL Translation & L1/L2 Vector Memory", "fr": "Traduction DeepL & Mémoire Vectorielle L1/L2", "ar": "ترجمة DeepL والذاكرة الدلالية المزدوجة" },
+      "description": {
+        "en": "Server-side DeepL Cloud Function translation paired with SHA-256 deduplication, L1 IndexedDB cache, and L2 Supabase pgvector semantic knowledge retrieval.",
+        "fr": "Traduction DeepL via Firebase Functions couplée au cache L1 IndexedDB et à la recherche sémantique L2 Supabase pgvector.",
+        "ar": "ترجمة احترافية عبر DeepL مع ذاكرة تخزين محلية IndexedDB وبحث دلالي عبر Supabase pgvector لتسريع النتائج."
+      },
+      "highlights": {
+        "en": ["Firebase Cloud Function DeepL proxy", "SHA-256 + IndexedDB L1 instant cache", "Supabase PostgreSQL + pgvector L2 analytics"],
+        "fr": ["Proxy sécurisé DeepL via Cloud Functions", "Cache instantané L1 IndexedDB", "Base analytique Supabase pgvector"],
+        "ar": ["بوابة ترجمة آمنة عبر Firebase Functions", "تخزين مؤقت فوري L1", "قاعدة معرفة وبحث متجهي L2"]
+      },
+      "media": "/assets/projects/zitora_ai/feature3.png"
+    }
+  ],
+  "vision": {
+    "en": "Turn weeks of thesis review, formatting, and defense preparation into focused, verifiable minutes.",
+    "fr": "Transformez des semaines de relecture et de préparation de soutenance en quelques minutes ciblées.",
+    "ar": "حوّل أسابيع من مراجعة المذكرة والتحضير للمناقشة إلى دقائق مركزة ودقيقة."
+  },
+  "pricing": {
+    "showCurrencyToggle": false,
+    "showDurationToggle": false,
+    "plans": [
+      {
+        "id": "free-web",
+        "name": { "en": "Free Web & Desktop", "fr": "Web & Bureau Gratuit", "ar": "مجاني على الويب وسطح المكتب" },
+        "subtitle": { "en": "Bring Your Own Gemini / DeepL Key", "fr": "Avec votre clé Gemini / DeepL", "ar": "باستخدام مفتاح Gemini الخاص بك" },
+        "highlighted": true,
+        "price": { "en": "Free", "fr": "Gratuit", "ar": "مجاني" },
+        "features": {
+          "en": ["Full PDF & DOCX analysis pipeline", "AI Humanizer & Smart Translation", "L1 IndexedDB + L2 Supabase caching", "HTML Report export"],
+          "fr": ["Analyse complète PDF & DOCX", "Humaniseur IA & Traduction DeepL", "Cache L1 IndexedDB + L2 Supabase", "Export de rapport HTML"],
+          "ar": ["تحليل شامل لملفات PDF وDOCX", "إنسانة النصوص وترجمة DeepL", "تخزين ذكي L1 وL2", "تصدير تقارير HTML"]
+        },
+        "ctaLabel": { "en": "Launch Zitora AI", "fr": "Lancer Zitora AI", "ar": "افتح زيتورا AI" },
+        "ctaAction": "web",
+        "ctaLink": "https://zitora-ai.web.app"
+      }
+    ]
+  },
+  "specs": {
+    "requirements": [
+      { "label": { "en": "Live Web App", "fr": "Application Web", "ar": "رابط الويب" }, "value": "https://zitora-ai.web.app" },
+      { "label": { "en": "Desktop App", "fr": "Application Bureau", "ar": "تطبيق سطح المكتب" }, "value": "Windows CustomTkinter (Zitora_AI.exe)" },
+      { "label": { "en": "AI & Translation", "fr": "IA & Traduction", "ar": "الذكاء والترجمة" }, "value": "Google Gemini + DeepL Cloud Function" },
+      { "label": { "en": "Memory & Cache", "fr": "Mémoire & Cache", "ar": "الذاكرة والتخزين" }, "value": "IndexedDB (L1) + Supabase pgvector (L2)" }
+    ],
+    "faq": [
+      {
+        "q": { "en": "Are my PDFs processed privately?", "fr": "Mes PDF sont-ils traités en toute confidentialité ?", "ar": "هل تتم معالجة ملفاتي بخصوصية؟" },
+        "a": { "en": "Yes. Text extraction runs locally in your browser (PDF.js / Mammoth.js) or on your Windows PC before sending prompts to your configured AI provider.", "fr": "Oui. L'extraction du texte s'exécute localement dans votre navigateur ou sur votre PC Windows.", "ar": "نعم، يتم استخراج النصوص محلياً في متصفحك أو على جهازك قبل إرسالها لمزود الذكاء الاصطناعي الخاص بك." }
+      }
+    ]
+  },
+  "finalCta": {
+    "title": { "en": "Analyze Your Research Smarter", "fr": "Analysez Vos Travaux Plus Vite", "ar": "حلّل أبحاثك بذكاء أكبر" },
+    "subtitle": { "en": "Open Zitora AI in your browser and generate your first full thesis evaluation report.", "fr": "Ouvrez Zitora AI dans votre navigateur et générez votre premier rapport d'évaluation.", "ar": "افتح زيتورا AI في متصفحك وأنشئ أول تقرير تقييم شامل الآن." },
+    "buttonLabel": { "en": "Open Zitora AI", "fr": "Ouvrir Zitora AI", "ar": "تشغيل زيتورا AI" },
+    "buttonLink": "https://zitora-ai.web.app",
+    "external": true
+  },
+  "report": {
+    "en": "# Dual-Platform AI Research Suite\nZitora AI ships as both a **zero-build Vanilla JS Web App** (`zitora-ai.web.app`) and a **Windows Desktop application** (`Zitora_AI.exe`).\n\n# Core Modules\n- **PDF/DOCX Pipeline**: Local extraction via PDF.js and Mammoth.js, scored by Google Gemini with defense jury Q&A.\n- **AI Deceiver**: Rewrites synthetic passages into natural academic prose with diff highlighting.\n- **Smart Translation**: Server-side DeepL proxy via Firebase Cloud Functions.\n\n# L1 + L2 Memory Architecture\n- **L1 (IndexedDB)**: Instant browser-local cache.\n- **L2 (Supabase + pgvector)**: Shared semantic deduplication and analytics.",
+    "fr": "# Suite IA Double Plateforme\nZitora AI est disponible en **Application Web** (`zitora-ai.web.app`) et en **Application Windows** (`Zitora_AI.exe`).\n\n# Modules Principaux\n- **Pipeline PDF/DOCX** : Extraction locale via PDF.js et Mammoth.js, analyse Gemini et questions de soutenance.\n- **Humaniseur IA** : Réécriture académique naturelle avec comparateur.\n- **Traduction DeepL** : Proxy sécurisé via Firebase Functions.\n\n# Mémoire L1 + L2\n- **L1 (IndexedDB)** : Cache local instantané.\n- **L2 (Supabase pgvector)** : Recherche sémantique et analytique.",
+    "ar": "# منصة ذكاء اصطناعي للويب وسطح المكتب\nيعمل زيتورا AI كتطبيق ويب سريع (`zitora-ai.web.app`) وكبرنامج ويندوز متكامل (`Zitora_AI.exe`).\n\n# الوحدات الأساسية\n- **تحليل PDF/DOCX**: استخراج محلي للنصوص وتقييم شامل عبر Gemini مع أسئلة لجنة المناقشة.\n- **إنسانة النصوص**: إعادة صياغة احترافية مع مقارنة الفروقات.\n- **ترجمة DeepL الذكية**: عبر دوال Firebase السحابية الآمنة.\n\n# ذاكرة L1 + L2\n- **L1 (IndexedDB)**: تخزين محلي فوري.\n- **L2 (Supabase pgvector)**: بحث دلالي وتحليلات متقدمة."
+  }
+}

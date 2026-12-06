@@ -11,6 +11,7 @@ const LOCAL_PROJECT_ROOTS: Record<string, string[]> = {
   zta_mechanical: [path.join('D:\\work\\Dev', 'ZTA_Mechanical')],
   ztap: [path.join('D:\\work\\Dev', 'ZTAP')],
   stepcrolio: [path.join('D:\\work\\Dev', 'Stepcrolio')],
+  zitora_ai: [path.join('D:\\work\\Dev', 'Zitora AI')],
 };
 
 export function getManifestBySlug(slug: string): ProjectManifest | null {
