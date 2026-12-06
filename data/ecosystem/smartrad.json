@@ -1,0 +1,182 @@
+{
+  "slug": "smartrad",
+  "name": "SMARTRAD",
+  "brand": "Taedj Dev",
+  "category": { "en": "Algorithmic Trading", "fr": "Trading Algorithmique", "ar": "تداول خوارزمي" },
+  "status": "live",
+  "badge": { "en": "Tri-Pillar Quant Engine", "fr": "Moteur Quant Tri-Piliers", "ar": "محرك تداول ثلاثي الركائز" },
+  "archetype": "quant-terminal",
+  "privacyProfile": "smartrad",
+  "platforms": ["Windows Desktop", "Deriv WebSocket", "Deriv OAuth PKCE"],
+  "techStack": ["Flutter Desktop", "Riverpod", "Deriv WebSocket API", "Gravity 30-Strategy Engine", "GALE Bayesian Learning", "Monte Carlo & Walk-Forward"],
+  "capabilities": {
+    "hasRegister": true,
+    "hasDashboard": true,
+    "hasPricing": true,
+    "hasFeatures": true,
+    "repoUrl": "https://github.com/Taedj/SMARTRAD"
+  },
+  "card": {
+    "description": {
+      "en": "Disciplined Deriv trading terminal: 30-strategy Gravity consensus on closed candles, 7-factor Compass grading, GALE Bayesian learning, and EV/risk gates.",
+      "fr": "Terminal Deriv discipliné : consensus Gravity à 30 stratégies sur bougies clôturées, notation Compass, apprentissage GALE et filtres EV/risque.",
+      "ar": "منصة تداول منضبطة لـ Deriv: محرك Gravity بـ 30 استراتيجية، تصنيف Compass بـ 7 عوامل، تعلم بايزي GALE، وبوابات مخاطر صارمة."
+    },
+    "image": "/assets/projects/smartrad/card.png",
+    "videoPreview": "/assets/projects/smartrad/cover.webm",
+    "logo": "/assets/projects/smartrad/logo.png"
+  },
+  "hero": {
+    "title": { "en": "SMARTRAD", "fr": "SMARTRAD", "ar": "SMARTRAD" },
+    "subtitle": {
+      "en": "Disciplined automated trading for Deriv. Evaluates 30 strategies on every closed candle with 7-factor Compass grading, GALE Bayesian adaptation, and strict expected-value gates. Trading carries risk—SMARTRAD enforces discipline, not profit guarantees.",
+      "fr": "Trading automatisé discipliné pour Deriv. Évalue 30 stratégies à chaque bougie clôturée avec notation Compass, apprentissage bayésien GALE et filtres de valeur espérée. Le trading comporte des risques.",
+      "ar": "تداول آلي منضبط لمنصة Deriv. يقيّم 30 استراتيجية عند إغلاق كل شمعة مع بوصلة الثقة ذات 7 عوامل، محرك GALE البايزي، وبوابات القيمة المتوقعة والمخاطر."
+    },
+    "heroType": "desktop",
+    "media": "/assets/projects/smartrad/cover.webm",
+    "poster": "/assets/projects/smartrad/cover.png",
+    "primaryCta": {
+      "label": { "en": "Request Private Access", "fr": "Demander l'Accès", "ar": "طلب الوصول" },
+      "link": "/projects/smartrad/register"
+    },
+    "secondaryCta": {
+      "label": { "en": "Decision Engine Specs", "fr": "Spécifications Moteur", "ar": "مواصفات المحرك" },
+      "link": "/projects/smartrad/features"
+    },
+    "tertiaryCta": {
+      "label": { "en": "Privacy & Risk Policy", "fr": "Confidentialité & Risques", "ar": "الخصوصية والمخاطر" },
+      "link": "/projects/smartrad/privacy-policy"
+    }
+  },
+  "metrics": [
+    { "value": "30", "label": { "en": "Parallel Closed-Candle Strategies", "fr": "Stratégies sur Bougie Clôturée", "ar": "استراتيجية على الشمعة المغلقة" } },
+    { "value": "7 Factors", "label": { "en": "Compass Confidence Grading (A+–D)", "fr": "Notation Compass (A+–D)", "ar": "تقييم بوصلة الثقة" } },
+    { "value": "GALE", "label": { "en": "Bayesian Per-Asset Weighting", "fr": "Apprentissage Bayésien par Actif", "ar": "تعلم بايزي لكل أصل" } },
+    { "value": "100%", "label": { "en": "Shadow Trade & Broker Audit", "fr": "Télémétrie Trades Fantômes", "ar": "تتبع الصفقات الافتراضية" } }
+  ],
+  "chapters": [
+    {
+      "id": "terminal",
+      "title": { "en": "Live Deriv Terminal & Secure OAuth PKCE", "fr": "Terminal Deriv Live & OAuth PKCE", "ar": "منصة السوق المباشرة وربط OAuth الآمن" },
+      "description": {
+        "en": "Connected directly to Deriv WebSockets with real-time candlesticks, multi-indicator overlays, market regime detection, LIVE/DELAYED feed monitoring, and secure PKCE OAuth.",
+        "fr": "Connecté en direct aux WebSockets Deriv : chandeliers, indicateurs, détection de régime, statut LIVE/DELAYED et authentification OAuth PKCE.",
+        "ar": "اتصال مباشر ببث Deriv مع الشموع الحية، المؤشرات الفنية، كشف حالة السوق، ومراقبة البث LIVE/DELAYED."
+      },
+      "highlights": {
+        "en": ["Deriv OAuth PKCE (no raw password handling)", "Demo-first safety & LIVE/DELAYED feed indicator", "Closed-candle local archiver & audio alerts"],
+        "fr": ["OAuth PKCE Deriv sécurisé", "Sécurité compte Démo par défaut", "Archivage local et alertes audio"],
+        "ar": ["ربط OAuth PKCE آمن مع Deriv", "حساب تجريبي افتراضي مع مؤشر البث", "أرشفة محلية للشموع وتنبيهات صوتية"]
+      },
+      "media": "/assets/projects/smartrad/feature1.png"
+    },
+    {
+      "id": "gravity-compass",
+      "title": { "en": "Gravity Consensus & 7-Factor Compass", "fr": "Consensus Gravity & Boussole 7 Facteurs", "ar": "محرك Gravity وبوصلة الثقة" },
+      "description": {
+        "en": "Scores 30 strategies across trend, momentum, volatility, structure, Ichimoku/SuperTrend, and candlestick patterns—grading setups A+ to D using a calibrated 7-factor formula.",
+        "fr": "Évalue 30 stratégies (tendance, momentum, volatilité, structure, chandeliers) et attribue une note A+ à D selon 7 facteurs pondérés.",
+        "ar": "تقييم 30 استراتيجية معاً عبر الاتجاه والزخم والتقلب والهيكل والشموع وتصنيف الفرص من A+ إلى D."
+      },
+      "highlights": {
+        "en": ["Evaluates strictly on closed candles (no repainting)", "Only user-permitted grades (e.g. A+, A) can execute", "Multi-timeframe confluence checks"],
+        "fr": ["Calcul strict sur bougie clôturée", "Exécution limitée aux notes autorisées", "Confluence multi-unités de temps"],
+        "ar": ["تقييم حصري بعد إغلاق الشمعة", "تنفيذ الدرجات المسموحة فقط", "توافق متعدد الأطر الزمنية"]
+      },
+      "media": "/assets/projects/smartrad/feature2.png"
+    },
+    {
+      "id": "gale-risk",
+      "title": { "en": "GALE Bayesian Learning, Monte Carlo & Risk Gates", "fr": "GALE Bayésien, Monte Carlo & Risques", "ar": "التعلم البايزي GALE وبوابات المخاطر" },
+      "description": {
+        "en": "Every candidate trade must beat the payout break-even EV gate. Daily stop-loss, drawdown circuit breaker, small-account guard, walk-forward validation, and shadow-trade telemetry keep risk verifiable.",
+        "fr": "Chaque trade doit franchir le seuil EV positif. Stop-loss journalier, disjoncteur de drawdown, simulation Monte Carlo et télémétrie des signaux rejetés.",
+        "ar": "يجب أن يتجاوز كل مرشح بوابة القيمة المتوقعة الإيجابية، مع حد خسارة يومي، قاطع سحب، محاكاة مونت كارلو، وسجل الصفقات الافتراضية."
+      },
+      "highlights": {
+        "en": ["Calibrated Expected-Value (EV) gate", "Shadow trades prove whether filters save or cost money", "Monte Carlo ruin-risk & walk-forward backtester"],
+        "fr": ["Filtre de Valeur Espérée (EV) calibré", "Trades fantômes pour auditer les filtres", "Simulation Monte Carlo & Walk-Forward"],
+        "ar": ["بوابة القيمة المتوقعة المعايرة", "صفقات افتراضية لمراجعة أداء الفلاتر", "محاكاة مونت كارلو واختبار Walk-Forward"]
+      },
+      "media": "/assets/projects/smartrad/cover.webm",
+      "poster": "/assets/projects/smartrad/cover.png"
+    }
+  ],
+  "vision": {
+    "en": "Discipline over hope. SMARTRAD trades only when the numbers confirm an edge—and shows you exactly why.",
+    "fr": "La discipline avant l'espoir. SMARTRAD ne trade que lorsque les chiffres confirment un avantage—et vous explique pourquoi.",
+    "ar": "الانضباط قبل الأمل. يتداول SMARTRAD فقط عندما تؤكد الأرقام وجود الأفضلية—ويوضح لك السبب دائماً."
+  },
+  "pricing": {
+    "showCurrencyToggle": false,
+    "showDurationToggle": false,
+    "plans": [
+      {
+        "id": "monthly",
+        "name": { "en": "Monthly Trader", "fr": "Trader Mensuel", "ar": "المتداول الشهري" },
+        "subtitle": { "en": "Live Automated Terminal", "fr": "Terminal Automatisé Live", "ar": "تنفيذ آلي مباشر" },
+        "highlighted": true,
+        "price": { "en": "$45 / month", "fr": "45 $ / mois", "ar": "45$ / شهرياً" },
+        "features": {
+          "en": ["Live Deriv Automated Execution", "30-Strategy Gravity Engine & Compass", "Expected-Value (EV) & Risk Gates", "Shadow Trade Telemetry"],
+          "fr": ["Exécution Automatisée Deriv", "Moteur Gravity 30 Stratégies", "Filtres EV & Gestion du Risque", "Télémétrie Trades Fantômes"],
+          "ar": ["تنفيذ آلي مباشر على Deriv", "محرك Gravity بـ 30 استراتيجية", "بوابات القيمة المتوقعة والمخاطر", "تتبع الصفقات الافتراضية"]
+        },
+        "ctaLabel": { "en": "Request Monthly Access", "fr": "Demander l'Accès Mensuel", "ar": "طلب الاشتراك الشهري" },
+        "ctaAction": "whatsapp"
+      },
+      {
+        "id": "annual",
+        "name": { "en": "Annual Pro", "fr": "Pro Annuel", "ar": "المحترف السنوي" },
+        "subtitle": { "en": "Full Quant & Validation Suite", "fr": "Suite Quant & Validation", "ar": "التعلم والتحقق المتقدم" },
+        "price": { "en": "$2,500 / year", "fr": "2 500 $ / an", "ar": "2,500$ / سنوياً" },
+        "features": {
+          "en": ["Everything in Monthly", "GALE Bayesian Adaptive Learning", "Monte Carlo Ruin-Risk Simulation", "Walk-Forward Validation & Priority Support"],
+          "fr": ["Tout le plan Mensuel", "Apprentissage Bayésien GALE", "Simulation Monte Carlo", "Validation Walk-Forward & Support"],
+          "ar": ["كل ميزات الشهري", "محرك التعلم البايزي GALE", "محاكاة مونت كارلو", "تحقق Walk-Forward ودعم أولوية"]
+        },
+        "ctaLabel": { "en": "Request Annual Pro", "fr": "Demander Pro Annuel", "ar": "طلب الباقة السنوية" },
+        "ctaAction": "whatsapp"
+      },
+      {
+        "id": "elite",
+        "name": { "en": "Lifetime Elite", "fr": "Élite à Vie", "ar": "النخبة مدى الحياة" },
+        "subtitle": { "en": "Permanent Access", "fr": "Accès Permanent", "ar": "وصول دائم" },
+        "price": { "en": "$10,000 one-time", "fr": "10 000 $ unique", "ar": "10,000$ دفعة واحدة" },
+        "features": {
+          "en": ["Everything in Annual Pro, forever", "No recurring fees", "All future model & engine upgrades"],
+          "fr": ["Tout le plan Pro Annuel à vie", "Aucun abonnement récurrent", "Toutes les futures mises à jour"],
+          "ar": ["كل ميزات الباقة السنوية للأبد", "بدون رسوم متكررة", "جميع التحديثات المستقبلية"]
+        },
+        "ctaLabel": { "en": "Inquire for Elite", "fr": "Contacter pour Élite", "ar": "استفسر عن باقة النخبة" },
+        "ctaAction": "whatsapp"
+      }
+    ]
+  },
+  "specs": {
+    "requirements": [
+      { "label": { "en": "Platform", "fr": "Plateforme", "ar": "المنصة" }, "value": "Windows 10 / 11 Desktop" },
+      { "label": { "en": "Broker Integration", "fr": "Courtier", "ar": "الوسيط" }, "value": "Deriv WebSocket & OAuth PKCE" },
+      { "label": { "en": "Token Security", "fr": "Sécurité Jeton", "ar": "أمان الرمز" }, "value": "OS-Level Encrypted Storage" },
+      { "label": { "en": "Default Mode", "fr": "Mode par Défaut", "ar": "الوضع الافتراضي" }, "value": "Demo Account + Double Confirm for Real" }
+    ],
+    "faq": [
+      {
+        "q": { "en": "Does SMARTRAD guarantee profits?", "fr": "SMARTRAD garantit-il des profits ?", "ar": "هل يضمن SMARTRAD تحقيق أرباح؟" },
+        "a": { "en": "No. Trading derivatives carries substantial risk of loss. SMARTRAD enforces quantitative filters, risk limits, and transparent telemetry.", "fr": "Non. Le trading comporte des risques importants. SMARTRAD applique des filtres quantitatifs et une gestion stricte du risque.", "ar": "لا، ينطوي التداول على مخاطر خسارة كبيرة. يفرض البرنامج انضباطاً كمياً وحدود مخاطر صارمة فقط." }
+      }
+    ]
+  },
+  "finalCta": {
+    "title": { "en": "Trade With Rules, Not Emotions", "fr": "Tradez Avec des Règles", "ar": "تداول بالقواعد لا بالعواطف" },
+    "subtitle": { "en": "Risk Warning: Derivatives trading involves substantial risk of loss. Only trade capital you can afford to lose.", "fr": "Avertissement : Le trading de dérivés comporte un risque élevé de perte.", "ar": "تحذير مخاطر: ينطوي تداول المشتقات على مخاطر خسارة كبيرة." },
+    "buttonLabel": { "en": "Request Private Access", "fr": "Demander l'Accès", "ar": "طلب الوصول الخاص" },
+    "buttonLink": "/projects/smartrad/register"
+  },
+  "report": {
+    "en": "# Tri-Pillar Decision Engine\nSMARTRAD combines three independent mathematical layers:\n- **Gravity Consensus**: Evaluates 30 strategies simultaneously on every closed candle (no repainting).\n- **Compass 3-Layer Sensor**: Computes a 0–100% confidence score across 7 weighted factors (Trend 25%, Momentum 20%, Agreement 20%, Volatility 10%, Price Action 10%, Regime 10%, Historical Edge 5%).\n- **GALE Bayesian Learning**: Dynamically rewards winning strategies per asset.\n\n# Risk & Expected-Value Gates\n- **EV Gate**: Blocks any candidate whose calibrated win probability fails to clear payout break-even.\n- **Session Guards**: Daily stop-loss, take-profit, cooldowns, drawdown circuit breaker, and small-account protection.\n\n# Honest Telemetry & Validation\n- **Shadow Trades**: Tracks what rejected signals would have done.\n- **Monte Carlo & Walk-Forward**: Quantifies ruin risk and out-of-sample stability.",
+    "fr": "# Moteur de Décision Tri-Piliers\nSMARTRAD combine trois couches mathématiques indépendantes :\n- **Consensus Gravity** : Évalue 30 stratégies à la clôture de chaque bougie.\n- **Boussole Compass** : Score de confiance pondéré sur 7 facteurs (A+ à D).\n- **Apprentissage GALE** : Pondération bayésienne adaptative par actif.\n\n# Filtres EV & Gestion du Risque\n- **Filtre EV** : Bloque tout ordre sans avantage mathématique.\n- **Disjoncteurs** : Stop-loss journalier, take-profit, temporisations et protection du capital.\n\n# Télémétrie & Validation\n- **Trades Fantômes** : Audite l'impact réel de chaque filtre.\n- **Monte Carlo & Walk-Forward** : Mesure du risque de ruine.",
+    "ar": "# محرك القرار ثلاثي الركائز\nيجمع SMARTRAD بين ثلاث طبقات رياضية مستقلة:\n- **محرك Gravity**: يقيّم 30 استراتيجية في آنٍ واحد عند إغلاق كل شمعة.\n- **بوصلة Compass**: تحسب درجة الثقة من 7 عوامل موزونة وتصنف الفرص من A+ إلى D.\n- **التعلم البايزي GALE**: يعدّل أوزان الاستراتيجيات لكل أصل بناءً على الأداء الفعلي.\n\n# بوابات القيمة المتوقعة والمخاطر\n- **بوابة EV**: تمنع أي صفقة لا تتجاوز نقطة التعادل.\n- **حماية الجلسة**: حد الخسارة اليومي، جني الأرباح، وقاطع السحب.\n\n# القياس الشفاف والتحقق\n- **الصفقات الافتراضية**: تسجيل ما كانت ستفعله الإشارات المرفوضة.\n- **مونت كارلو وWalk-Forward**: قياس مخاطر التراجع والتحقق خارج العينة."
+  }
+}

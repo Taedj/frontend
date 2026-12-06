@@ -7,6 +7,7 @@ import {
 } from "@tanstack/react-query";
 import clientLogger from "../lib/clientLogger";
 import { PortfolioDataProvider } from "../components/PortfolioDataProvider";
+import { EcosystemLocaleProvider } from "../components/Projects/EcosystemLocaleProvider";
 import "./globals.css";
 
 
@@ -47,7 +48,11 @@ export default function RootLayout({
             crossOrigin="anonymous"
           ></script>
         </head>
-        <body><PortfolioDataProvider>{children}</PortfolioDataProvider></body>
+        <body>
+          <EcosystemLocaleProvider>
+            <PortfolioDataProvider>{children}</PortfolioDataProvider>
+          </EcosystemLocaleProvider>
+        </body>
       </html>
     </QueryClientProvider>
   );

@@ -1,3 +1,4 @@
+import { getAllManifestCards } from '@/lib/ecosystem';
 import { getProjects } from '@/lib/github';
 import { NextResponse } from 'next/server';
 
@@ -7,8 +8,14 @@ const BACKEND_URL =
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
+  // 1. Prefer synced rich trilingual manifests (includes Stepcrolio & all 6 products)
+  const manifestCards = getAllManifestCards();
+  if (manifestCards.length > 0) {
+    return NextResponse.json(manifestCards);
+  }
+
+  // 2. Try Django backend
   try {
-    // 1. Try to fetch dynamic ecosystem projects from Django backend first
     const backendUrl = `${BACKEND_URL.replace(/\/$/, '')}/home/ecosystem-projects/`;
     const res = await fetch(backendUrl, {
       cache: 'no-store',
@@ -23,10 +30,10 @@ export async function GET() {
       }
     }
   } catch (err) {
-    console.warn('[Ecosystem Projects] Backend fetch failed, falling back to local/GitHub:', err);
+    console.warn('[Ecosystem Projects] Backend fetch failed, falling back to GitHub:', err);
   }
 
-  // 2. Fallback to existing GitHub / local sync file if backend returns empty or error
+  // 3. Fallback to GitHub / local sync
   try {
     const projects = await getProjects();
     return NextResponse.json(projects);

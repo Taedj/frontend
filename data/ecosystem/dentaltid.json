@@ -1,0 +1,209 @@
+{
+  "slug": "dentaltid",
+  "name": "DentalTid",
+  "brand": "Taedj Dev",
+  "category": { "en": "Clinical Software", "fr": "Logiciel Clinique", "ar": "برمجيات طبية" },
+  "status": "live",
+  "badge": { "en": "Offline-First + LAN Sync", "fr": "Hors-ligne + Sync LAN", "ar": "يعمل دون إنترنت + مزامنة محلية" },
+  "archetype": "clinical-desktop",
+  "privacyProfile": "dentaltid",
+  "platforms": ["Windows Desktop", "LAN Multi-PC", "Firebase Sync"],
+  "techStack": ["Flutter Desktop", "SQLCipher AES-256", "Shelf WebSocket LAN", "Twain Scanner", "PDF & QR", "PlutoGrid"],
+  "capabilities": {
+    "hasRegister": true,
+    "hasDashboard": true,
+    "hasPricing": true,
+    "hasFeatures": true,
+    "downloadUrl": "https://www.dropbox.com/scl/fi/shr54fc5j8lukcd3huz5h/DentalT-D_x64_setup.exe?rlkey=vmq60in2skpkqele52nxk4xnw&st=bqkbdm5b&dl=1",
+    "repoUrl": "https://github.com/Taedj/dentaltid"
+  },
+  "card": {
+    "description": {
+      "en": "Offline-first dental clinic command center with AES-256 SQLCipher storage, real-time LAN staff sync, digital prescriptions, imaging, and finance.",
+      "fr": "Centre de commande dentaire hors-ligne avec base SQLCipher AES-256, sync LAN temps réel, ordonnances QR, imagerie et finances.",
+      "ar": "مركز قيادة متكامل لعيادات طب الأسنان يعمل دون إنترنت مع تشفير AES-256 ومزامنة فورية عبر الشبكة المحلية ووصفات رقمية."
+    },
+    "image": "/assets/projects/dentaltid/card.png",
+    "videoPreview": "/assets/projects/dentaltid/feature1.webm",
+    "logo": "/assets/projects/dentaltid/logo.png"
+  },
+  "hero": {
+    "title": { "en": "DentalTid", "fr": "DentalTid", "ar": "دينتال تيد" },
+    "subtitle": {
+      "en": "The offline-first command center for modern dental clinics: encrypted patient records, multi-PC LAN teamwork, Twain imaging, and financial auditing.",
+      "fr": "Le centre de commande hors-ligne des cabinets dentaires modernes : dossiers chiffrés, travail d'équipe LAN, imagerie Twain et suivi financier.",
+      "ar": "مركز القيادة لعيادات طب الأسنان الحديثة: سجلات مرضى مشفرة، عمل جماعي عبر الشبكة المحلية، تصوير طبي، وتدقيق مالي دقيق."
+    },
+    "heroType": "desktop",
+    "media": "/assets/projects/dentaltid/cover.mp4",
+    "poster": "/assets/projects/dentaltid/cover.png",
+    "videoLink": "https://youtu.be/2f1kAeoPVD4",
+    "primaryCta": {
+      "label": { "en": "Download for Windows", "fr": "Télécharger pour Windows", "ar": "تحميل لنظام ويندوز" },
+      "link": "https://www.dropbox.com/scl/fi/shr54fc5j8lukcd3huz5h/DentalT-D_x64_setup.exe?rlkey=vmq60in2skpkqele52nxk4xnw&st=bqkbdm5b&dl=1",
+      "external": true
+    },
+    "secondaryCta": {
+      "label": { "en": "Technical Manual", "fr": "Manuel Technique", "ar": "الدليل التقني" },
+      "link": "/projects/dentaltid/features"
+    },
+    "tertiaryCta": {
+      "label": { "en": "Register Clinic", "fr": "Inscrire la Clinique", "ar": "تسجيل العيادة" },
+      "link": "/projects/dentaltid/register"
+    }
+  },
+  "metrics": [
+    { "value": "AES-256", "label": { "en": "Encrypted SQLCipher DB", "fr": "Base SQLCipher Chiffrée", "ar": "تشفير قاعدة البيانات" } },
+    { "value": "LAN Sync", "label": { "en": "Real-Time Staff WebSocket", "fr": "Sync Équipe Temps Réel", "ar": "مزامنة فورية للطاقم" } },
+    { "value": "30 Days", "label": { "en": "Full-Feature Free Trial", "fr": "Essai Complet Gratuit", "ar": "تجربة مجانية كاملة" } },
+    { "value": "EN / FR / AR", "label": { "en": "Full RTL Localization", "fr": "Interface Trilingue RTL", "ar": "دعم ثلاثي اللغات" } }
+  ],
+  "chapters": [
+    {
+      "id": "dashboard",
+      "title": { "en": "Unified Clinic Dashboard", "fr": "Tableau de Bord Clinique Unifié", "ar": "لوحة تحكم العيادة الموحدة" },
+      "description": {
+        "en": "Consolidates today's appointments, emergency queue counter, clinical alerts, and financial KPIs into a zero-latency desktop workspace.",
+        "fr": "Regroupe les rendez-vous du jour, la file d'urgence, les alertes cliniques et les indicateurs financiers dans une vue rapide.",
+        "ar": "تجمع مواعيد اليوم، عداد الحالات الطارئة، التنبيهات السريرية، والمؤشرات المالية في واجهة واحدة فائقة السرعة."
+      },
+      "highlights": {
+        "en": ["Live emergency & waiting queue counter", "Instant patient search by name, ID, or phone", "Works 100% offline with local SQLCipher storage"],
+        "fr": ["Compteur d'urgences et file d'attente en direct", "Recherche patient instantanée", "Fonctionne 100% hors-ligne avec SQLCipher"],
+        "ar": ["عداد مباشر للحالات الطارئة والانتظار", "بحث فوري عن المرضى", "يعمل 100% دون إنترنت مع تشفير محلي"]
+      },
+      "media": "/assets/projects/dentaltid/feature1.webm",
+      "poster": "/assets/projects/dentaltid/feature1.png"
+    },
+    {
+      "id": "practice-suite",
+      "title": { "en": "Patients, Inventory & Financial Auditing", "fr": "Patients, Stocks & Audit Financier", "ar": "سجلات المرضى والمخزون والمالية" },
+      "description": {
+        "en": "Manage comprehensive dental treatment sessions, inventory supplies, lab costs, and automated billing in one integrated PlutoGrid-powered suite.",
+        "fr": "Gérez les séances de soins, les stocks, les frais de laboratoire et la facturation automatisée dans un espace intégré.",
+        "ar": "إدارة شاملة لجلسات العلاج، مخزون المستلزمات، تكاليف المخبر، والفوترة الآلية في مساحة عمل متكاملة."
+      },
+      "highlights": {
+        "en": ["Per-visit treatment & payment logs", "Inventory stock alerts & lab expense tracking", "CSV & PDF financial reporting"],
+        "fr": ["Suivi des paiements par séance", "Alertes de stock et frais de laboratoire", "Rapports financiers CSV et PDF"],
+        "ar": ["سجل العلاجات والمدفوعات لكل زيارة", "تنبيهات المخزون ومصاريف المخبر", "تقارير مالية بصيغة CSV و PDF"]
+      },
+      "media": "/assets/projects/dentaltid/feature2.webm",
+      "poster": "/assets/projects/dentaltid/feature2.png"
+    },
+    {
+      "id": "clinical-network",
+      "title": { "en": "LAN Multi-PC Sync, Twain Imaging & QR Prescriptions", "fr": "Sync LAN, Imagerie Twain & Ordonnances QR", "ar": "شبكة العيادة المحلية، التصوير، والوصفات الرقمية" },
+      "description": {
+        "en": "Connect receptionists, assistants, and dentists over your clinic LAN via built-in WebSockets, scan documents directly via Twain, and print QR-verified prescriptions.",
+        "fr": "Connectez réception, assistants et dentistes sur le réseau local, numérisez via Twain et imprimez des ordonnances avec QR code.",
+        "ar": "اربط الاستقبال والمساعدين والأطباء عبر الشبكة المحلية، امسح الوثائق والأشعة مباشرة، واطبع وصفات طبية برمز QR."
+      },
+      "highlights": {
+        "en": ["Built-in Shelf WebSocket LAN server & auto-discovery", "Direct Twain scanner & image attachment", "Printable PDF prescriptions with QR verification"],
+        "fr": ["Serveur LAN WebSocket intégré avec découverte auto", "Numérisation directe Twain", "Ordonnances PDF avec QR code"],
+        "ar": ["خادم مزامنة محلي مدمج مع اكتشاف تلقائي", "دعم الماسح الضوئي Twain مباشرة", "وصفات طبية PDF مزودة برمز QR"]
+      },
+      "media": "/assets/projects/dentaltid/feature3.webm",
+      "poster": "/assets/projects/dentaltid/feature3.png"
+    }
+  ],
+  "vision": {
+    "en": "Precision is the heartbeat of modern dentistry.",
+    "fr": "La précision est le cœur de la dentisterie moderne.",
+    "ar": "الدقة هي نبض طب الأسنان الحديث."
+  },
+  "pricing": {
+    "showCurrencyToggle": true,
+    "showDurationToggle": true,
+    "allowLifetime": true,
+    "plans": [
+      {
+        "id": "trial",
+        "name": { "en": "Trial (30 Days)", "fr": "Essai (30 Jours)", "ar": "تجربة (30 يوماً)" },
+        "subtitle": { "en": "Full Evaluation", "fr": "Évaluation Complète", "ar": "تقييم شامل" },
+        "price": { "en": "Free", "fr": "Gratuit", "ar": "مجاني" },
+        "prices": {
+          "DZD": { "monthly": "Free", "yearly": "Free", "lifetime": "Free" },
+          "USD": { "monthly": "Free", "yearly": "Free", "lifetime": "Free" },
+          "EUR": { "monthly": "Free", "yearly": "Free", "lifetime": "Free" }
+        },
+        "features": {
+          "en": ["Up to 100 Patients & Appointments", "All Clinical & Finance Modules Unlocked", "Encrypted Local SQLCipher Backup"],
+          "fr": ["Jusqu'à 100 Patients & Rendez-vous", "Toutes les fonctionnalités débloquées", "Sauvegarde locale SQLCipher chiffrée"],
+          "ar": ["حتى 100 مريض وموعد", "جميع الميزات السريرية والمالية مفتوحة", "نسخ احتياطي محلي مشفر"]
+        },
+        "ctaLabel": { "en": "Download 30-Day Trial", "fr": "Télécharger l'Essai", "ar": "تحميل النسخة التجريبية" },
+        "ctaAction": "download",
+        "ctaLink": "https://www.dropbox.com/scl/fi/shr54fc5j8lukcd3huz5h/DentalT-D_x64_setup.exe?rlkey=vmq60in2skpkqele52nxk4xnw&st=bqkbdm5b&dl=1"
+      },
+      {
+        "id": "premium",
+        "name": { "en": "Premium", "fr": "Premium", "ar": "بريميوم" },
+        "subtitle": { "en": "For Standard Clinics", "fr": "Cliniques Standards", "ar": "للعيادات القياسية" },
+        "badge": { "en": "Popular", "fr": "Populaire", "ar": "الأكثر طلباً" },
+        "highlighted": true,
+        "price": { "en": "2,000 DZD /mo", "fr": "2 000 DZD /mois", "ar": "2,000 دج / شهرياً" },
+        "prices": {
+          "DZD": { "monthly": "2,000 DZD /mo", "yearly": "19,000 DZD /yr", "lifetime": "45,000 DZD" },
+          "USD": { "monthly": "$15 /mo", "yearly": "$140 /yr", "lifetime": "$320" },
+          "EUR": { "monthly": "€14 /mo", "yearly": "€130 /yr", "lifetime": "€299" }
+        },
+        "features": {
+          "en": ["Unlimited Patients & Appointments", "Cloud Backup & Restore", "LAN Multi-PC Staff Sync", "WhatsApp Patient Reminders"],
+          "fr": ["Patients & Rendez-vous illimités", "Sauvegarde & Restauration Cloud", "Sync LAN Multi-PC", "Rappels WhatsApp"],
+          "ar": ["مرضى ومواعيد غير محدودة", "نسخ واستعادة سحابية", "مزامنة الشبكة المحلية للطاقم", "تذكير المرضى عبر واتساب"]
+        },
+        "ctaLabel": { "en": "Order Premium", "fr": "Commander Premium", "ar": "طلب باقة بريميوم" },
+        "ctaAction": "whatsapp"
+      },
+      {
+        "id": "crown",
+        "name": { "en": "CROWN", "fr": "CROWN", "ar": "كراون" },
+        "subtitle": { "en": "For Multi-Chair Power Clinics", "fr": "Cliniques Avancées", "ar": "للعيادات المتقدمة" },
+        "price": { "en": "4,000 DZD /mo", "fr": "4 000 DZD /mois", "ar": "4,000 دج / شهرياً" },
+        "prices": {
+          "DZD": { "monthly": "4,000 DZD /mo", "yearly": "38,000 DZD /yr", "lifetime": "85,000 DZD" },
+          "USD": { "monthly": "$29 /mo", "yearly": "$270 /yr", "lifetime": "$590" },
+          "EUR": { "monthly": "€27 /mo", "yearly": "€250 /yr", "lifetime": "€540" }
+        },
+        "features": {
+          "en": ["Everything in Premium", "Advanced Analytics & Revenue Trends", "QR Digital Prescriptions & Twain Imaging", "Priority Support"],
+          "fr": ["Tout le plan Premium", "Analyses avancées & revenus", "Ordonnances QR & Imagerie Twain", "Support prioritaire"],
+          "ar": ["كل ميزات بريميوم", "تحليلات متقدمة للإيرادات", "وصفات QR وتصوير طبي Twain", "دعم فني ذو أولوية"]
+        },
+        "ctaLabel": { "en": "Order CROWN", "fr": "Commander CROWN", "ar": "طلب باقة كراون" },
+        "ctaAction": "whatsapp"
+      }
+    ]
+  },
+  "specs": {
+    "requirements": [
+      { "label": { "en": "Operating System", "fr": "Système", "ar": "نظام التشغيل" }, "value": "Windows 10 / 11 (x64)" },
+      { "label": { "en": "Local Storage", "fr": "Stockage Local", "ar": "التخزين المحلي" }, "value": "SQLCipher AES-256 Encrypted" },
+      { "label": { "en": "Team Networking", "fr": "Réseau Équipe", "ar": "شبكة الفريق" }, "value": "Built-in LAN WebSocket Sync" },
+      { "label": { "en": "Languages", "fr": "Langues", "ar": "اللغات" }, "value": "English, Français, العربية (RTL)" }
+    ],
+    "faq": [
+      {
+        "q": { "en": "Does DentalTid work without internet?", "fr": "DentalTid fonctionne-t-il sans internet ?", "ar": "هل يعمل DentalTid بدون إنترنت؟" },
+        "a": { "en": "Yes. All patient records, appointments, prescriptions, and billing run 100% locally in encrypted SQLCipher.", "fr": "Oui. Tous les dossiers, rendez-vous et factures fonctionnent à 100% hors-ligne en SQLCipher chiffré.", "ar": "نعم، جميع سجلات المرضى والمواعيد والفواتير تعمل محلياً 100% داخل قاعدة بيانات مشفرة." }
+      },
+      {
+        "q": { "en": "Can receptionists and assistants connect on separate PCs?", "fr": "Les assistants peuvent-ils se connecter depuis d'autres PC ?", "ar": "هل يمكن لموظفي الاستقبال والمساعدين العمل من أجهزة أخرى؟" },
+        "a": { "en": "Yes. DentalTid includes a built-in LAN WebSocket sync server so multiple clinic PCs stay synchronized in real time.", "fr": "Oui. Le serveur LAN WebSocket intégré synchronise plusieurs postes du cabinet en temps réel.", "ar": "نعم، يتضمن البرنامج خادم مزامنة محلي يربط أجهزة العيادة في الوقت الفعلي." }
+      }
+    ]
+  },
+  "finalCta": {
+    "title": { "en": "Modernize Your Clinic Today", "fr": "Modernisez Votre Clinique", "ar": "طوّر عيادتك اليوم" },
+    "subtitle": { "en": "Create your clinic cloud profile or download the Windows installer now.", "fr": "Créez votre profil clinique ou téléchargez l'installateur Windows.", "ar": "أنشئ ملف عيادتك أو حمّل برنامج التثبيت لنظام ويندوز الآن." },
+    "buttonLabel": { "en": "Register Clinic", "fr": "Inscrire la Clinique", "ar": "سجل عيادتك الآن" },
+    "buttonLink": "/projects/dentaltid/register"
+  },
+  "report": {
+    "en": "# Offline-First Clinical Architecture\nDentalTid stores every patient profile, visit, prescription, and financial entry inside an **AES-256 encrypted SQLCipher** database on your clinic PC.\n- **Zero Internet Dependency**: Continue consultations smoothly even during outages.\n- **Optional Cloud Backup**: Encrypted snapshots to Firebase for disaster recovery.\n\n# Real-Time LAN Staff Synchronization\nConnect reception desks, assistants, and doctors across your clinic's local network using the built-in **Shelf WebSocket LAN server**.\n- **Role-Based Access**: Separate permissions for dentists, assistants, and receptionists.\n- **Instant Updates**: Appointments and emergency queue changes reflect immediately.\n\n# Digital Prescriptions, Twain Imaging & Finance\n- **QR PDF Prescriptions**: Generate printable, verifiable prescriptions in seconds.\n- **Twain Scanner Support**: Scan X-rays and documents straight into patient folders.\n- **Financial Auditing**: Track revenue, lab fees, inventory stock, and monthly ROI.",
+    "fr": "# Architecture Clinique Hors-Ligne\nDentalTid stocke chaque dossier patient, visite, ordonnance et écriture financière dans une base **SQLCipher chiffrée AES-256**.\n- **Indépendance Totale**: Travaillez même sans connexion internet.\n- **Sauvegarde Cloud Optionnelle**: Instantanés chiffrés sur Firebase.\n\n# Synchronisation LAN Temps Réel\nReliez réception, assistants et praticiens sur le réseau local via le **serveur WebSocket LAN intégré**.\n- **Accès par Rôles**: Permissions dédiées par poste.\n- **Mises à Jour Instantanées**: File d'attente et rendez-vous synchronisés en direct.\n\n# Ordonnances QR, Imagerie Twain & Finances\n- **Ordonnances PDF + QR**: Génération et impression en un clic.\n- **Scanner Twain Intégré**: Numérisation directe des radios et documents.\n- **Audit Financier**: Suivi des recettes, frais de laboratoire et stocks.",
+    "ar": "# بنية سريرية تعمل دون إنترنت\nيحفظ DentalTid جميع ملفات المرضى والزيارات والوصفات والعمليات المالية داخل قاعدة بيانات **SQLCipher مشفرة بـ AES-256**.\n- **استمرارية تامة**: اعمل بسلاسة حتى عند انقطاع الإنترنت.\n- **نسخ احتياطي سحابي اختياري**: حفظ مشفر على السحابة للاستعادة السريعة.\n\n# مزامنة فورية للطاقم عبر الشبكة المحلية\nاربط مكتب الاستقبال والمساعدين والأطباء عبر **خادم WebSocket LAN المدمج**.\n- **صلاحيات حسب الدور**: تحكم دقيق فيما يراه ويعدله كل موظف.\n- **تحديث لحظي**: المواعيد وقائمة الطوارئ تتزامن فوراً.\n\n# الوصفات الرقمية والتصوير الطبي والمالية\n- **وصفات PDF برمز QR**: إصدار وطباعة فورية.\n- **دعم الماسح الضوئي Twain**: أرشفة الأشعة والوثائق مباشرة في ملف المريض.\n- **التدقيق المالي**: متابعة الإيرادات ومصاريف المخبر والمخزون."
+  }
+}

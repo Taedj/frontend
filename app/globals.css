@@ -63,3 +63,7 @@ html {
 header, nav {
   background: transparent !important;
 }
+
+html:has(.ecosystem-root) {
+  font-size: 100%;
+}

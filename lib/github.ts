@@ -1,5 +1,7 @@
 import fs from 'fs';
 import path from 'path';
+import type { ProjectManifest } from '@/types/ecosystem';
+import { getAllManifestCards, getManifestBySlug } from '@/lib/ecosystem';
 
 const GITHUB_USERNAME = 'Taedj';
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
@@ -117,6 +119,7 @@ export interface ProjectDetails {
     ar: string;
     fr: string;
   };
+  manifest?: ProjectManifest;
   debug?: {
     branch: string;
     repoName: string;
@@ -186,6 +189,10 @@ async function getRepoInfo(repoName: string): Promise<GitHubRepo | null> {
  * Fetches all projects that have a CONTROL_WEBSITE folder
  */
 export async function getProjects() {
+  const manifestCards = getAllManifestCards();
+  if (manifestCards.length > 0) {
+    return manifestCards;
+  }
   try {
     // If token is present, we use /user/repos to get all repos (including private). 
     // Otherwise we use /users/Taedj/repos for public only.
@@ -545,7 +552,7 @@ async function fetchDjangoEcosystemProject(slug: string): Promise<ProjectDetails
       },
       chapters,
       vision: p.vision || '',
-      visionTranslations: p.vision_quote_ar ? { ar: p.vision_quote_ar } : undefined,
+      visionTranslations: (p.vision_quote_ar || p.vision_quote_fr) ? { ar: p.vision_quote_ar, fr: p.vision_quote_fr } : undefined,
       finalCta: {
         title: p.finalCta?.title || `Ready to explore ${p.name}?`,
         subtitle: p.finalCta?.subtitle || '',
@@ -560,7 +567,7 @@ async function fetchDjangoEcosystemProject(slug: string): Promise<ProjectDetails
         buttonTextSize: 16,
         sectionSpacing: 64,
         borderRadius: 12,
-        brandLogo: '',
+        brandLogo: p.brand_logo || p.brand_logo_url || `/assets/projects/${slugLower}/logo.png`,
         heroBackground: '#0B0D11',
         heroImgWidth: 100,
         heroImgOffsetY: 0,
@@ -584,7 +591,112 @@ async function fetchDjangoEcosystemProject(slug: string): Promise<ProjectDetails
   }
 }
 
+function manifestToProjectDetails(m: ProjectManifest): ProjectDetails {
+  const isMobile = m.hero.heroType === 'mobile';
+  return {
+    config: {
+      name: m.name,
+      slug: m.slug,
+      brand: m.brand,
+      category: m.category.en,
+      status: m.status,
+      brandLogo: m.card.logo,
+    },
+    hero: {
+      title: m.hero.title.en,
+      subtitle: m.hero.subtitle.en,
+      ctaPrimaryLabel: m.hero.primaryCta.label.en,
+      ctaPrimaryLink: m.hero.primaryCta.link,
+      ctaSecondaryLabel: m.hero.secondaryCta.label.en,
+      ctaSecondaryLink: m.hero.secondaryCta.link,
+      ctaTertiaryLabel: m.hero.tertiaryCta?.label.en || '',
+      ctaTertiaryLink: m.hero.tertiaryCta?.link || '',
+      image: m.hero.media,
+      translations: {
+        ar: {
+          title: m.hero.title.ar,
+          subtitle: m.hero.subtitle.ar,
+          ctaPrimaryLabel: m.hero.primaryCta.label.ar,
+          ctaSecondaryLabel: m.hero.secondaryCta.label.ar,
+          ctaTertiaryLabel: m.hero.tertiaryCta?.label.ar || '',
+        },
+        fr: {
+          title: m.hero.title.fr,
+          subtitle: m.hero.subtitle.fr,
+          ctaPrimaryLabel: m.hero.primaryCta.label.fr,
+          ctaSecondaryLabel: m.hero.secondaryCta.label.fr,
+          ctaTertiaryLabel: m.hero.tertiaryCta?.label.fr || '',
+        },
+      },
+    },
+    chapters: m.chapters.map((c) => ({
+      title: c.title.en,
+      description: c.description.en,
+      image: c.media,
+      videoLink: c.videoLink,
+      styles: { imgWidth: 100, imgOffsetY: 0, imgScale: 100 },
+      translations: {
+        ar: { title: c.title.ar, description: c.description.ar },
+        fr: { title: c.title.fr, description: c.description.fr },
+      },
+    })),
+    vision: m.vision.en,
+    visionTranslations: { ar: m.vision.ar, fr: m.vision.fr },
+    finalCta: {
+      title: m.finalCta.title.en,
+      subtitle: m.finalCta.subtitle.en,
+      buttonLabel: m.finalCta.buttonLabel.en,
+      buttonLink: m.finalCta.buttonLink,
+      translations: {
+        ar: { title: m.finalCta.title.ar, subtitle: m.finalCta.subtitle.ar, buttonLabel: m.finalCta.buttonLabel.ar },
+        fr: { title: m.finalCta.title.fr, subtitle: m.finalCta.subtitle.fr, buttonLabel: m.finalCta.buttonLabel.fr },
+      },
+    },
+    styles: {
+      heroTitleSize: 96,
+      finalCtaTitleSize: 64,
+      buttonPaddingX: 32,
+      buttonPaddingY: 16,
+      buttonTextSize: 18,
+      sectionSpacing: 100,
+      borderRadius: 24,
+      brandLogo: m.card.logo || '',
+      heroBackground: '',
+      heroImgWidth: 100,
+      heroImgOffsetY: 0,
+      heroImgScale: 100,
+      heroVideoWidth: 0,
+      heroVideoHeight: 0,
+      fontScale: 100,
+      heroSubtitleSize: 24,
+      chapterTitleSize: 48,
+      chapterDescSize: 20,
+      pricingNameSize: 24,
+      reportTitleSize: 48,
+      reportTextSize: 18,
+      heroVideoLink: m.hero.videoLink,
+      heroType: isMobile ? 'mobile' : m.hero.heroType,
+    },
+    pricing: m.pricing.plans.map((pl) => ({
+      name: pl.name.en,
+      subtitle: pl.subtitle.en,
+      price: pl.price.en,
+      features: pl.features.en,
+      translations: {
+        ar: { name: pl.name.ar, subtitle: pl.subtitle.ar, price: pl.price.ar, features: pl.features.ar },
+        fr: { name: pl.name.fr, subtitle: pl.subtitle.fr, price: pl.price.fr, features: pl.features.fr },
+      },
+    })),
+    report: m.report,
+    manifest: m,
+  };
+}
+
 export async function getProjectBySlug(slug: string): Promise<ProjectDetails | null> {
+  const manifest = getManifestBySlug(slug);
+  if (manifest) {
+    return manifestToProjectDetails(manifest);
+  }
   const djangoProject = await fetchDjangoEcosystemProject(slug);
   if (djangoProject) return djangoProject;
   try {

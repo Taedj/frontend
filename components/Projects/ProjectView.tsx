@@ -1,415 +1,759 @@
-
 'use client';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { FaArrowLeft, FaDownload, FaRocket, FaGlobe } from 'react-icons/fa';
-import { ProjectDetails } from '@/lib/github';
+import {
+  FaArrowLeft,
+  FaBookOpen,
+  FaCheck,
+  FaChevronDown,
+  FaDownload,
+  FaExternalLinkAlt,
+  FaGlobe,
+  FaGooglePlay,
+  FaRocket,
+  FaShieldAlt,
+  FaUserPlus,
+  FaWhatsapp,
+} from 'react-icons/fa';
+import type { ProjectDetails } from '@/lib/github';
+import type { ProjectPricingTier } from '@/types/ecosystem';
+import { getYouTubeEmbedUrl } from '@/lib/mediaUtils';
+import { LanguageSwitcher, useEcosystemLocale } from './EcosystemLocaleProvider';
 
-interface CurrencyConfig {
-    symbol: string;
-    position: 'prefix' | 'suffix';
-    plans: Record<string, {
-        monthly: string;
-        yearly: string;
-        lifetime: string;
-    }>;
+const WHATSAPP_NUMBER = '213657293332';
+
+function isVideoAsset(src: string): boolean {
+  const clean = src.split('?')[0].toLowerCase();
+  return clean.endsWith('.mp4') || clean.endsWith('.webm') || clean.endsWith('.mov');
+}
+
+function MediaFrame({
+  src,
+  poster,
+  youtubeUrl,
+  alt,
+  heroType = 'desktop',
+  demoUrl,
+}: {
+  src: string;
+  poster?: string;
+  youtubeUrl?: string;
+  alt: string;
+  heroType?: 'desktop' | 'mobile' | 'web';
+  demoUrl?: string;
+}) {
+  const embed = getYouTubeEmbedUrl(youtubeUrl);
+  const [imgError, setImgError] = useState(false);
+
+  const inner = embed ? (
+    <iframe
+      src={embed}
+      title={alt}
+      className="w-full h-full border-0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowFullScreen
+    />
+  ) : src && isVideoAsset(src) ? (
+    <video
+      src={src}
+      poster={poster}
+      autoPlay
+      muted
+      loop
+      playsInline
+      controls
+      className="w-full h-full object-contain bg-[#06080B]"
+    />
+  ) : src && !imgError ? (
+    <img
+      src={src}
+      alt={alt}
+      onError={() => setImgError(true)}
+      className="w-full h-full object-contain bg-[#06080B]"
+    />
+  ) : (
+    <div className="w-full h-full flex items-center justify-center bg-[#0D1117] text-neutral-500 text-lg">
+      {alt}
+    </div>
+  );
+
+  if (heroType === 'mobile') {
+    return (
+      <div className="mx-auto max-w-[340px] rounded-[2.75rem] border-[6px] border-white/15 bg-[#0A0C10] p-2 shadow-[0_25px_90px_rgba(16,185,129,0.18)]">
+        <div className="mx-auto mb-2 h-1.5 w-16 rounded-full bg-white/15" />
+        <div className="aspect-[9/19] w-full overflow-hidden rounded-[2.1rem] bg-black">
+          {inner}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0A0C10] shadow-[0_25px_100px_rgba(16,185,129,0.12)]">
+      <div className="flex items-center justify-between border-b border-white/10 bg-[#12161F] px-4 py-2.5" dir="ltr">
+        <div className="flex items-center gap-2">
+          <span className="h-3 w-3 rounded-full bg-rose-500/80" />
+          <span className="h-3 w-3 rounded-full bg-amber-400/80" />
+          <span className="h-3 w-3 rounded-full bg-emerald-400/80" />
+        </div>
+        {demoUrl ? (
+          <a
+            href={demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="truncate max-w-[60%] rounded-full bg-black/40 px-3 py-1 text-xs text-neutral-300 hover:text-emerald-400 transition-colors"
+          >
+            {demoUrl.replace(/^https?:\/\//, '')}
+          </a>
+        ) : (
+          <span className="text-xs font-medium tracking-wider text-neutral-400 uppercase">
+            {alt}
+          </span>
+        )}
+        <div className="w-10" />
+      </div>
+      <div className="aspect-video w-full bg-[#06080B]">{inner}</div>
+    </div>
+  );
 }
 
 export default function ProjectView({ data }: { data: ProjectDetails }) {
-    const { config, hero, chapters, vision, visionTranslations, finalCta, styles, pricing, remotePricing } = data;
-    const [currency, setCurrency] = useState('DZD');
-    const [duration, setDuration] = useState<'monthly' | 'yearly' | 'lifetime'>('yearly');
-    const [lang, setLang] = useState<'en' | 'ar' | 'fr'>('en');
+  const { lang, isRtl, t } = useEcosystemLocale();
+  const manifest = data.manifest;
 
-    const isRtl = lang === 'ar';
+  const [currency, setCurrency] = useState<'DZD' | 'USD' | 'EUR'>('DZD');
+  const [duration, setDuration] = useState<'monthly' | 'yearly' | 'lifetime'>('yearly');
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [logoError, setLogoError] = useState(false);
 
-    // Helper to get localized content
-    const tHero = lang === 'en' ? hero : (hero.translations?.[lang] || hero);
-    const tVision = lang === 'en' ? vision : (visionTranslations?.[lang] || vision);
-    const tFinalCta = lang === 'en' ? finalCta : (finalCta.translations?.[lang] || finalCta);
+  const ui = {
+    en: {
+      back: 'Back to Projects Hub',
+      manual: 'Technical Manual',
+      register: 'Register / Trial',
+      portal: 'Portal',
+      privacy: 'Privacy Policy',
+      highlights: 'Key Capabilities',
+      choosePlan: 'Plans & Licensing',
+      monthly: 'Monthly',
+      yearly: 'Yearly',
+      lifetime: 'Lifetime',
+      specsTitle: 'System & Technical Specifications',
+      faqTitle: 'Frequently Asked Questions',
+      ecosystem: 'TAEDJ DEV ECOSYSTEM',
+      rights: 'All rights reserved.',
+      whatsappMsg: (planName: string, price: string) =>
+        `Hello ${data.config.brand}, I would like to inquire about the "${planName}" plan (${duration}) for ${data.config.name} (${price} - ${currency}).`,
+    },
+    fr: {
+      back: 'Retour au Hub des Projets',
+      manual: 'Manuel Technique',
+      register: 'Inscription / Essai',
+      portal: 'Portail',
+      privacy: 'Politique de Confidentialité',
+      highlights: 'Capacités Clés',
+      choosePlan: 'Offres & Licences',
+      monthly: 'Mensuel',
+      yearly: 'Annuel',
+      lifetime: 'À vie',
+      specsTitle: 'Spécifications Techniques',
+      faqTitle: 'Questions Fréquentes',
+      ecosystem: 'ÉCOSYSTÈME TAEDJ DEV',
+      rights: 'Tous droits réservés.',
+      whatsappMsg: (planName: string, price: string) =>
+        `Bonjour ${data.config.brand}, je souhaite obtenir des informations sur le plan "${planName}" (${duration}) pour ${data.config.name} (${price} - ${currency}).`,
+    },
+    ar: {
+      back: 'العودة إلى مركز المشاريع',
+      manual: 'الدليل التقني',
+      register: 'التسجيل / التجربة',
+      portal: 'البوابة',
+      privacy: 'سياسة الخصوصية',
+      highlights: 'القدرات الأساسية',
+      choosePlan: 'الخطط والتراخيص',
+      monthly: 'شهري',
+      yearly: 'سنوي',
+      lifetime: 'مدى الحياة',
+      specsTitle: 'المواصفات التقنية للنظام',
+      faqTitle: 'الأسئلة الشائعة',
+      ecosystem: 'منظومة تيدج ديف',
+      rights: 'جميع الحقوق محفوظة.',
+      whatsappMsg: (planName: string, price: string) =>
+        `مرحباً ${data.config.brand}، أرغب في الاستفسار عن خطة "${planName}" (${duration}) لبرنامج ${data.config.name} (${price} - ${currency}).`,
+    },
+  }[lang];
 
-    // Static UI Translations
-    const ui = {
-        en: {
-            back: 'Back to Projects Hub',
-            choosePlan: 'Choose Your Plan',
-            selectPlan: 'Select Plan',
-            features: 'Features',
-            visualComing: 'Visual Coming Soon',
-            ecosystem: 'TAEDJ ECOSYSTEM',
-            finality: 'Finality through Precision.',
-            privacy: 'Privacy Policy'
-        },
-        ar: {
-            back: 'العودة إلى مركز المشاريع',
-            choosePlan: 'اختر خطتك',
-            selectPlan: 'اختر الخطة',
-            features: 'الميزات',
-            visualComing: 'العرض المرئي قريباً',
-            ecosystem: 'منظومة تيدج',
-            finality: 'النهائية من خلال الدقة.',
-            privacy: 'سياسة الخصوصية'
-        },
-        fr: {
-            back: 'Retour au Hub des Projets',
-            choosePlan: 'Choisissez Votre Plan',
-            selectPlan: 'Choisir le Plan',
-            features: 'Fonctionnalités',
-            visualComing: 'Visuel bientôt disponible',
-            ecosystem: 'ÉCOSYSTÈME TAEDJ',
-            finality: 'La finalité par la précision.',
-            privacy: 'Politique de Confidentialité'
-        }
-    }[lang];
+  const heroTitle = manifest
+    ? t(manifest.hero.title)
+    : lang === 'en'
+      ? data.hero.title
+      : data.hero.translations?.[lang]?.title || data.hero.title;
 
-    const getPrice = (planName: string, fallbackPrice?: string, includeDuration: boolean = true) => {
-        const tier = planName.toLowerCase().includes('pro') ? 'pro' : (planName.toLowerCase().includes('crown') ? 'crown' : (planName.toLowerCase().includes('premium') ? 'premium' : null));
-        if (!tier) return { ar: 'مجاني', fr: 'Gratuit', en: 'Free' }[lang];
+  const heroSubtitle = manifest
+    ? t(manifest.hero.subtitle)
+    : lang === 'en'
+      ? data.hero.subtitle
+      : data.hero.translations?.[lang]?.subtitle || data.hero.subtitle;
 
-        const p = remotePricing ? (remotePricing[currency] as unknown as CurrencyConfig) : null;
-        if (p && p.plans && p.plans[tier]) {
-            const val = p.plans[tier][duration];
-            const symbol = p.symbol || '';
-            const position = p.position || 'suffix';
+  const primaryLabel = manifest
+    ? t(manifest.hero.primaryCta.label)
+    : lang === 'en'
+      ? data.hero.ctaPrimaryLabel
+      : data.hero.translations?.[lang]?.ctaPrimaryLabel || data.hero.ctaPrimaryLabel;
 
-            const formatted = position === 'prefix' ? `${symbol}${val}` : `${val} ${symbol}`;
-            if (!includeDuration) return formatted;
+  const primaryLink = manifest ? manifest.hero.primaryCta.link : data.hero.ctaPrimaryLink;
 
-            const suffixes = {
-                en: { monthly: ' /mo', yearly: ' /yr', lifetime: '' },
-                ar: { monthly: ' /شهريا', yearly: ' /سنويا', lifetime: '' },
-                fr: { monthly: ' /mois', yearly: ' /an', lifetime: '' }
-            }[lang];
+  const secondaryLabel = manifest
+    ? t(manifest.hero.secondaryCta.label)
+    : lang === 'en'
+      ? data.hero.ctaSecondaryLabel
+      : data.hero.translations?.[lang]?.ctaSecondaryLabel || data.hero.ctaSecondaryLabel;
 
-            return formatted + (duration === 'lifetime' ? '' : suffixes[duration]);
-        }
-        return fallbackPrice || 'N/A';
-    };
+  const secondaryLink = manifest ? manifest.hero.secondaryCta.link : data.hero.ctaSecondaryLink;
 
-    const handleSelectPlan = (planName: string) => {
-        if (planName.toLowerCase().includes('trial')) {
-            window.location.href = "#";
-            return;
-        }
+  const tertiaryLabel = manifest?.hero.tertiaryCta
+    ? t(manifest.hero.tertiaryCta.label)
+    : lang === 'en'
+      ? data.hero.ctaTertiaryLabel
+      : data.hero.translations?.[lang]?.ctaTertiaryLabel || data.hero.ctaTertiaryLabel;
 
-        if (config.slug.toLowerCase().includes('ztap') && planName.toLowerCase().includes('pro')) {
-            window.open('https://play.google.com/store/apps/details?id=com.ztap.studenttrackerapp', '_blank');
-            return;
-        }
+  const tertiaryLink = manifest?.hero.tertiaryCta
+    ? manifest.hero.tertiaryCta.link
+    : data.hero.ctaTertiaryLink;
 
-        const price = getPrice(planName, undefined, false);
-        const message = `Hello ${config.brand}, I would like to upgrade to the ${planName} plan (${duration}) for ${config.name} for ${price}. (Currency: ${currency})`;
-        const encodedMessage = encodeURIComponent(message);
+  const visionQuote = manifest
+    ? t(manifest.vision)
+    : lang === 'en'
+      ? data.vision
+      : data.visionTranslations?.[lang] || data.vision;
 
-        const phone = "+213657293332";
-        window.open(`https://wa.me/${phone.replace(/[\s+]/g, '')}?text=${encodedMessage}`, '_blank');
-    };
+  const finalTitle = manifest
+    ? t(manifest.finalCta.title)
+    : lang === 'en'
+      ? data.finalCta.title
+      : data.finalCta.translations?.[lang]?.title || data.finalCta.title;
 
-    const getYouTubeId = (url: string) => {
-        const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-        const match = url.match(regExp);
-        return (match && match[2].length === 11) ? match[2] : null;
-    };
+  const finalSubtitle = manifest
+    ? t(manifest.finalCta.subtitle)
+    : lang === 'en'
+      ? data.finalCta.subtitle
+      : data.finalCta.translations?.[lang]?.subtitle || data.finalCta.subtitle;
+
+  const finalBtnLabel = manifest
+    ? t(manifest.finalCta.buttonLabel)
+    : lang === 'en'
+      ? data.finalCta.buttonLabel
+      : data.finalCta.translations?.[lang]?.buttonLabel || data.finalCta.buttonLabel;
+
+  const finalBtnLink = manifest ? manifest.finalCta.buttonLink : data.finalCta.buttonLink;
+
+  const brandLogo = manifest?.card.logo || data.styles.brandLogo || data.config.brandLogo;
+
+  const resolvePlanPrice = (plan: ProjectPricingTier) => {
+    const currencyTable = plan.prices?.[currency];
+    if (currencyTable) {
+      const val = currencyTable[duration] || currencyTable.yearly || currencyTable.monthly;
+      if (val) return val;
+    }
+    return t(plan.price);
+  };
+
+  const handlePlanClick = (plan: ProjectPricingTier) => {
+    const link = plan.ctaLink;
+    if (plan.ctaAction === 'download' && link) {
+      window.open(link, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    if ((plan.ctaAction === 'web' || plan.ctaAction === 'playstore') && link) {
+      window.open(link, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    if (plan.ctaAction === 'register') {
+      window.location.href = link || `/projects/${data.config.slug}/register`;
+      return;
+    }
+    if (plan.ctaAction === 'contact') {
+      window.location.href = link || '/#Contact';
+      return;
+    }
+    const price = resolvePlanPrice(plan);
+    const msg = encodeURIComponent(ui.whatsappMsg(t(plan.name), price));
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
+  };
+
+  const renderCtaLink = (
+    href: string,
+    label: string,
+    variant: 'primary' | 'secondary' | 'tertiary',
+    icon: React.ReactNode
+  ) => {
+    const safeHref = href && href !== '#' ? href : `/projects/${data.config.slug}/features`;
+    const isExternal = safeHref.startsWith('http');
+    const cls =
+      variant === 'primary'
+        ? 'bg-emerald-500 hover:bg-emerald-400 text-[#080A0E] shadow-[0_12px_40px_rgba(16,185,129,0.28)]'
+        : variant === 'tertiary'
+          ? 'bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 text-emerald-300'
+          : 'bg-white/5 border border-white/15 hover:bg-white/10 text-white';
+
+    if (isExternal) {
+      return (
+        <a
+          href={safeHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`inline-flex items-center justify-center gap-3 rounded-2xl px-7 py-4 text-base md:text-lg font-extrabold transition-all hover:scale-[1.02] active:scale-[0.98] ${cls}`}
+        >
+          {icon}
+          <span>{label}</span>
+          <FaExternalLinkAlt className="text-xs opacity-70" />
+        </a>
+      );
+    }
 
     return (
-        <div className={`min-h-screen bg-[#080A0E] text-white selection:bg-emerald-500/30 overflow-x-hidden relative ${isRtl ? 'font-arabic' : ''}`} dir={isRtl ? 'rtl' : 'ltr'}>
-            <style jsx global>{`
-                @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@100..900&display=swap');
-                .font-arabic { font-family: 'Noto Sans Arabic', sans-serif !important; }
-            `}</style>
+      <Link
+        href={safeHref}
+        className={`inline-flex items-center justify-center gap-3 rounded-2xl px-7 py-4 text-base md:text-lg font-extrabold transition-all hover:scale-[1.02] active:scale-[0.98] ${cls}`}
+      >
+        {icon}
+        <span>{label}</span>
+      </Link>
+    );
+  };
 
-            {styles.heroBackground && (
-                <div className="fixed inset-0 z-0 opacity-20">
-                    <img src={styles.heroBackground} className="w-full h-full object-cover" alt="" />
-                </div>
+  return (
+    <div
+      className={`min-h-screen bg-[#080A0E] text-white selection:bg-emerald-500/30 overflow-x-hidden ${isRtl ? 'font-arabic' : ''}`}
+      dir={isRtl ? 'rtl' : 'ltr'}
+    >
+      <style jsx global>{`
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;900&display=swap');
+        .font-arabic {
+          font-family: 'Noto Sans Arabic', sans-serif !important;
+        }
+      `}</style>
+
+      {/* Fixed Top Navigation */}
+      <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-[#080A0E]/90 backdrop-blur-xl">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 md:px-8">
+          <div className="flex items-center gap-4">
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs md:text-sm font-semibold text-neutral-300 hover:border-emerald-500/40 hover:text-white transition-colors"
+            >
+              <FaArrowLeft className={isRtl ? 'rotate-180' : ''} />
+              <span className="hidden sm:inline">{ui.back}</span>
+            </Link>
+
+            <div className="flex items-center gap-3">
+              {brandLogo && !logoError ? (
+                <img
+                  src={brandLogo}
+                  alt={data.config.name}
+                  onError={() => setLogoError(true)}
+                  className="h-9 w-9 rounded-xl object-contain bg-white/5 p-1"
+                />
+              ) : null}
+              <span className="text-base md:text-lg font-black tracking-tight text-white">
+                {data.config.name}
+              </span>
+            </div>
+          </div>
+
+          <nav className="hidden lg:flex items-center gap-2 text-sm font-semibold text-neutral-300">
+            <Link
+              href={`/projects/${data.config.slug}/features`}
+              className="rounded-xl px-3.5 py-2 hover:bg-white/5 hover:text-emerald-400 transition-colors inline-flex items-center gap-2"
+            >
+              <FaBookOpen className="text-emerald-400" />
+              {ui.manual}
+            </Link>
+            {manifest?.capabilities.hasRegister && (
+              <Link
+                href={`/projects/${data.config.slug}/register`}
+                className="rounded-xl px-3.5 py-2 hover:bg-white/5 hover:text-emerald-400 transition-colors inline-flex items-center gap-2"
+              >
+                <FaUserPlus className="text-emerald-400" />
+                {ui.register}
+              </Link>
             )}
+            <Link
+              href={`/projects/${data.config.slug}/privacy-policy`}
+              className="rounded-xl px-3.5 py-2 hover:bg-white/5 hover:text-emerald-400 transition-colors inline-flex items-center gap-2"
+            >
+              <FaShieldAlt className="text-emerald-400" />
+              {ui.privacy}
+            </Link>
+          </nav>
 
-            <div className={`fixed top-0 left-0 right-0 h-24 bg-[#080A0E]/90 backdrop-blur-2xl z-40 border-b border-white/5 flex items-center justify-between px-10 ${isRtl ? 'flex-row-reverse' : ''}`}>
-                <div className="flex items-center gap-10">
-                    {styles.brandLogo ? (
-                        <img src={styles.brandLogo} className="h-12 w-auto object-contain" />
-                    ) : (
-                        <div className="text-4xl font-black tracking-tighter text-white/90 underline decoration-emerald-500 decoration-4 underline-offset-8">{config.brand}</div>
-                    )}
-                </div>
+          <LanguageSwitcher compact />
+        </div>
+      </header>
 
-                <div className="flex items-center gap-2 bg-white/5 p-1.5 rounded-full border border-white/10" dir="ltr">
-                    {(['en', 'ar', 'fr'] as const).map((l) => (
-                        <button
-                            key={l}
-                            onClick={() => setLang(l)}
-                            className={`w-10 h-10 rounded-full text-xs font-black transition-all ${lang === l ? 'bg-emerald-500 text-black shadow-lg shadow-emerald-500/20' : 'text-neutral-500 hover:text-white'}`}
-                        >
-                            {l.toUpperCase()}
-                        </button>
-                    ))}
-                </div>
+      <main className="mx-auto max-w-7xl px-4 md:px-8 pt-28 pb-20 space-y-24">
+        {/* Hero Section */}
+        <section className="space-y-12 pt-6">
+          <div className="mx-auto max-w-4xl text-center space-y-6">
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-emerald-400">
+                {manifest ? t(manifest.category) : data.config.category}
+              </span>
+              {manifest?.badge && (
+                <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-cyan-300">
+                  {t(manifest.badge)}
+                </span>
+              )}
+              {manifest?.platforms.map((p) => (
+                <span
+                  key={p}
+                  className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-neutral-300"
+                >
+                  {p}
+                </span>
+              ))}
             </div>
 
-            <main className="relative z-10 w-full">
-                <div className="max-w-[95%] mx-auto pt-40 pb-12">
-                    <Link href="/#Taedj-Dev-Projects" className={`group inline-flex items-center gap-4 text-neutral-500 hover:text-white transition-all text-xl font-medium ${isRtl ? 'flex-row-reverse' : ''}`}>
-                        <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all">
-                            <FaArrowLeft className={`${isRtl ? 'group-hover:translate-x-1' : 'group-hover:-translate-x-1'} transition-transform`} />
-                        </div>
-                        <span>{ui.back}</span>
-                    </Link>
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.08] bg-gradient-to-b from-white to-neutral-300 bg-clip-text text-transparent">
+              {heroTitle}
+            </h1>
+
+            <p className="mx-auto max-w-3xl text-lg sm:text-xl md:text-2xl text-neutral-300 leading-relaxed font-normal">
+              {heroSubtitle}
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+              {renderCtaLink(
+                primaryLink,
+                primaryLabel,
+                'primary',
+                manifest?.capabilities.playStoreUrl === primaryLink ? (
+                  <FaGooglePlay />
+                ) : manifest?.capabilities.demoUrl === primaryLink ? (
+                  <FaGlobe />
+                ) : (
+                  <FaDownload />
+                )
+              )}
+              {tertiaryLabel && tertiaryLink
+                ? renderCtaLink(tertiaryLink, tertiaryLabel, 'tertiary', <FaGlobe />)
+                : null}
+              {renderCtaLink(secondaryLink, secondaryLabel, 'secondary', <FaBookOpen />)}
+            </div>
+          </div>
+
+          <MediaFrame
+            src={manifest ? manifest.hero.media : data.hero.image}
+            poster={manifest?.hero.poster}
+            youtubeUrl={manifest ? manifest.hero.videoLink : data.styles.heroVideoLink}
+            alt={data.config.name}
+            heroType={manifest ? manifest.hero.heroType : data.styles.heroType === 'mobile' ? 'mobile' : 'desktop'}
+            demoUrl={manifest?.capabilities.demoUrl}
+          />
+
+          {/* Key Metrics Strip */}
+          {manifest?.metrics && manifest.metrics.length > 0 && (
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {manifest.metrics.map((m, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-2xl border border-white/10 bg-[#0D1117] p-5 text-center"
+                >
+                  <div className="text-2xl md:text-3xl font-black text-emerald-400">{m.value}</div>
+                  <div className="mt-1 text-xs md:text-sm text-neutral-400 font-medium">
+                    {t(m.label)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* Feature Chapters */}
+        <section className="space-y-20">
+          {(manifest ? manifest.chapters : data.chapters).map((ch, idx) => {
+            const isManifestChapter = 'id' in ch;
+            const title = isManifestChapter
+              ? t(ch.title)
+              : lang === 'en'
+                ? ch.title
+                : ch.translations?.[lang]?.title || ch.title;
+            const description = isManifestChapter
+              ? t(ch.description)
+              : lang === 'en'
+                ? ch.description
+                : ch.translations?.[lang]?.description || ch.description;
+            const highlights = isManifestChapter && ch.highlights ? ch.highlights[lang] || ch.highlights.en : [];
+            const mediaSrc = isManifestChapter ? ch.media : ch.image;
+            const poster = isManifestChapter ? ch.poster : undefined;
+            const videoLink = ch.videoLink;
+            const reverse = idx % 2 === 1;
+
+            return (
+              <div
+                key={idx}
+                className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center`}
+              >
+                <div className={`lg:col-span-5 space-y-5 ${reverse ? 'lg:order-2' : ''}`}>
+                  <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-1 text-xs font-bold text-emerald-400">
+                    <span>0{idx + 1}</span>
+                    <span>/</span>
+                    <span>{ui.highlights}</span>
+                  </div>
+                  <h2 className="text-3xl md:text-4xl font-black tracking-tight text-white leading-tight">
+                    {title}
+                  </h2>
+                  <p className="text-base md:text-lg text-neutral-300 leading-relaxed">
+                    {description}
+                  </p>
+                  {highlights.length > 0 && (
+                    <ul className="space-y-2.5 pt-2">
+                      {highlights.map((item, hi) => (
+                        <li key={hi} className="flex items-start gap-3 text-sm md:text-base text-neutral-200">
+                          <FaCheck className="mt-1 flex-shrink-0 text-emerald-400 text-xs" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
 
-                <section className="pt-20 pb-20 text-center w-full px-6">
-                    <div className="max-w-[95%] mx-auto space-y-12">
-                        <h1
-                            style={{
-                                filter: 'drop-shadow(0 20px 50px rgba(0,0,0,0.5))',
-                                fontSize: `clamp(2.5rem, 6vw, ${styles.heroTitleSize * (styles.fontScale / 100)}px)`
-                            }}
-                            className="font-black tracking-tighter leading-[1.1] text-white"
+                <div className={`lg:col-span-7 ${reverse ? 'lg:order-1' : ''}`}>
+                  <MediaFrame
+                    src={mediaSrc}
+                    poster={poster}
+                    youtubeUrl={videoLink}
+                    alt={title}
+                    heroType={manifest?.hero.heroType === 'mobile' ? 'mobile' : 'desktop'}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </section>
+
+        {/* Vision Quote */}
+        {visionQuote && (
+          <section className="rounded-3xl border border-emerald-500/20 bg-gradient-to-b from-emerald-500/10 via-[#0D1117] to-[#080A0E] p-10 md:p-16 text-center">
+            <div className="mx-auto mb-6 h-1 w-20 rounded-full bg-emerald-500" />
+            <blockquote className="mx-auto max-w-4xl text-2xl md:text-4xl font-bold italic leading-snug text-white">
+              &ldquo;{visionQuote}&rdquo;
+            </blockquote>
+          </section>
+        )}
+
+        {/* Pricing / Licensing Section */}
+        {((manifest && manifest.pricing.plans.length > 0) || data.pricing.length > 0) && (
+          <section id="pricing" className="space-y-10">
+            <div className="text-center space-y-6">
+              <h2 className="text-3xl md:text-5xl font-black tracking-tight">{ui.choosePlan}</h2>
+
+              {manifest && (manifest.pricing.showCurrencyToggle || manifest.pricing.showDurationToggle) && (
+                <div className="flex flex-wrap items-center justify-center gap-4" dir="ltr">
+                  {manifest.pricing.showCurrencyToggle && (
+                    <div className="flex rounded-full border border-white/10 bg-white/5 p-1">
+                      {(['DZD', 'USD', 'EUR'] as const).map((c) => (
+                        <button
+                          key={c}
+                          type="button"
+                          onClick={() => setCurrency(c)}
+                          className={`rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                            currency === c ? 'bg-emerald-500 text-black' : 'text-neutral-400 hover:text-white'
+                          }`}
                         >
-                            {(() => {
-                                const titleStr = tHero.title || '';
-                                const words = titleStr.split(' ');
-                                const lastWord = words.pop();
-                                return (
-                                    <>
-                                        {words.join(' ')}{' '}
-                                        <span className="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
-                                            {lastWord}
-                                        </span>
-                                    </>
-                                );
-                            })()}
-                        </h1>
-                        <p className="text-lg md:text-3xl text-neutral-400 max-w-5xl mx-auto leading-relaxed font-medium px-4" style={{ fontSize: `clamp(${styles.heroSubtitleSize * 0.6}px, 2.5vw, ${styles.heroSubtitleSize * (styles.fontScale / 100)}px)` }}>{tHero.subtitle}</p>
-
-                        <div className={`flex flex-col md:flex-row flex-wrap gap-4 md:gap-8 pt-10 justify-center items-center px-6 ${isRtl ? 'md:flex-row-reverse' : ''}`}>
-                            <Link
-                                href={hero.ctaPrimaryLink}
-                                style={{
-                                    padding: `clamp(12px, 3vw, ${styles.buttonPaddingY}px) clamp(24px, 4vw, ${styles.buttonPaddingX}px)`,
-                                    fontSize: `clamp(14px, 3vw, ${styles.buttonTextSize}px)`,
-                                    borderRadius: `${styles.borderRadius}px`
-                                }}
-                                className="w-full md:w-auto bg-emerald-500 hover:bg-emerald-400 text-[#080A0E] font-black transition-all flex items-center justify-center gap-4 shadow-[0_20px_60px_rgba(16,185,129,0.3)] hover:scale-105 active:scale-95"
-                            >
-                                <FaDownload className="text-lg md:text-2xl" /> {tHero.ctaPrimaryLabel}
-                            </Link>
-                            {tHero.ctaTertiaryLabel && hero.ctaTertiaryLink && (
-                                <Link
-                                    href={hero.ctaTertiaryLink}
-                                    target="_blank"
-                                    style={{
-                                        padding: `clamp(12px, 3vw, ${styles.buttonPaddingY}px) clamp(24px, 4vw, ${styles.buttonPaddingX}px)`,
-                                        fontSize: `clamp(14px, 3vw, ${styles.buttonTextSize}px)`,
-                                        borderRadius: `${styles.borderRadius}px`
-                                    }}
-                                    className="w-full md:w-auto bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 text-emerald-400 font-black transition-all flex items-center justify-center gap-4 hover:scale-105 active:scale-95"
-                                >
-                                    <FaGlobe className="text-lg md:text-2xl" /> {tHero.ctaTertiaryLabel}
-                                </Link>
-                            )}
-                            <Link
-                                href={hero.ctaSecondaryLink}
-                                style={{
-                                    padding: `clamp(12px, 3vw, ${styles.buttonPaddingY}px) clamp(24px, 4vw, ${styles.buttonPaddingX}px)`,
-                                    fontSize: `clamp(14px, 3vw, ${styles.buttonTextSize}px)`,
-                                    borderRadius: `${styles.borderRadius}px`
-                                }}
-                                className="w-full md:w-auto bg-white/5 border border-white/10 hover:bg-white/10 text-white font-black transition-all flex items-center justify-center gap-4 hover:scale-105 active:scale-95"
-                            >
-                                {tHero.ctaSecondaryLabel}
-                            </Link>
-                        </div>
+                          {c}
+                        </button>
+                      ))}
                     </div>
-                </section>
+                  )}
 
-                <section className="pb-20 md:pb-40 w-full px-4 md:px-10">
+                  {manifest.pricing.showDurationToggle && (
+                    <div className="flex rounded-full border border-white/10 bg-white/5 p-1">
+                      {(['monthly', 'yearly', ...(manifest.pricing.allowLifetime !== false ? ['lifetime'] : [])] as Array<'monthly' | 'yearly' | 'lifetime'>).map((d) => (
+                        <button
+                          key={d}
+                          type="button"
+                          onClick={() => setDuration(d)}
+                          className={`rounded-full px-4 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                            duration === d ? 'bg-white text-black' : 'text-neutral-400 hover:text-white'
+                          }`}
+                        >
+                          {ui[d]}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {manifest
+                ? manifest.pricing.plans.map((plan) => (
                     <div
-                        style={{
-                            borderRadius: `${styles.borderRadius}px`,
-                            maxWidth: styles.heroType === 'mobile' ? '400px' : '100%',
-                            aspectRatio: styles.heroType === 'mobile' ? '9/19' : '16/9',
-                        }}
-                        className={`relative overflow-hidden border border-white/5 shadow-[0_0_150px_rgba(16,185,129,0.1)] bg-[#0A0C10] group/hero w-full mx-auto flex items-center justify-center ${styles.heroType === 'mobile' ? '' : 'aspect-video'}`}
+                      key={plan.id}
+                      className={`flex flex-col rounded-3xl border p-8 transition-all ${
+                        plan.highlighted
+                          ? 'border-emerald-500/50 bg-[#0F171A] shadow-[0_0_50px_rgba(16,185,129,0.12)]'
+                          : 'border-white/10 bg-[#0D1117]'
+                      }`}
                     >
-                        {styles.heroVideoLink ? (
-                            <iframe
-                                src={`https://www.youtube.com/embed/${getYouTubeId(styles.heroVideoLink)}?autoplay=1&mute=0&controls=1&cc_load_policy=1&loop=1&playlist=${getYouTubeId(styles.heroVideoLink)}&playsinline=1`}
-                                title="Hero Video"
-                                className="w-full h-full object-cover"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            />
-                        ) : hero.image.split('?')[0].match(/\.(mp4|webm)$/i) ? (
-                            <video
-                                src={hero.image}
-                                autoPlay
-                                muted
-                                loop
-                                playsInline
-                                controls
-                                onClick={(e) => e.currentTarget.muted = !e.currentTarget.muted}
-                                style={{
-                                    width: styles.heroVideoWidth ? `${styles.heroVideoWidth}px` : '100%',
-                                    height: styles.heroVideoHeight ? `${styles.heroVideoHeight}px` : 'auto',
-                                    maxWidth: `${styles.heroImgWidth}%`,
-                                    transform: `translateY(${styles.heroImgOffsetY}px) scale(${styles.heroImgScale / 100})`,
-                                    transition: 'all 1s cubic-bezier(0.4, 0, 0.2, 1)'
-                                }}
-                                className="object-cover transition-all duration-1000 group-hover/hero:scale-[1.01] cursor-pointer"
-                            />
-                        ) : (
-                            <img
-                                src={hero.image}
-                                alt={config.name}
-                                style={{
-                                    maxWidth: `${styles.heroImgWidth}%`,
-                                    transform: `translateY(${styles.heroImgOffsetY}px) scale(${styles.heroImgScale / 100})`,
-                                    transition: 'all 1s cubic-bezier(0.4, 0, 0.2, 1)'
-                                }}
-                                className="w-full h-full object-contain transition-all duration-1000 group-hover/hero:scale-[1.01]"
-                            />
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-2xl font-black text-white">{t(plan.name)}</h3>
+                        {plan.badge && (
+                          <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-400">
+                            {t(plan.badge)}
+                          </span>
                         )}
+                      </div>
+                      <p className="mt-1 text-sm font-medium text-emerald-400">{t(plan.subtitle)}</p>
+                      <div className="my-6 text-3xl font-black text-white">{resolvePlanPrice(plan)}</div>
+                      <ul className="mb-8 flex-grow space-y-3">
+                        {(plan.features[lang] || plan.features.en).map((f, fi) => (
+                          <li key={fi} className="flex items-start gap-2.5 text-sm text-neutral-300">
+                            <FaCheck className="mt-1 flex-shrink-0 text-emerald-400 text-xs" />
+                            <span>{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <button
+                        type="button"
+                        onClick={() => handlePlanClick(plan)}
+                        className={`w-full rounded-xl py-3.5 px-5 text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                          plan.highlighted
+                            ? 'bg-emerald-500 text-black hover:bg-emerald-400'
+                            : 'bg-white/10 text-white hover:bg-emerald-500 hover:text-black'
+                        }`}
+                      >
+                        {plan.ctaAction === 'whatsapp' && <FaWhatsapp />}
+                        <span>{t(plan.ctaLabel)}</span>
+                      </button>
                     </div>
-                </section>
-
-                <div className="py-20 md:py-40 max-w-[95%] mx-auto text-left">
-                    <div className="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent mb-20 md:mb-40" />
-
-                    {chapters.map((c, i) => {
-                        const tChapter = lang === 'en' ? c : (c.translations?.[lang] || c);
-                        return (
-                            <section key={i} style={{ paddingTop: `${styles.sectionSpacing / 10}px`, paddingBottom: `${styles.sectionSpacing / 10}px` }} className="space-y-12 md:space-y-20">
-                                <div className="max-w-6xl mx-auto text-center space-y-6 md:space-y-10">
-                                    <h2 className="text-4xl md:text-7xl font-black text-white tracking-tighter leading-tight px-4" style={{ fontSize: `clamp(${styles.chapterTitleSize * 0.5}px, 5vw, ${styles.chapterTitleSize * (styles.fontScale / 100)}px)` }}>{tChapter.title}</h2>
-                                    <p className="text-xl md:text-3xl text-neutral-400 leading-relaxed max-w-4xl mx-auto px-4" style={{ fontSize: `clamp(${styles.chapterDescSize * 0.7}px, 2vw, ${styles.chapterDescSize * (styles.fontScale / 100)}px)` }}>{tChapter.description}</p>
-                                </div>
-                                <div className="relative group/chapter w-full px-4 md:px-0">
-                                    <div style={{ borderRadius: `${styles.borderRadius}px` }} className="aspect-video bg-[#0A0C10] border border-white/5 overflow-hidden shadow-[0_0_150px_rgba(0,0,0,0.8)] relative w-full">
-                                        <div className="w-full h-full flex items-center justify-center overflow-hidden">
-                                            {c.videoLink ? (
-                                                <iframe
-                                                    src={`https://www.youtube.com/embed/${getYouTubeId(c.videoLink)}?autoplay=1&mute=1&controls=1&loop=1&playlist=${getYouTubeId(c.videoLink)}&playsinline=1`}
-                                                    title={tChapter.title}
-                                                    className="w-full h-full object-cover"
-                                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                                />
-                                            ) : c.image ? (
-                                                <img
-                                                    src={c.image}
-                                                    alt={tChapter.title}
-                                                    style={{
-                                                        maxWidth: `${c.styles.imgWidth}%`,
-                                                        transform: `translateY(${c.styles.imgOffsetY}px) scale(${c.styles.imgScale / 100})`,
-                                                        transition: 'all 1s cubic-bezier(0.4, 0, 0.2, 1)'
-                                                    }}
-                                                    className="object-contain h-full transition-all duration-1000 group-hover/chapter:scale-[1.05]"
-                                                />
-                                            ) : (
-                                                <div className="w-full h-full flex items-center justify-center text-neutral-800 italic text-2xl md:text-3xl font-light">{ui.visualComing}</div>
-                                            )}
-                                        </div>
-                                    </div>
-                                </div>
-                            </section>
-                        );
-                    })}
-                </div>
-
-                {tVision && (
-                    <section className="py-40 text-center w-full px-6 bg-gradient-to-b from-transparent via-emerald-500/5 to-transparent">
-                        <div className="max-w-6xl mx-auto">
-                            <div className="w-24 h-1.5 bg-emerald-500 mx-auto mb-16 rounded-full shadow-[0_0_20px_rgba(16,185,129,0.5)]" />
-                            <blockquote className={`text-4xl md:text-6xl font-bold text-white italic leading-[1.2] tracking-tight ${isRtl ? 'font-arabic' : ''}`}>"{tVision}"</blockquote>
-                        </div>
-                    </section>
-                )}
-
-                {pricing && pricing.length > 0 && (
-                    <section className="py-20 w-full px-6 text-center">
-                        <h2 className="text-4xl md:text-7xl font-black text-white mb-10 tracking-tighter">{ui.choosePlan}</h2>
-
-                        <div className={`flex flex-col md:flex-row justify-center items-center gap-6 mb-20 ${isRtl ? 'flex-row-reverse' : ''}`} dir="ltr">
-                            <div className="flex bg-white/5 rounded-full p-2 border border-white/10">
-                                {remotePricing && Object.keys(remotePricing).map(c => (
-                                    <button key={c} onClick={() => setCurrency(c)} className={`px-6 py-2 rounded-full font-bold transition-all ${currency === c ? 'bg-emerald-500 text-black shadow-lg' : 'text-neutral-400 hover:text-white'}`}>{c}</button>
-                                ))}
-                            </div>
-
-                            <div className="flex bg-white/5 rounded-full p-2 border border-white/10">
-                                {(['monthly', 'yearly', 'lifetime'] as const).filter(d => !config.slug.toLowerCase().includes('ztap') || d !== 'lifetime').map(d => {
-                                    const labels = {
-                                        en: { monthly: 'Monthly', yearly: 'Yearly', lifetime: 'Lifetime' },
-                                        ar: { monthly: 'شهري', yearly: 'سنوي', lifetime: 'مدى الحياة' },
-                                        fr: { monthly: 'Mensuel', yearly: 'Annuel', lifetime: 'À vie' }
-                                    }[lang];
-                                    return (
-                                        <button key={d} onClick={() => setDuration(d)} className={`px-6 py-2 rounded-full font-bold transition-all capitalize ${duration === d ? 'bg-white text-black shadow-lg' : 'text-neutral-400 hover:text-white'}`}>{labels[d]}</button>
-                                    );
-                                })}
-                            </div>
-                        </div>
-
-                        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-                            {pricing.map((plan, i) => {
-                                const tPlan = lang === 'en' ? plan : (plan.translations?.[lang] || plan);
-                                return (
-                                    <div key={i} style={{ borderRadius: `${styles.borderRadius}px` }} className={`bg-[#0A0C10] border border-white/5 p-8 md:p-10 flex flex-col group hover:border-emerald-500/50 transition-all duration-500 relative overflow-hidden ${isRtl ? 'text-right' : 'text-left'}`}>
-                                        <div className="absolute top-0 right-0 p-32 bg-emerald-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:bg-emerald-500/20 transition-all opacity-50" />
-                                        <h3 className="text-3xl font-bold text-white mb-2" style={{ fontSize: `clamp(${styles.pricingNameSize * 0.7}px, 3vw, ${styles.pricingNameSize * (styles.fontScale / 100)}px)` }}>{tPlan.name}</h3>
-                                        <p className="text-emerald-400 font-mono text-sm mb-6 uppercase tracking-widest">{tPlan.subtitle || ''}</p>
-                                        <div className="text-4xl font-black text-white mb-8 transition-all min-h-[3rem]">{getPrice(plan.name, tPlan.price)}</div>
-                                        <ul className="space-y-4 mb-10 flex-grow">
-                                            {tPlan.features.map((f, fi) => (
-                                                <li key={fi} className={`flex items-start gap-3 text-neutral-400 ${isRtl ? 'flex-row-reverse' : ''}`}>
-                                                    <span className="text-emerald-500 mt-1">✔</span>
-                                                    <span>{f}</span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                        {!plan.name.toLowerCase().includes('trial') && !plan.name.toLowerCase().includes('free') && !plan.name.toLowerCase().includes('مجاني') && !plan.name.toLowerCase().includes('gratuit') && (
-                                            <button
-                                                onClick={() => handleSelectPlan(plan.name)}
-                                                className="w-full py-4 rounded-xl bg-white/5 hover:bg-emerald-600 hover:text-white text-white font-bold transition-all text-center border border-white/10 relative z-10"
-                                            >
-                                                {config.slug.toLowerCase().includes('ztap') && plan.name.toLowerCase().includes('pro') ? (lang === 'ar' ? 'اشترك عبر التطبيق' : (lang === 'fr' ? 'S\'abonner via l\'app' : 'Subscribe via App')) : ui.selectPlan}
-                                            </button>
-                                        )}
-                                    </div>
-                                );
-                            })}
-                        </div>
-                    </section>
-                )}
-
-                <section className="py-20 md:py-60 text-center px-4 md:px-6">
-                    <div className="bg-gradient-to-br from-emerald-600/20 via-[#0A0C10] to-cyan-600/20 p-8 md:p-40 border border-white/5 shadow-2xl relative overflow-hidden group" style={{ borderRadius: `${styles.borderRadius * 2}px` }}>
-                        <div className="absolute inset-0 bg-emerald-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
-                        <h2 className="text-4xl md:text-[8rem] font-black mb-6 md:mb-12 tracking-tighter leading-none relative z-10" style={{ fontSize: `clamp(3rem, 8vw, ${styles.finalCtaTitleSize * (styles.fontScale / 100)}px)` }}>{tFinalCta.title}</h2>
-                        <p className="text-xl md:text-3xl text-neutral-400 mb-10 md:mb-20 max-w-4xl mx-auto leading-tight font-medium relative z-10">{tFinalCta.subtitle}</p>
-                        <Link
-                            href={finalCta.buttonLink}
-                            style={{
-                                padding: `clamp(12px, 3vw, ${styles.buttonPaddingY}px) clamp(24px, 4vw, ${styles.buttonPaddingX}px)`,
-                                fontSize: `clamp(18px, 4vw, ${styles.buttonTextSize}px)`,
-                                borderRadius: `${styles.borderRadius}px`
-                            }}
-                            className="relative z-10 bg-white text-black font-black hover:scale-105 active:scale-95 transition-all inline-flex items-center justify-center gap-4 md:gap-6 shadow-[0_30px_100px_rgba(255,255,255,0.15)] w-full md:w-auto"
+                  ))
+                : data.pricing.map((plan, pi) => {
+                    const tp = lang === 'en' ? plan : plan.translations?.[lang] || plan;
+                    const msg = encodeURIComponent(ui.whatsappMsg(tp.name, tp.price));
+                    return (
+                      <div
+                        key={pi}
+                        className="flex flex-col rounded-3xl border border-white/10 bg-[#0D1117] p-8"
+                      >
+                        <h3 className="text-2xl font-black text-white">{tp.name}</h3>
+                        <p className="mt-1 text-sm text-emerald-400">{tp.subtitle}</p>
+                        <div className="my-6 text-3xl font-black text-white">{tp.price}</div>
+                        <ul className="mb-8 flex-grow space-y-3">
+                          {tp.features.map((f, fi) => (
+                            <li key={fi} className="flex items-start gap-2.5 text-sm text-neutral-300">
+                              <FaCheck className="mt-1 flex-shrink-0 text-emerald-400 text-xs" />
+                              <span>{f}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        <a
+                          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full rounded-xl bg-white/10 py-3.5 px-5 text-center text-sm font-extrabold text-white hover:bg-emerald-500 hover:text-black transition-all"
                         >
-                            <FaRocket className={`${isRtl ? 'rotate-[-45deg]' : ''} text-2xl md:text-4xl`} /> {tFinalCta.buttonLabel}
-                        </Link>
-                    </div>
-                </section>
-            </main>
+                          {primaryLabel}
+                        </a>
+                      </div>
+                    );
+                  })}
+            </div>
+          </section>
+        )}
 
-            <footer className="py-32 border-t border-white/5 text-center space-y-4">
-                <div className="mb-6 text-3xl font-black tracking-tighter text-white/20">{ui.ecosystem}</div>
-                <p className="text-xl text-neutral-600 font-medium">© {new Date().getFullYear()} {config.brand}. {ui.finality}</p>
-                <div>
-                    <Link href={`/projects/${config.slug}/privacy-policy`} className="text-sm text-neutral-500 hover:text-emerald-400 underline underline-offset-4 transition-colors">
-                        {ui.privacy}
-                    </Link>
-                </div>
-            </footer>
-        </div >
-    );
+        {/* Specs & Tech Stack + FAQ */}
+        {manifest && (manifest.specs.requirements.length > 0 || manifest.specs.faq.length > 0) && (
+          <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="rounded-3xl border border-white/10 bg-[#0D1117] p-8 space-y-6">
+              <h2 className="text-2xl font-black text-white">{ui.specsTitle}</h2>
+              <div className="flex flex-wrap gap-2">
+                {manifest.techStack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-emerald-300"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <dl className="divide-y divide-white/10">
+                {manifest.specs.requirements.map((req, ri) => (
+                  <div key={ri} className="flex flex-wrap justify-between gap-2 py-3 text-sm">
+                    <dt className="text-neutral-400 font-medium">{t(req.label)}</dt>
+                    <dd className="text-white font-semibold">{req.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="rounded-3xl border border-white/10 bg-[#0D1117] p-8 space-y-4">
+              <h2 className="text-2xl font-black text-white">{ui.faqTitle}</h2>
+              <div className="space-y-3">
+                {manifest.specs.faq.map((item, fi) => {
+                  const isOpen = openFaq === fi;
+                  return (
+                    <div key={fi} className="rounded-2xl border border-white/10 bg-black/30">
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaq(isOpen ? null : fi)}
+                        className="flex w-full items-center justify-between gap-4 p-4 text-start text-sm md:text-base font-bold text-white cursor-pointer"
+                      >
+                        <span>{t(item.q)}</span>
+                        <FaChevronDown
+                          className={`flex-shrink-0 text-emerald-400 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                        />
+                      </button>
+                      {isOpen && (
+                        <div className="px-4 pb-4 text-sm text-neutral-300 leading-relaxed">
+                          {t(item.a)}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Final CTA */}
+        <section className="rounded-3xl border border-white/10 bg-gradient-to-br from-emerald-500/15 via-[#0D1117] to-cyan-500/15 p-10 md:p-16 text-center space-y-6">
+          <h2 className="text-3xl md:text-5xl font-black tracking-tight text-white">{finalTitle}</h2>
+          <p className="mx-auto max-w-2xl text-base md:text-xl text-neutral-300">{finalSubtitle}</p>
+          <div className="pt-2">
+            {renderCtaLink(finalBtnLink, finalBtnLabel, 'primary', <FaRocket />)}
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-white/10 py-10 px-4 text-center space-y-4">
+        <div className="text-sm font-black tracking-widest text-emerald-400">{ui.ecosystem}</div>
+        <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-neutral-400">
+          <Link href={`/projects/${data.config.slug}/features`} className="hover:text-white transition-colors">
+            {ui.manual}
+          </Link>
+          {manifest?.capabilities.hasRegister && (
+            <Link href={`/projects/${data.config.slug}/register`} className="hover:text-white transition-colors">
+              {ui.register}
+            </Link>
+          )}
+          {manifest?.capabilities.hasDashboard && (
+            <Link href={`/projects/${data.config.slug}/dashboard`} className="hover:text-white transition-colors">
+              {ui.portal}
+            </Link>
+          )}
+          <Link href={`/projects/${data.config.slug}/privacy-policy`} className="hover:text-white transition-colors">
+            {ui.privacy}
+          </Link>
+        </div>
+        <p className="text-xs text-neutral-500">
+          © {new Date().getFullYear()} {data.config.brand}. {ui.rights}
+        </p>
+      </footer>
+    </div>
+  );
 }

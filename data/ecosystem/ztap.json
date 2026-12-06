@@ -1,0 +1,161 @@
+{
+  "slug": "ztap",
+  "name": "ZTAP",
+  "brand": "Taedj Dev",
+  "category": { "en": "Academic Platform", "fr": "Plateforme Académique", "ar": "منصة أكاديمية" },
+  "status": "live",
+  "badge": { "en": "Mobile + Web + Desktop", "fr": "Mobile + Web + Bureau", "ar": "هاتف + ويب + سطح مكتب" },
+  "archetype": "academic-platform",
+  "privacyProfile": "ztap",
+  "platforms": ["Android", "Web (iOS/Desktop)", "Windows Desktop"],
+  "techStack": ["Flutter Multiplatform", "Firebase Auth & Firestore", "QR Attendance", "Success Score Analytics", "Signed PDF & CSV Exports"],
+  "capabilities": {
+    "hasRegister": false,
+    "hasDashboard": false,
+    "hasPricing": true,
+    "hasFeatures": true,
+    "demoUrl": "https://ztap-edu.web.app/",
+    "playStoreUrl": "https://play.google.com/store/apps/details?id=com.ztap.studenttrackerapp",
+    "repoUrl": "https://github.com/Taedj/ZTAP"
+  },
+  "card": {
+    "description": {
+      "en": "Unified academic ecosystem for professors and students: QR anti-proxy attendance, live quizzes, Success Score analytics, signed PDF reports, and chat.",
+      "fr": "Écosystème académique unifié : présences par QR code, quiz en direct, Score de Réussite, rapports PDF signés et messagerie.",
+      "ar": "منظومة أكاديمية موحدة للأساتذة والطلاب: حضور ذكي برمز QR، اختبارات فورية، تحليلات نقاط النجاح، وتقارير PDF موقعة."
+    },
+    "image": "/assets/projects/ztap/card.png",
+    "videoPreview": "/assets/projects/ztap/feature1.webm"
+  },
+  "hero": {
+    "title": { "en": "ZTAP", "fr": "ZTAP", "ar": "زيتاب (ZTAP)" },
+    "subtitle": {
+      "en": "Empowering professors and students with QR-based attendance, live quizzes, marks sheets, Success Score at-risk detection, and signed PDF exports across Android, Windows, and Web.",
+      "fr": "Donnez aux professeurs et étudiants les présences QR, quiz en direct, feuilles de notes, détection de décrochage et exports PDF signés sur Android, Windows et Web.",
+      "ar": "منظومة أكاديمية شاملة للأساتذة والطلاب: تسجيل الحضور بـ QR، اختبارات مباشرة، كشوف النقاط، مؤشر النجاح، وتقارير PDF موقعة."
+    },
+    "heroType": "web",
+    "media": "/assets/projects/ztap/feature1.webm",
+    "poster": "/assets/projects/ztap/cover.png",
+    "videoLink": "https://youtu.be/xPYHy-ZrwUM",
+    "primaryCta": {
+      "label": { "en": "Open Web App", "fr": "Ouvrir l'App Web", "ar": "افتح نسخة الويب" },
+      "link": "https://ztap-edu.web.app/",
+      "external": true
+    },
+    "secondaryCta": {
+      "label": { "en": "Technical Manual", "fr": "Manuel Technique", "ar": "الدليل التقني" },
+      "link": "/projects/ztap/features"
+    },
+    "tertiaryCta": {
+      "label": { "en": "Get on Google Play", "fr": "Télécharger sur Play Store", "ar": "حمّل لأندرويد" },
+      "link": "https://play.google.com/store/apps/details?id=com.ztap.studenttrackerapp",
+      "external": true
+    }
+  },
+  "metrics": [
+    { "value": "QR Sync", "label": { "en": "Anti-Proxy Attendance", "fr": "Présence Anti-Fraude QR", "ar": "حضور آمن برمز QR" } },
+    { "value": "3 Platforms", "label": { "en": "Android, Web (iOS) & Windows", "fr": "Android, Web (iOS) & Windows", "ar": "أندرويد، ويب، وويندوز" } },
+    { "value": "PDF + CSV", "label": { "en": "Digitally Signed Exports", "fr": "Exports PDF Signés & CSV", "ar": "تقارير PDF موقعة وCSV" } },
+    { "value": "7-Day Trial", "label": { "en": "Pro Evaluation Included", "fr": "Essai Pro Inclus", "ar": "تجربة مجانية للنسخة الاحترافية" } }
+  ],
+  "chapters": [
+    {
+      "id": "courses-attendance",
+      "title": { "en": "Unified Course Hub & QR Attendance", "fr": "Gestion de Cours & Présences QR", "ar": "إدارة الدورات والحضور الذكي بـ QR" },
+      "description": {
+        "en": "Professors manage lectures, TD, and TP sessions with instant QR check-ins, excused/late notes, and real-time Firebase sync.",
+        "fr": "Les professeurs gèrent Cours, TD et TP avec pointage QR instantané, notes d'absence et synchronisation Firebase temps réel.",
+        "ar": "يدير الأساتذة المحاضرات والأعمال التوجيهية والتطبيقية مع تسجيل حضور فوري برمز QR ومزامنة لحظية."
+      },
+      "highlights": {
+        "en": ["Lecture / TD / TP session tracking", "Professor workload planner", "Real-time class feed & announcements"],
+        "fr": ["Suivi Cours / TD / TP", "Planificateur de charge horaire", "Fil d'actualité et annonces de classe"],
+        "ar": ["تتبع المحاضرات والـ TD والـ TP", "مخطط الحجم الساعي للأستاذ", "موجز إعلانات وتواصل فوري"]
+      },
+      "media": "/assets/projects/ztap/feature1.webm",
+      "poster": "/assets/projects/ztap/feature1.png"
+    },
+    {
+      "id": "quizzes-analytics",
+      "title": { "en": "Live Quizzes, Marks & Success Score", "fr": "Quiz Live, Notes & Score de Réussite", "ar": "الاختبارات المباشرة وتحليلات النجاح" },
+      "description": {
+        "en": "Run interactive quiz sessions, maintain structured marks sheets, and detect at-risk students early via the aggregated Success Score dashboard.",
+        "fr": "Lancez des quiz interactifs, gérez les notes et identifiez les étudiants à risque grâce au tableau Score de Réussite.",
+        "ar": "أجرِ اختبارات تفاعلية، أدِر كشوف العلامات، واكتشف الطلاب المتعثرين مبكراً عبر مؤشر نقاط النجاح."
+      },
+      "highlights": {
+        "en": ["Interactive Quiz Cockpit & question editor", "At-risk student early detection", "Signed PDF & Excel/CSV institutional exports"],
+        "fr": ["Cockpit de quiz interactif", "Détection précoce des étudiants en difficulté", "Exports PDF signés et CSV/Excel"],
+        "ar": ["واجهة إدارة الاختبارات القصيرة", "كشف مبكر للطلاب المحتاجين للدعم", "تصدير PDF موقع وCSV/Excel"]
+      },
+      "media": "/assets/projects/ztap/feature3.webm",
+      "poster": "/assets/projects/ztap/feature3.png"
+    }
+  ],
+  "vision": {
+    "en": "Whether on Desktop, Tablet, or Phone, ZTAP keeps every classroom connected in real time.",
+    "fr": "Sur ordinateur, tablette ou téléphone, ZTAP garde chaque classe connectée en temps réel.",
+    "ar": "سواء على الكمبيوتر أو الجهاز اللوحي أو الهاتف، يبقي زيتاب كل قاعة دراسية متصلة في الوقت الفعلي."
+  },
+  "pricing": {
+    "showCurrencyToggle": false,
+    "showDurationToggle": false,
+    "plans": [
+      {
+        "id": "free",
+        "name": { "en": "Free Academic", "fr": "Académique Gratuit", "ar": "مجاني" },
+        "subtitle": { "en": "Students & Starter Courses", "fr": "Étudiants & Démarrage", "ar": "للطلاب والدورات الأساسية" },
+        "price": { "en": "Free", "fr": "Gratuit", "ar": "مجاني" },
+        "features": {
+          "en": ["Up to 2 active courses & 30 students", "QR Attendance & Announcements", "Free Web & Android access"],
+          "fr": ["Jusqu'à 2 cours actifs & 30 étudiants", "Présences QR & Annonces", "Accès gratuit Web & Android"],
+          "ar": ["حتى دورتين و30 طالباً", "حضور QR وإعلانات", "متاح مجاناً على الويب وأندرويد"]
+        },
+        "ctaLabel": { "en": "Launch Web App", "fr": "Ouvrir l'App Web", "ar": "افتح نسخة الويب" },
+        "ctaAction": "web",
+        "ctaLink": "https://ztap-edu.web.app/"
+      },
+      {
+        "id": "pro",
+        "name": { "en": "Professor Pro", "fr": "Professeur Pro", "ar": "الأستاذ المحترف" },
+        "subtitle": { "en": "7-Day Free Trial Included", "fr": "Essai Pro 7 Jours Inclus", "ar": "تجربة 7 أيام مجانية" },
+        "highlighted": true,
+        "price": { "en": "In-App / Prepaid Code", "fr": "In-App / Code Prépayé", "ar": "عبر التطبيق / كود مسبق الدفع" },
+        "features": {
+          "en": ["Up to 10 courses & unlimited students", "CSV / Excel & Signed PDF Reports", "Ad-free experience for professor & students"],
+          "fr": ["Jusqu'à 10 cours & étudiants illimités", "Exports CSV / Excel & PDF Signés", "Sans publicité pour toute la classe"],
+          "ar": ["حتى 10 دورات وعدد طلاب غير محدود", "تصدير CSV وPDF موقع", "تجربة خالية تماماً من الإعلانات"]
+        },
+        "ctaLabel": { "en": "Subscribe on Google Play", "fr": "S'abonner via Play Store", "ar": "اشترك عبر التطبيق" },
+        "ctaAction": "playstore",
+        "ctaLink": "https://play.google.com/store/apps/details?id=com.ztap.studenttrackerapp"
+      }
+    ]
+  },
+  "specs": {
+    "requirements": [
+      { "label": { "en": "Web / iOS Access", "fr": "Accès Web / iOS", "ar": "الويب وiOS" }, "value": "https://ztap-edu.web.app/" },
+      { "label": { "en": "Android Package", "fr": "Package Android", "ar": "حزمة أندرويد" }, "value": "com.ztap.studenttrackerapp" },
+      { "label": { "en": "Cloud Engine", "fr": "Moteur Cloud", "ar": "السحابة" }, "value": "Firebase Auth, Firestore & Messaging" }
+    ],
+    "faq": [
+      {
+        "q": { "en": "Can iPhone / iOS users use ZTAP?", "fr": "Les utilisateurs iPhone / iOS peuvent-ils utiliser ZTAP ?", "ar": "هل يمكن لمستخدمي آيفون استخدام ZTAP؟" },
+        "a": { "en": "Yes. The responsive web app at ztap-edu.web.app delivers the full experience on iOS, desktop, and tablets.", "fr": "Oui. L'application web responsive ztap-edu.web.app offre l'expérience complète sur iOS et ordinateur.", "ar": "نعم، نسخة الويب المستجيبة على ztap-edu.web.app تعمل بكامل الميزات على iOS والكمبيوتر." }
+      }
+    ]
+  },
+  "finalCta": {
+    "title": { "en": "Modernize Your Classroom", "fr": "Modernisez Votre Classe", "ar": "ارتقِ بتجربتك الأكاديمية" },
+    "subtitle": { "en": "Launch ZTAP instantly in your browser or install on Android.", "fr": "Lancez ZTAP dans votre navigateur ou installez l'application Android.", "ar": "ابدأ استخدام ZTAP عبر المتصفح أو حمّل تطبيق أندرويد." },
+    "buttonLabel": { "en": "Open ZTAP Web App", "fr": "Ouvrir ZTAP Web", "ar": "فتح ZTAP على الويب" },
+    "buttonLink": "https://ztap-edu.web.app/",
+    "external": true
+  },
+  "report": {
+    "en": "# Dual-Portal Academic Command Center\n- **Professor Cockpit**: Course setup, QR attendance, quiz editor, marks sheets, and workload planner.\n- **Student Portal**: Instant QR scan check-in, grades, announcements, and in-app chat.\n\n# Success Score & Signed Exports\n- **Success Score**: Combines attendance, participation, homework, and projects to flag at-risk students early.\n- **Official Reports**: Export digitally signed PDF reports and CSV/Excel spreadsheets.",
+    "fr": "# Centre Académique Double Portail\n- **Espace Professeur** : Cours, présences QR, éditeur de quiz, notes et charge horaire.\n- **Portail Étudiant** : Pointage QR, notes, annonces et messagerie.\n\n# Score de Réussite & Exports Signés\n- **Score de Réussite** : Agrège assiduité, participation, devoirs et projets.\n- **Rapports Officiels** : Exports PDF signés numériquement et CSV/Excel.",
+    "ar": "# مركز قيادة أكاديمي ببوابتين\n- **لوحة الأستاذ**: إدارة الدورات، حضور QR، محرر الاختبارات، كشوف النقاط، ومخطط الحجم الساعي.\n- **بوابة الطالب**: تسجيل الحضور بالمسح السريع، الاطلاع على الدرجات، والمحادثة.\n\n# نقاط النجاح والتقارير الموقعة\n- **نقاط النجاح**: يجمع الحضور والمشاركة والواجبات لاكتشاف الطلاب المتعثرين مبكراً.\n- **تقارير رسمية**: تصدير ملفات PDF موقعة رقمياً وجداول CSV/Excel."
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "slug": "ZTA_Mechanical",
+  "name": "ZTA Mechanical",
+  "brand": "Taedj Dev",
+  "category": { "en": "Engineering CAE", "fr": "Ingénierie CAO / FEA", "ar": "هندسة ميكانيكية" },
+  "status": "live",
+  "badge": { "en": "SIMP 3D Topology", "fr": "Optimisation Topologique SIMP", "ar": "تحسين طوبولوجي ثلاثي الأبعاد" },
+  "archetype": "cae-engineering",
+  "privacyProfile": "zta_mechanical",
+  "platforms": ["Windows Desktop", "FreeCAD + Gmsh", "CalculiX + ParaView"],
+  "techStack": ["Python 3", "PyQt6", "FreeCAD STEP", "Gmsh 3D Tetra Mesh", "CalculiX FEA", "ParaView VTU"],
+  "capabilities": {
+    "hasRegister": true,
+    "hasDashboard": true,
+    "hasPricing": true,
+    "hasFeatures": true,
+    "downloadUrl": "https://www.dropbox.com/scl/fi/dfc0giwoqq02qgcy4mk5m/ZTA_Mechanical_Setup_v1.0.0.exe?rlkey=xj94uq140td10hs896x7prad7&st=fyyhitbl&dl=1",
+    "paperUrl": "https://ajme.ro/PDF_AJME_2025_4/L20.pdf",
+    "repoUrl": "https://github.com/Taedj/ZTA_Mechanical"
+  },
+  "card": {
+    "description": {
+      "en": "Research-grade 3D SIMP topology optimization suite bridging FreeCAD, Gmsh, CalculiX FEA, and ParaView VTU rendering with up to 70% mass reduction.",
+      "fr": "Suite d'optimisation topologique 3D SIMP reliant FreeCAD, Gmsh, CalculiX FEA et ParaView VTU avec jusqu'à 70% de réduction de masse.",
+      "ar": "برنامج بحثي لتحسين الطوبولوجيا ثلاثية الأبعاد (SIMP) يربط FreeCAD وGmsh وCalculiX وParaView بتخفيض للكتلة يصل إلى 70%."
+    },
+    "image": "/assets/projects/zta_mechanical/card.png",
+    "videoPreview": "/assets/projects/zta_mechanical/paraview_reel.webm"
+  },
+  "hero": {
+    "title": { "en": "ZTA Mechanical", "fr": "ZTA Mechanical", "ar": "ZTA Mechanical" },
+    "subtitle": {
+      "en": "Research-grade 3D Topology Optimization Suite automating FreeCAD STEP modeling, Gmsh tetrahedral meshing, CalculiX FEA, and ParaView VTU density & stress visualization.",
+      "fr": "Suite d'optimisation topologique 3D de niveau recherche : CAO FreeCAD, maillage Gmsh, solveur CalculiX FEA et rendu ParaView VTU.",
+      "ar": "جناح تحسين الطوبولوجيا ثلاثية الأبعاد من الدرجة البحثية: يربط نمذجة FreeCAD، مشبكات Gmsh، حلّ CalculiX، وعرض ParaView."
+    },
+    "heroType": "desktop",
+    "media": "/assets/projects/zta_mechanical/paraview_reel.webm",
+    "poster": "/assets/projects/zta_mechanical/cover.png",
+    "videoLink": "https://youtu.be/Vtf6_lzhu5I",
+    "primaryCta": {
+      "label": { "en": "Download Setup v1.0.0", "fr": "Télécharger Setup v1.0.0", "ar": "تحميل النسخة v1.0.0" },
+      "link": "https://www.dropbox.com/scl/fi/dfc0giwoqq02qgcy4mk5m/ZTA_Mechanical_Setup_v1.0.0.exe?rlkey=xj94uq140td10hs896x7prad7&st=fyyhitbl&dl=1",
+      "external": true
+    },
+    "secondaryCta": {
+      "label": { "en": "Technical Manual", "fr": "Documentation Technique", "ar": "الوثائق التقنية" },
+      "link": "/projects/ZTA_Mechanical/features"
+    },
+    "tertiaryCta": {
+      "label": { "en": "Read AJME Paper", "fr": "Lire l'Article AJME", "ar": "قراءة المقال العلمي" },
+      "link": "https://ajme.ro/PDF_AJME_2025_4/L20.pdf",
+      "external": true
+    }
+  },
+  "metrics": [
+    { "value": "70%", "label": { "en": "Target Mass Reduction", "fr": "Réduction de Masse", "ar": "تخفيض الكتلة المستهدف" } },
+    { "value": "4 Tools", "label": { "en": "Unified Open CAE Stack", "fr": "Chaîne CAO-FEA Unifiée", "ar": "سلسلة هندسية متكاملة" } },
+    { "value": "HWID", "label": { "en": "30-Day Trial & Licensing", "fr": "Essai 30 Jours & Licence", "ar": "تجربة 30 يوماً وترخيص" } },
+    { "value": "AJME 2025", "label": { "en": "Peer-Reviewed Publication", "fr": "Publication Scientifique", "ar": "بحث علمي منشور" } }
+  ],
+  "chapters": [
+    {
+      "id": "simp-core",
+      "title": { "en": "The SIMP Optimization Core", "fr": "Le Cœur d'Optimisation SIMP", "ar": "نواة تحسين SIMP" },
+      "description": {
+        "en": "Automates the iterative FEA and density-redistribution loop to minimize structural compliance under volume constraints for high-stress 3D components.",
+        "fr": "Automatise la boucle itérative FEA et redistribution de densité pour minimiser la compliance sous contrainte de volume.",
+        "ar": "يؤتمت الحلقة التكرارية لتحليل العناصر المحدودة وإعادة توزيع الكثافة لتقليل المرونة وتعظيم الصلابة."
+      },
+      "highlights": {
+        "en": ["Configurable volume fraction & penalty factor", "Live compliance & volume convergence plots", "Built for connecting rods, brackets & ribs"],
+        "fr": ["Fraction volumique & pénalité configurables", "Courbes de convergence en temps réel", "Idéal pour bielles, supports et nervures"],
+        "ar": ["تحكم كامل في نسبة الحجم ومعامل العقاب", "رسوم بيانية حية للتقارب والصلابة", "مصمم للقطع الميكانيكية المعقدة"]
+      },
+      "media": "/assets/projects/zta_mechanical/feature1.webm",
+      "poster": "/assets/projects/zta_mechanical/feature1.png"
+    },
+    {
+      "id": "engineering-stack",
+      "title": { "en": "FreeCAD, Gmsh & CalculiX Pipeline", "fr": "Pipeline FreeCAD, Gmsh & CalculiX", "ar": "مسار FreeCAD وGmsh وCalculiX" },
+      "description": {
+        "en": "Bridges STEP CAD import, 3D tetrahedral meshing with scaled Jacobian checks, and automated CalculiX INP solver execution inside a clean PyQt6 interface.",
+        "fr": "Relie l'import STEP, le maillage tétraédrique 3D avec contrôle Jacobien et le solveur CalculiX INP dans une interface PyQt6.",
+        "ar": "يربط استيراد STEP، الشبكات رباعية الأوجه، وتشغيل CalculiX INP تلقائياً داخل واجهة PyQt6 سهلة الاستخدام."
+      },
+      "highlights": {
+        "en": ["Direct STEP geometry import", "Gmsh quality & scaled Jacobian validation", "Automated CalculiX .inp/.frd/.vtu handling"],
+        "fr": ["Import direct de géométries STEP", "Validation qualité de maillage Gmsh", "Gestion automatisée .inp/.frd/.vtu"],
+        "ar": ["استيراد مباشر لملفات STEP", "فحص جودة الشبكة في Gmsh", "معالجة آلية لملفات CalculiX"]
+      },
+      "media": "/assets/projects/zta_mechanical/feature2.webm",
+      "poster": "/assets/projects/zta_mechanical/feature2.png"
+    },
+    {
+      "id": "paraview-visuals",
+      "title": { "en": "Publication-Ready 3D VTU & Stress Maps", "fr": "Rendus 3D VTU & Contraintes Von Mises", "ar": "تصورات ثلاثية الأبعاد جاهزة للنشر" },
+      "description": {
+        "en": "Generates embedded-density .vtu files, 1920x1080 ParaView renders, and CSV nodal/elemental datasets for Von Mises stress, strain, and displacement.",
+        "fr": "Génère des fichiers .vtu avec densité intégrée, rendus ParaView 1920x1080 et exports CSV de contraintes et déplacements.",
+        "ar": "ينتج ملفات .vtu مدمجة الكثافة، صور ParaView بدقة 1080p، وملفات CSV للإجهاد والإزاحة."
+      },
+      "highlights": {
+        "en": ["Built-in 3D VTU viewer & ParaView script", "Von Mises stress, strain & displacement fields", "Direct export for 3D printing & research papers"],
+        "fr": ["Visionneuse 3D VTU intégrée", "Cartes de contraintes, déformations et déplacements", "Export prêt pour impression 3D et articles"],
+        "ar": ["عارض VTU ثلاثي الأبعاد مدمج", "خرائط الإجهاد والانفعال والإزاحة", "مخرجات جاهزة للطباعة ثلاثية الأبعاد والأبحاث"]
+      },
+      "media": "/assets/projects/zta_mechanical/feature3.webm",
+      "poster": "/assets/projects/zta_mechanical/feature3.png"
+    }
+  ],
+  "vision": {
+    "en": "Efficiency is not an option; it is the core of mechanical evolution.",
+    "fr": "L'efficacité n'est pas une option ; c'est le cœur de l'évolution mécanique.",
+    "ar": "الكفاءة ليست خياراً؛ إنها جوهر التطور الميكانيكي."
+  },
+  "pricing": {
+    "showCurrencyToggle": false,
+    "showDurationToggle": false,
+    "plans": [
+      {
+        "id": "trial",
+        "name": { "en": "30-Day Free Trial", "fr": "Essai Gratuit 30 Jours", "ar": "تجربة مجانية 30 يوماً" },
+        "subtitle": { "en": "Automatic HWID Activation", "fr": "Activation HWID Automatique", "ar": "تفعيل تلقائي عبر معرف الجهاز" },
+        "price": { "en": "Free", "fr": "Gratuit", "ar": "مجاني" },
+        "features": {
+          "en": ["Full SIMP 3D optimization core", "FreeCAD, Gmsh & CalculiX pipeline", "VTU & CSV data export"],
+          "fr": ["Cœur d'optimisation SIMP 3D complet", "Pipeline FreeCAD, Gmsh & CalculiX", "Export VTU et CSV"],
+          "ar": ["نواة تحسين SIMP ثلاثية الأبعاد كاملة", "سلسلة FreeCAD وGmsh وCalculiX", "تصدير ملفات VTU وCSV"]
+        },
+        "ctaLabel": { "en": "Download 30-Day Trial", "fr": "Télécharger l'Essai", "ar": "تحميل النسخة التجريبية" },
+        "ctaAction": "download",
+        "ctaLink": "https://www.dropbox.com/scl/fi/dfc0giwoqq02qgcy4mk5m/ZTA_Mechanical_Setup_v1.0.0.exe?rlkey=xj94uq140td10hs896x7prad7&st=fyyhitbl&dl=1"
+      },
+      {
+        "id": "pro",
+        "name": { "en": "Professional & Research", "fr": "Licence Pro & Recherche", "ar": "ترخيص احترافي وبحثي" },
+        "subtitle": { "en": "Labs, Engineers & Universities", "fr": "Laboratoires & Ingénieurs", "ar": "للمخابر والمهندسين والباحثين" },
+        "highlighted": true,
+        "price": { "en": "Custom License", "fr": "Licence Sur Demande", "ar": "ترخيص مخصص" },
+        "features": {
+          "en": ["Unlimited mesh resolution & iterations", "HWID key activation via Firebase", "Priority research & material support"],
+          "fr": ["Résolution de maillage illimitée", "Activation par clé HWID sécurisée", "Support prioritaire recherche"],
+          "ar": ["دقة شبكات وتكرارات غير محدودة", "تفعيل آمن بمفتاح HWID", "دعم فني وبحثي ذو أولوية"]
+        },
+        "ctaLabel": { "en": "Request License Key", "fr": "Demander une Clé", "ar": "طلب مفتاح الترخيص" },
+        "ctaAction": "register",
+        "ctaLink": "/projects/ZTA_Mechanical/register"
+      }
+    ]
+  },
+  "specs": {
+    "requirements": [
+      { "label": { "en": "Operating System", "fr": "Système", "ar": "نظام التشغيل" }, "value": "Windows 10 / 11 (x64)" },
+      { "label": { "en": "CAD / Mesh / FEA", "fr": "CAO / Maillage / FEA", "ar": "الحل الهندسي" }, "value": "FreeCAD, Gmsh, CalculiX" },
+      { "label": { "en": "Post-Processing", "fr": "Post-Traitement", "ar": "المعالجة البصرية" }, "value": "ParaView (.vtu) + Built-in Viewer" },
+      { "label": { "en": "Publication", "fr": "Article", "ar": "النشر العلمي" }, "value": "AJME 2025 Vol. 4 (PDF)" }
+    ],
+    "faq": [
+      {
+        "q": { "en": "How does the 30-day trial work?", "fr": "Comment fonctionne l'essai de 30 jours ?", "ar": "كيف تعمل الفترة التجريبية لمدة 30 يوماً؟" },
+        "a": { "en": "Each workstation automatically receives a 30-day full trial bound to its HWID on first launch.", "fr": "Chaque poste reçoit automatiquement 30 jours d'essai complet liés à son HWID au premier lancement.", "ar": "يحصل كل جهاز تلقائياً على تجربة كاملة لمدة 30 يوماً مرتبطة بمعرف الجهاز." }
+      }
+    ]
+  },
+  "finalCta": {
+    "title": { "en": "Read the Published Research", "fr": "Lire la Publication Scientifique", "ar": "اقرأ البحث العلمي المنشور" },
+    "subtitle": { "en": "Explore the mathematical formulation and 3D connecting-rod validation in AJME.", "fr": "Découvrez la formulation mathématique et la validation sur bielle 3D dans AJME.", "ar": "اطلع على الصياغة الرياضية والتحقق الهندسي المنشور في مجلة AJME." },
+    "buttonLabel": { "en": "Open AJME Paper (PDF)", "fr": "Ouvrir l'Article AJME", "ar": "فتح المقال العلمي (PDF)" },
+    "buttonLink": "https://ajme.ro/PDF_AJME_2025_4/L20.pdf",
+    "external": true
+  },
+  "report": {
+    "en": "# Scientific SIMP Topology Optimization\nZTA Mechanical implements the **Solid Isotropic Material with Penalization (SIMP)** method for 3D tetrahedral finite element domains.\n\n# End-to-End CAE Pipeline\n- **FreeCAD**: STEP geometry import and boundary setup.\n- **Gmsh**: 3D tetrahedral mesh generation with scaled Jacobian quality checks.\n- **CalculiX**: Automated `.inp` density-scaled FEA solves.\n- **ParaView**: Embedded-density `.vtu` and Von Mises stress rendering.\n\n# HWID Trial & Licensing\nEvery installation automatically unlocks a **30-day free trial** via SHA-256 HWID verification on Firebase Firestore.",
+    "fr": "# Optimisation Topologique SIMP\nZTA Mechanical implémente la méthode **SIMP** sur des maillages tétraédriques 3D.\n\n# Chaîne CAO-FEA Intégrée\n- **FreeCAD** : Import STEP et conditions aux limites.\n- **Gmsh** : Maillage tétraédrique 3D avec contrôle Jacobien.\n- **CalculiX** : Résolution FEA automatisée.\n- **ParaView** : Export `.vtu` avec densité et contraintes Von Mises.\n\n# Licence HWID\nChaque installation inclut un **essai gratuit de 30 jours** automatique via HWID.",
+    "ar": "# التحسين الطوبولوجي بطريقة SIMP\nينفذ ZTA Mechanical طريقة **SIMP** على الشبكات ثلاثية الأبعاد رباعية الأوجه.\n\n# سلسلة هندسية متكاملة\n- **FreeCAD**: استيراد نماذج STEP.\n- **Gmsh**: توليد الشبكات وفحص جودتها.\n- **CalculiX**: حل معادلات العناصر المحدودة تلقائياً.\n- **ParaView**: تصدير ملفات `.vtu` لعرض الكثافة والإجهادات.\n\n# تجربة وترخيص HWID\nيتضمن كل تثبيت **تجربة مجانية لمدة 30 يوماً** تلقائياً عبر بصمة الجهاز."
+  }
+}

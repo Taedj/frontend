@@ -1,395 +1,457 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { FaArrowLeft, FaShieldAlt, FaTrashAlt, FaLock, FaEnvelope, FaGlobe, FaUserCheck, FaMobileAlt, FaDatabase } from 'react-icons/fa';
-import { motion, AnimatePresence } from 'framer-motion';
-
-type Language = 'en' | 'ar' | 'fr';
+import {
+  FaArrowLeft,
+  FaEnvelope,
+  FaLock,
+  FaShieldAlt,
+  FaTrashAlt,
+  FaUserCheck,
+} from 'react-icons/fa';
+import { LanguageSwitcher, useEcosystemLocale } from './EcosystemLocaleProvider';
 
 interface Props {
-    projectName?: string;
-    projectSlug?: string;
-    brandName?: string;
+  projectName?: string;
+  projectSlug?: string;
+  brandName?: string;
 }
 
+interface PolicyProfile {
+  appId: string;
+  dataCollected: { en: string[]; fr: string[]; ar: string[] };
+  storageAndSecurity: { en: string[]; fr: string[]; ar: string[] };
+  deletionSteps: { en: string[]; fr: string[]; ar: string[] };
+}
+
+const PROFILES: Record<string, PolicyProfile> = {
+  maydi3ch: {
+    appId: 'com.taedj.maydi3ch',
+    dataCollected: {
+      en: [
+        'Account Information: Name and email address via Firebase Authentication.',
+        'Approximate Location: City / Wilaya explicitly selected by you to display nearby surplus food and donations (no background GPS tracking).',
+        'Listing Media & Chat: Product photos on Firebase Cloud Storage and buyer-seller messages on Firestore.',
+      ],
+      fr: [
+        'Informations de compte : Nom et e-mail via Firebase Authentication.',
+        'Localisation approximative : Wilaya / Ville sélectionnée par vos soins pour afficher les surplus locaux (aucun suivi GPS en arrière-plan).',
+        'Médias & Messagerie : Photos stockées temporairement sur Firebase Storage et messages via Firestore.',
+      ],
+      ar: [
+        'بيانات الحساب: الاسم والبريد الإلكتروني عبر Firebase Authentication.',
+        'الموقع التقريبي: الولاية / المدينة التي تحددها لعرض الفائض والتبرعات القريبة (بدون تتبع GPS في الخلفية).',
+        'الصور والمحادثات: صور العروض على Firebase Storage والمحادثات الآمنة عبر Firestore.',
+      ],
+    },
+    storageAndSecurity: {
+      en: [
+        'Zero Ads & Zero Tracking: No third-party ad networks or Advertising IDs (AAID).',
+        'Auto-Purge Policy: Listing photos are automatically deleted from Cloud Storage after deal completion.',
+        'All traffic is encrypted in transit via TLS/HTTPS.',
+      ],
+      fr: [
+        'Aucune publicité ni traceur : Aucun SDK publicitaire ni collecte d’identifiant AAID.',
+        'Suppression automatique : Les photos sont automatiquement purgées après la conclusion de chaque transaction.',
+        'Toutes les communications sont chiffrées via TLS/HTTPS.',
+      ],
+      ar: [
+        'خالٍ تماماً من الإعلانات والتتبع: لا يحتوي على أي شبكات إعلانية أو معرفات تتبع.',
+        'سياسة الحذف التلقائي: يتم حذف صور السلع تلقائياً بعد إتمام الصفقة أو التبرع.',
+        'جميع الاتصالات مشفرة أثناء النقل عبر TLS/HTTPS.',
+      ],
+    },
+    deletionSteps: {
+      en: [
+        'In-App Deletion: Go to Profile > Security > Delete Account for immediate permanent removal.',
+        'Email Request: Write to tidjanizitouni@gmail.com with subject "Delete My Account - Ma Ydi3ch".',
+      ],
+      fr: [
+        'Depuis l’app : Allez dans Profil > Sécurité > Supprimer mon compte pour une suppression immédiate.',
+        'Par e-mail : Écrivez à tidjanizitouni@gmail.com avec l’objet « Delete My Account - Ma Ydi3ch ».',
+      ],
+      ar: [
+        'من داخل التطبيق: انتقل إلى الملف الشخصي > الأمان > حذف الحساب للحذف الفوري.',
+        'عبر البريد: راسل tidjanizitouni@gmail.com بعنوان "Delete My Account - Ma Ydi3ch".',
+      ],
+    },
+  },
+  dentaltid: {
+    appId: 'com.taedj.dentaltid',
+    dataCollected: {
+      en: [
+        'Clinic Profile & Licensing: Dentist name, clinic name, phone, province, and license metadata.',
+        'Patient & Clinical Records: Stored locally on your clinic PC inside an AES-256 encrypted SQLCipher database.',
+        'Optional Cloud Backup & LAN Sync: Encrypted backups if Cloud Sync is enabled by the clinic administrator.',
+      ],
+      fr: [
+        'Profil Clinique & Licence : Nom du praticien, nom du cabinet, téléphone et licence.',
+        'Dossiers Patients & Soins : Stockés localement sur le PC du cabinet dans une base SQLCipher chiffrée AES-256.',
+        'Sauvegarde Cloud & Sync LAN : Sauvegardes chiffrées uniquement si activées par le cabinet.',
+      ],
+      ar: [
+        'ملف العيادة والترخيص: اسم الطبيب، اسم العيادة، الهاتف، والولاية.',
+        'سجلات المرضى والعلاج: تُحفظ محلياً على جهاز العيادة داخل قاعدة بيانات SQLCipher مشفرة بـ AES-256.',
+        'النسخ السحابي والمزامنة المحلية: نسخ مشفرة اختيارية في حال تفعيلها من مدير العيادة.',
+      ],
+    },
+    storageAndSecurity: {
+      en: [
+        'Offline-First Architecture: Patient records remain under the clinic’s physical control.',
+        'LAN Team Sync operates strictly within your clinic’s local network via authenticated WebSockets.',
+        'No third-party advertising or behavioral tracking.',
+      ],
+      fr: [
+        'Architecture Offline-First : Les dossiers restent sous le contrôle physique du cabinet.',
+        'La synchronisation LAN fonctionne strictement sur le réseau local du cabinet.',
+        'Aucune publicité tierce ni pistage comportemental.',
+      ],
+      ar: [
+        'بنية تعمل دون إنترنت أولاً: تبقى بيانات المرضى تحت سيطرة العيادة.',
+        'تعمل المزامنة المحلية (LAN) حصرياً داخل شبكة العيادة الداخلية.',
+        'لا توجد أي إعلانات أو أدوات تتبع خارجية.',
+      ],
+    },
+    deletionSteps: {
+      en: [
+        'Local data can be wiped directly from Clinic Settings > Backup & Reset.',
+        'To delete your cloud license/backup account, email tidjanizitouni@gmail.com with your clinic email.',
+      ],
+      fr: [
+        'Les données locales peuvent être effacées depuis Paramètres > Sauvegarde & Réinitialisation.',
+        'Pour supprimer votre compte cloud, écrivez à tidjanizitouni@gmail.com.',
+      ],
+      ar: [
+        'يمكن مسح البيانات المحلية مباشرة من إعدادات العيادة > النسخ الاحتياطي.',
+        'لحذف حساب السحابة والترخيص، راسل tidjanizitouni@gmail.com.',
+      ],
+    },
+  },
+  smartrad: {
+    appId: 'com.taedj.smartrad',
+    dataCollected: {
+      en: [
+        'Deriv OAuth / API Credentials: Authorized via PKCE OAuth and stored exclusively on your local Windows device using OS-level secure storage.',
+        'Local Trade Telemetry & Logs: Closed-candle archives, shadow trades, and GALE weights stored locally on your machine.',
+        'License Verification: Minimal account/activation status checks.',
+      ],
+      fr: [
+        'Identifiants Deriv OAuth / API : Autorisés via PKCE OAuth et stockés exclusivement sur votre PC via le stockage sécurisé Windows.',
+        'Télémétrie Locale : Archives de bougies, trades fantômes et poids GALE enregistrés localement.',
+        'Vérification de Licence : Contrôle minimal du statut d’accès.',
+      ],
+      ar: [
+        'بيانات الربط مع Deriv: تتم المصادقة عبر PKCE OAuth وتُحفظ حصرياً على جهازك باستخدام التخزين الآمن للنظام.',
+        'سجلات التداول المحلية: أرشيف الشموع والصفقات الافتراضية وأوزان GALE تُحفظ محلياً على جهازك.',
+        'التحقق من الترخيص: فحص حالة التفعيل فقط.',
+      ],
+    },
+    storageAndSecurity: {
+      en: [
+        'SMARTRAD never transmits your Deriv API tokens to third-party servers other than Deriv’s official API.',
+        'Risk Notice: Automated trading involves substantial risk of loss; SMARTRAD enforces risk gates but does not guarantee profit.',
+        'Zero third-party ads or analytics trackers.',
+      ],
+      fr: [
+        'SMARTRAD ne transmet jamais vos jetons Deriv à des serveurs tiers en dehors de l’API officielle Deriv.',
+        'Avertissement : Le trading automatisé comporte des risques de perte ; SMARTRAD impose une discipline sans garantir de gain.',
+        'Zéro publicité et zéro traceur tiers.',
+      ],
+      ar: [
+        'لا يرسل SMARTRAD رموز Deriv الخاصة بك إلى أي خادم خارجي سوى واجهة Deriv الرسمية.',
+        'تنبيه المخاطر: ينطوي التداول الآلي على مخاطر خسارة؛ يفرض البرنامج ضوابط صارمة دون ضمان للربح.',
+        'خالٍ من الإعلانات وأدوات التتبع.',
+      ],
+    },
+    deletionSteps: {
+      en: [
+        'Revoke Deriv OAuth access anytime in your Deriv Account Security settings and clear local tokens inside SMARTRAD Settings.',
+        'For account/license deletion, contact tidjanizitouni@gmail.com.',
+      ],
+      fr: [
+        'Révoquez l’accès OAuth à tout moment dans votre compte Deriv et supprimez les jetons locaux dans les paramètres SMARTRAD.',
+        'Pour supprimer votre licence, contactez tidjanizitouni@gmail.com.',
+      ],
+      ar: [
+        'يمكنك إلغاء صلاحية Deriv OAuth في أي وقت من إعدادات أمان Deriv ومسح الرموز محلياً من إعدادات SMARTRAD.',
+        'لحذف بيانات الترخيص، تواصل عبر tidjanizitouni@gmail.com.',
+      ],
+    },
+  },
+  zta_mechanical: {
+    appId: 'com.taedj.zta_mechanical',
+    dataCollected: {
+      en: [
+        'Hardware Identifier (HWID): A SHA-256 machine hash used solely to manage your 30-day free trial and professional license.',
+        'Engineering Geometries & VTU Results: CAD/STEP, Gmsh, and CalculiX simulation files remain 100% local on your workstation.',
+      ],
+      fr: [
+        'Identifiant Matériel (HWID) : Empreinte SHA-256 utilisée uniquement pour gérer l’essai de 30 jours et la licence.',
+        'Modèles & Résultats VTU : Vos fichiers STEP, Gmsh et CalculiX restent 100% locaux sur votre poste.',
+      ],
+      ar: [
+        'معرف الجهاز (HWID): بصمة مشفرة SHA-256 تُستخدم فقط لإدارة الفترة التجريبية (30 يوماً) والترخيص.',
+        'الملفات الهندسية ونتائج VTU: تبقى جميع ملفات STEP وGmsh وCalculiX محلياً بالكامل على جهازك.',
+      ],
+    },
+    storageAndSecurity: {
+      en: [
+        'No engineering designs or simulation outputs are ever uploaded to external servers.',
+        'License verification uses encrypted Firebase Firestore connections.',
+      ],
+      fr: [
+        'Aucune géométrie ni simulation n’est envoyée vers des serveurs externes.',
+        'La vérification de licence utilise des connexions chiffrées Firebase Firestore.',
+      ],
+      ar: [
+        'لا يتم رفع أي تصاميم هندسية أو نتائج محاكاة إلى خوادم خارجية.',
+        'يتم التحقق من الترخيص عبر اتصالات Firebase Firestore المشفرة.',
+      ],
+    },
+    deletionSteps: {
+      en: [
+        'Email tidjanizitouni@gmail.com with your HWID or license email to purge your license record within 30 days.',
+      ],
+      fr: [
+        'Écrivez à tidjanizitouni@gmail.com avec votre HWID ou e-mail pour effacer votre dossier de licence sous 30 jours.',
+      ],
+      ar: [
+        'راسل tidjanizitouni@gmail.com مع معرف الجهاز أو البريد الإلكتروني لمسح سجل الترخيص خلال 30 يوماً.',
+      ],
+    },
+  },
+  ztap: {
+    appId: 'com.ztap.studenttrackerapp',
+    dataCollected: {
+      en: [
+        'Academic Profile: Name, email, role (Professor or Student), and enrolled courses.',
+        'Academic Activity: Attendance records (QR check-ins), quiz submissions, marks, and class announcements.',
+      ],
+      fr: [
+        'Profil Académique : Nom, e-mail, rôle (Professeur ou Étudiant) et cours inscrits.',
+        'Activité Académique : Présences (QR), quiz, notes et annonces de cours.',
+      ],
+      ar: [
+        'الملف الأكاديمي: الاسم، البريد الإلكتروني، الدور (أستاذ أو طالب)، والدورات المسجلة.',
+        'النشاط الأكاديمي: سجلات الحضور (QR)، الاختبارات القصيرة، النقاط، وإعلانات القسم.',
+      ],
+    },
+    storageAndSecurity: {
+      en: [
+        'Hosted on Google Firebase with role-based access control between professors and students.',
+        'Free tier may display non-intrusive banner ads; Pro tier removes all ads.',
+        'All data is encrypted in transit via TLS/HTTPS.',
+      ],
+      fr: [
+        'Hébergé sur Google Firebase avec contrôle d’accès par rôle entre professeurs et étudiants.',
+        'La version gratuite peut afficher des bannières non intrusives ; la version Pro supprime toute publicité.',
+        'Communications chiffrées via TLS/HTTPS.',
+      ],
+      ar: [
+        'مستضاف على Google Firebase مع صلاحيات محددة لكل من الأستاذ والطالب.',
+        'قد تعرض النسخة المجانية إعلانات بانر غير مزعجة؛ النسخة الاحترافية خالية تماماً من الإعلانات.',
+        'جميع البيانات مشفرة أثناء النقل عبر TLS/HTTPS.',
+      ],
+    },
+    deletionSteps: {
+      en: [
+        'Delete your account directly inside ZTAP Settings or request deletion via tidjanizitouni@gmail.com.',
+      ],
+      fr: [
+        'Supprimez votre compte directement depuis les paramètres ZTAP ou par e-mail à tidjanizitouni@gmail.com.',
+      ],
+      ar: [
+        'احذف حسابك مباشرة من إعدادات ZTAP أو اطلب الحذف عبر tidjanizitouni@gmail.com.',
+      ],
+    },
+  },
+  stepcrolio: {
+    appId: 'app.web.stepcrolio',
+    dataCollected: {
+      en: [
+        'Portfolio Content: Information you enter (education, experience, skills, projects) stored local-first in your browser’s IndexedDB (with 10 rotating backups).',
+        'Optional Cloud Sync: Only if you sign in with Firebase Auth (Email, Google, or GitHub) to sync across devices via owner-only Firestore rules.',
+        'GitHub Publishing Token: Kept strictly in browser memory for the active session—never persisted in localStorage or Firestore.',
+      ],
+      fr: [
+        'Contenu du Portfolio : Vos informations sont stockées localement en priorité dans IndexedDB (avec 10 sauvegardes automatiques).',
+        'Sync Cloud Optionnelle : Uniquement si vous vous connectez via Firebase Auth pour synchroniser sur Firestore.',
+        'Jeton GitHub : Conservé uniquement en mémoire pendant la session active — jamais stocké dans localStorage ou Firestore.',
+      ],
+      ar: [
+        'محتوى البورتفوليو: يُحفظ محلياً أولاً في IndexedDB بالمتصفح (مع 10 نسخ احتياطية تلقائية).',
+        'المزامنة السحابية الاختيارية: فقط عند تسجيل الدخول عبر Firebase Auth للمزامنة عبر Firestore.',
+        'رمز GitHub: يُحفظ في الذاكرة المؤقتة للجلسة فقط ولا يُخزن أبداً في localStorage أو قاعدة البيانات.',
+      ],
+    },
+    storageAndSecurity: {
+      en: [
+        'Generated GitHub Pages sites contain pure HTML/CSS with zero JavaScript and zero embedded secrets.',
+        'Zero ads and zero third-party behavioral tracking.',
+      ],
+      fr: [
+        'Les sites générés sur GitHub Pages sont en HTML/CSS pur, sans JavaScript ni secret embarqué.',
+        'Aucune publicité et aucun traceur tiers.',
+      ],
+      ar: [
+        'المواقع المنشأة على GitHub Pages هي HTML/CSS صافية بدون جافاسكريبت أو أي مفاتيح سرية.',
+        'خالٍ من الإعلانات والتتبع.',
+      ],
+    },
+    deletionSteps: {
+      en: [
+        'Clear local workspaces anytime in Stepcrolio, revoke the GitHub OAuth grant in GitHub Settings, or email tidjanizitouni@gmail.com to delete cloud sync data.',
+      ],
+      fr: [
+        'Effacez vos espaces locaux dans Stepcrolio, révoquez l’accès OAuth sur GitHub ou contactez tidjanizitouni@gmail.com.',
+      ],
+      ar: [
+        'يمكنك مسح مساحات العمل محلياً داخل Stepcrolio، أو إلغاء صلاحية GitHub من إعداداتك، أو مراسلة tidjanizitouni@gmail.com.',
+      ],
+    },
+  },
+};
+
 export default function PrivacyPolicyView({
-    projectName = 'Ma Ydi3ch',
-    projectSlug = 'maydi3ch',
-    brandName = 'Taedj Dev'
+  projectName = 'Taedj Project',
+  projectSlug = 'dentaltid',
+  brandName = 'Taedj Dev',
 }: Props) {
-    const [lang, setLang] = useState<Language>('en');
-    const isRtl = lang === 'ar';
+  const { lang, isRtl } = useEcosystemLocale();
+  const key = projectSlug.toLowerCase();
+  const profile = PROFILES[key] || PROFILES.dentaltid;
 
-    const content = {
-        en: {
-            badge: 'Google Play & GDPR Compliant',
-            title: 'Privacy Policy',
-            lastUpdated: 'Effective Date: September 1, 2026',
-            intro: `This Privacy Policy outlines how ${projectName} ("we", "our", or "the App"), developed under ${brandName}, collects, uses, protects, and handles your personal information when using our Android mobile application and related services.`,
-            sections: [
-                {
-                    icon: FaUserCheck,
-                    title: '1. Information We Collect',
-                    body: [
-                        'Account Information: When you create an account, we collect your name and email address through Firebase Authentication to manage your profile and secure your account.',
-                        'Location Data: We collect approximate location data (City / Wilaya) explicitly provided by you to display relevant local marketplace listings and donation items. We do not track continuous real-time background GPS.',
-                        'Listing Media: Photos uploaded by sellers to describe surplus products or food donations are stored temporarily on Firebase Cloud Storage.',
-                        'In-App Messages: Chat messages exchanged between buyers and sellers to arrange product pickups and reservations are securely transmitted via Firebase Firestore.'
-                    ]
-                },
-                {
-                    icon: FaLock,
-                    title: '2. How We Use Your Data & Zero-Cost Architecture',
-                    body: [
-                        'To provide core marketplace features: browsing listings, points transactions, reservations, and community chat.',
-                        'To prevent spam and abuse through our points-based transaction validation.',
-                        'We do not sell, rent, or monetize your personal data with third-party data brokers.'
-                    ]
-                },
-                {
-                    icon: FaMobileAlt,
-                    title: '3. Zero Advertisements & No Tracking',
-                    body: [
-                        'Ma Ydi3ch does NOT contain third-party advertisements or ad tracking SDKs.',
-                        'We do not collect Advertising IDs (AAID) or track your activity across external applications and websites.'
-                    ]
-                },
-                {
-                    icon: FaDatabase,
-                    title: '4. Third-Party Services & Data Security',
-                    body: [
-                        'Our backend infrastructure is hosted on Google Firebase (Auth, Firestore, Cloud Storage).',
-                        'All communication between the app and cloud servers is encrypted in transit using industry-standard TLS/HTTPS protocols.',
-                        'Data is stored in secure, access-restricted cloud data centers adhering to SOC and ISO compliance standards.'
-                    ]
-                },
-                {
-                    icon: FaShieldAlt,
-                    title: '5. Asset Retention & Auto-Purge Policy',
-                    body: [
-                        'In accordance with our zero-waste infrastructure principles, product photos are automatically scheduled for permanent deletion once a deal or donation is completed.',
-                        'Chat records and temporary reservations are periodically purged to minimize storage and protect user privacy.'
-                    ]
-                },
-                {
-                    icon: FaTrashAlt,
-                    title: '6. Account & Data Deletion Policy',
-                    body: [
-                        'In-App Deletion: You can permanently delete your account and all associated data at any time directly in the app by going to Profile > Security > Delete Account.',
-                        'Email Request: You may also email tidjanizitouni@gmail.com with the subject "Delete My Account - Ma Ydi3ch". Upon confirmation, all personal profiles, listings, and point balances will be permanently wiped within 30 days.'
-                    ]
-                },
-                {
-                    icon: FaGlobe,
-                    title: '7. Children’s Privacy & Age Limit',
-                    body: [
-                        'Our application is intended for users aged 13 and older. We do not knowingly collect personally identifiable information from children under 13.',
-                        'If we discover that a child under 13 has provided personal information, we will delete it from our servers immediately.'
-                    ]
-                },
-                {
-                    icon: FaEnvelope,
-                    title: '8. Contact Us & Developer Info',
-                    body: [
-                        'Publisher: Taedj Dev (Dr. Tidjani Zitouni)',
-                        'Primary Email: tidjanizitouni@gmail.com',
-                        'App Identifier: com.taedj.maydi3ch',
-                        'If you have questions, feedback, or privacy concerns, please contact us anytime.'
-                    ]
-                }
-            ],
-            backToProject: 'Back to Project',
-            backToHub: 'Projects Hub'
-        },
-        ar: {
-            badge: 'متوافق مع معايير Google Play وحماية البيانات',
-            title: 'سياسة الخصوصية',
-            lastUpdated: 'تاريخ السريان: 1 سبتمبر 2026',
-            intro: `توضح سياسة الخصوصية هذه كيفية قيام تطبيق "${projectName}" ("نحن"، "التطبيق")، المطور تحت مظلة ${brandName}، بجمع واستخدام وحماية بياناتك الشخصية عند استخدامك لتطبيق أندرويد والخدمات المرتبطة به.`,
-            sections: [
-                {
-                    icon: FaUserCheck,
-                    title: '1. المعلومات التي نجمعها',
-                    body: [
-                        'بيانات الحساب: عند إنشاء حساب، نجمع الاسم والبريد الإلكتروني عبر Firebase Authentication لإدارة حسابك وتأمينه.',
-                        'بيانات الموقع: نجمع الموقع التقريبي (الولاية / المدينة) الذي تدخله بنفسك لعرض عروض الفائض والتبرعات القريبة منك. لا نقوم بتتبع الموقع الجغرافي الدقيق في الخلفية.',
-                        'صور المنتجات: الصور التي يرفعها البائع لوصف السلع أو التبرعات الغذائية تُخزن مؤقتاً في مساحة التخزين السحابية Firebase Storage.',
-                        'الرسائل داخل التطبيق: تُنقل المحادثات المباشرة بين البائع والمشتري لتنسيق الاستلام عبر خوادم Firebase Firestore المشفرة.'
-                    ]
-                },
-                {
-                    icon: FaLock,
-                    title: '2. كيفية استخدام البيانات والبنية الصفرية',
-                    body: [
-                        'لتوفير ميزات السوق الأساسية: تصفح العروض، تداول النقاط، الحجوزات، والمحادثات المباشرة.',
-                        'لمنع الرسائل المزعجة وحماية المجتمع عبر نظام النقاط التفاعلي.',
-                        'نحن لا نبيع أو نؤجر أو نشارك بياناتك الشخصية مع أي وسطاء أو شركات إعلانية إطلاقاً.'
-                    ]
-                },
-                {
-                    icon: FaMobileAlt,
-                    title: '3. خالٍ تماماً من الإعلانات والتتبع',
-                    body: [
-                        'تطبيق ما يضيعش لا يحتوي على أي إعلانات تجارية خارجية أو مكتبات تتبع إعلانية.',
-                        'لا نجمع معرفات الإعلانات (AAID) ولا نتتبع نشاطك عبر تطبيقات أو مواقع أخرى.'
-                    ]
-                },
-                {
-                    icon: FaDatabase,
-                    title: '4. خدمات الطرف الثالث وأمان البيانات',
-                    body: [
-                        'تتم استضافة البنية التحتية بالكامل على خوادم Google Firebase الآمنة.',
-                        'جميع الاتصالات بين التطبيق والخوادم مشفرة أثناء النقل باستخدام بروتوكولات TLS / HTTPS القياسية.',
-                        'تُخزن البيانات في مراكز بيانات آمنة مطابقة لأعلى المعايير العالمية (SOC و ISO).'
-                    ]
-                },
-                {
-                    icon: FaShieldAlt,
-                    title: '5. سياسة الحذف التلقائي للوسائط',
-                    body: [
-                        'وفقاً لمبادئنا في توفير المساحة وحماية الخصوصية، يتم حذف صور السلع والمنتجات نهائياً وتلقائياً بمجرد إتمام الصفقة أو التبرع.',
-                        'تتم أرشفة وتنظيف سجلات المحادثات المؤقتة بانتظام لحماية خصوصية المستخدمين.'
-                    ]
-                },
-                {
-                    icon: FaTrashAlt,
-                    title: '6. سياسة حذف الحساب والبيانات',
-                    body: [
-                        'الحذف الفوري من التطبيق: يمكنك حذف حسابك وكافة بياناتك نهائياً في أي وقت عبر الانتقال إلى الملف الشخصي > الأمان > حذف الحساب.',
-                        'طلب الحذف عبر البريد: يمكنك مراسلتنا عبر tidjanizitouni@gmail.com بعنوان "Delete My Account - Ma Ydi3ch"، وسيتم مسح كافة بيانات الحساب والعروض وسجل النقاط نهائياً خلال 30 يوماً.'
-                    ]
-                },
-                {
-                    icon: FaGlobe,
-                    title: '7. خصوصية الأطفال والفئة العمرية',
-                    body: [
-                        'التطبيق مخصص للمستخدمين من سن 13 عاماً فما فوق. ولا نجمع عمداً أي بيانات شخصية من الأطفال دون سن 13.',
-                        'إذا تبين لنا تزويدنا بمعلومات من طفل دون 13 عاماً، فإننا نقوم بحذفها فوراً من خوادمنا.'
-                    ]
-                },
-                {
-                    icon: FaEnvelope,
-                    title: '8. معلومات المطور والتواصل',
-                    body: [
-                        'الجهة المطورة: Taedj Dev (د. تيجاني زيتوني)',
-                        'البريد الإلكتروني: tidjanizitouni@gmail.com',
-                        'معرف التطبيق: com.taedj.maydi3ch',
-                        'لأية استفسارات أو ملاحظات حول الخصوصية، نرحب بتواصلكم في أي وقت.'
-                    ]
-                }
-            ],
-            backToProject: 'العودة للمشروع',
-            backToHub: 'مركز المشاريع'
-        },
-        fr: {
-            badge: 'Conforme Google Play & RGPD',
-            title: 'Politique de Confidentialité',
-            lastUpdated: 'Date d’effet : 1er Septembre 2026',
-            intro: `Cette Politique de Confidentialité décrit la manière dont ${projectName} ("nous", "notre" ou "l'Application"), développé par ${brandName}, collecte, utilise, protège et gère vos données personnelles lors de l'utilisation de notre application mobile Android et des services associés.`,
-            sections: [
-                {
-                    icon: FaUserCheck,
-                    title: '1. Informations Collectées',
-                    body: [
-                        'Informations de compte : Lors de l’inscription, nous recueillons votre nom et votre adresse e-mail via Firebase Authentication pour sécuriser votre compte.',
-                        'Données de localisation : Nous collectons la localisation approximative (Wilaya / Ville) renseignée par vos soins pour afficher les surplus et dons locaux. Aucun suivi GPS en arrière-plan n’est effectué.',
-                        'Photos des annonces : Les photos téléversées par les vendeurs sont stockées temporairement sur Google Firebase Cloud Storage.',
-                        'Messages intégrés : Les conversations entre acheteurs et vendeurs pour convenir des retraits sont transmises de manière sécurisée via Firebase Firestore.'
-                    ]
-                },
-                {
-                    icon: FaLock,
-                    title: '2. Utilisation des Données & Zéro Coût',
-                    body: [
-                        'Fournir les fonctionnalités essentielles : consultation des annonces, transactions de points, réservations et messagerie instantanée.',
-                        'Prévenir les abus et le spam grâce à la régulation par points.',
-                        'Nous ne vendons, ne louons et ne partageons jamais vos données personnelles avec des tiers à des fins publicitaires.'
-                    ]
-                },
-                {
-                    icon: FaMobileAlt,
-                    title: '3. Aucune Publicité & Zéro Traçage',
-                    body: [
-                        'L’application Ma Ydi3ch ne contient AUCUNE publicité tierce ni SDK de ciblage publicitaire.',
-                        'Nous ne collectons pas l’identifiant publicitaire (AAID) et ne suivons pas votre activité sur d’autres applications.'
-                    ]
-                },
-                {
-                    icon: FaDatabase,
-                    title: '4. Infrastructure Tiers & Sécurité',
-                    body: [
-                        'Notre infrastructure est hébergée sur Google Firebase (Auth, Firestore, Cloud Storage).',
-                        'Toutes les communications entre l’application et les serveurs sont chiffrées en transit via TLS / HTTPS.',
-                        'Les données sont stockées dans des centres de données cloud sécurisés respectant les normes SOC et ISO.'
-                    ]
-                },
-                {
-                    icon: FaShieldAlt,
-                    title: '5. Rétention des Données & Suppression Automatique',
-                    body: [
-                        'Conformément à notre démarche zéro déchet et de protection de la vie privée, les photos des produits sont automatiquement supprimées du Cloud Storage dès qu’une transaction est conclue.',
-                        'Les historiques de messages temporaires sont purgés périodiquement.'
-                    ]
-                },
-                {
-                    icon: FaTrashAlt,
-                    title: '6. Suppression de Compte et des Données',
-                    body: [
-                        'Suppression depuis l’App : Vous pouvez supprimer votre compte et l’intégralité de vos données à tout moment via Profil > Sécurité > Supprimer mon compte.',
-                        'Demande par E-mail : Vous pouvez nous contacter à tidjanizitouni@gmail.com avec l’objet "Delete My Account - Ma Ydi3ch". Toutes vos données personnelles seront définitivement effacées sous 30 jours.'
-                    ]
-                },
-                {
-                    icon: FaGlobe,
-                    title: '7. Protection des Mineurs',
-                    body: [
-                        'L’application est destinée aux personnes âgées de 13 ans et plus. Nous ne collectons pas sciemment de données auprès d’enfants de moins de 13 ans.',
-                        'Si nous découvrons qu’un enfant de moins de 13 ans nous a fourni des données, nous les supprimerons immédiatement.'
-                    ]
-                },
-                {
-                    icon: FaEnvelope,
-                    title: '8. Contact & Informations Développeur',
-                    body: [
-                        'Éditeur : Taedj Dev (Dr. Tidjani Zitouni)',
-                        'E-mail officiel : tidjanizitouni@gmail.com',
-                        'Identifiant de l’application : com.taedj.maydi3ch',
-                        'Pour toute question relative à vos données, notre équipe reste à votre écoute.'
-                    ]
-                }
-            ],
-            backToProject: 'Retour au Projet',
-            backToHub: 'Hub des Projets'
+  const ui = {
+    en: {
+      back: `Back to ${projectName}`,
+      badge: 'Official Privacy & Data Safety',
+      title: `${projectName} — Privacy Policy`,
+      updated: 'Last updated: December 2026',
+      intro: `This Privacy Policy explains how ${projectName}, published by ${brandName}, handles your information, local storage, security, and deletion rights.`,
+      s1: '1. Information We Collect',
+      s2: '2. Security, Storage & Retention',
+      s3: '3. Account & Data Deletion',
+      s4: '4. Developer Contact',
+      contactLines: [
+        `Publisher: ${brandName} (Dr. Tidjani Zitouni)`,
+        `Application ID: ${profile.appId}`,
+        'Email: tidjanizitouni@gmail.com',
+      ],
+      rights: 'All rights reserved.',
+    },
+    fr: {
+      back: `Retour à ${projectName}`,
+      badge: 'Confidentialité & Sécurité des Données',
+      title: `${projectName} — Politique de Confidentialité`,
+      updated: 'Dernière mise à jour : Décembre 2026',
+      intro: `Cette politique explique comment ${projectName}, édité par ${brandName}, traite vos informations, le stockage local, la sécurité et vos droits de suppression.`,
+      s1: '1. Informations Collectées',
+      s2: '2. Sécurité, Stockage & Rétention',
+      s3: '3. Suppression du Compte et des Données',
+      s4: '4. Contact Développeur',
+      contactLines: [
+        `Éditeur : ${brandName} (Dr. Tidjani Zitouni)`,
+        `Identifiant : ${profile.appId}`,
+        'E-mail : tidjanizitouni@gmail.com',
+      ],
+      rights: 'Tous droits réservés.',
+    },
+    ar: {
+      back: `العودة إلى ${projectName}`,
+      badge: 'سياسة الخصوصية وسلامة البيانات',
+      title: `${projectName} — سياسة الخصوصية`,
+      updated: 'آخر تحديث: ديسمبر 2026',
+      intro: `توضح هذه السياسة كيف يتعامل ${projectName}، المطور من طرف ${brandName}، مع بياناتك والتخزين المحلي والأمان وحقوق الحذف.`,
+      s1: '1. المعلومات التي نجمعها',
+      s2: '2. الأمان والتخزين والاحتفاظ',
+      s3: '3. حذف الحساب والبيانات',
+      s4: '4. تواصل المطور',
+      contactLines: [
+        `الناشر: ${brandName} (د. تيجاني زيتوني)`,
+        `معرف التطبيق: ${profile.appId}`,
+        'البريد الإلكتروني: tidjanizitouni@gmail.com',
+      ],
+      rights: 'جميع الحقوق محفوظة.',
+    },
+  }[lang];
+
+  const blocks = [
+    { icon: FaUserCheck, title: ui.s1, items: profile.dataCollected[lang] },
+    { icon: FaLock, title: ui.s2, items: profile.storageAndSecurity[lang] },
+    { icon: FaTrashAlt, title: ui.s3, items: profile.deletionSteps[lang] },
+    { icon: FaEnvelope, title: ui.s4, items: ui.contactLines },
+  ];
+
+  return (
+    <div
+      className={`min-h-screen bg-[#080A0E] text-white selection:bg-emerald-500/30 flex flex-col ${isRtl ? 'font-arabic' : ''}`}
+      dir={isRtl ? 'rtl' : 'ltr'}
+    >
+      <style jsx global>{`
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;900&display=swap');
+        .font-arabic {
+          font-family: 'Noto Sans Arabic', sans-serif !important;
         }
-    };
+      `}</style>
 
-    const current = content[lang];
-
-    return (
-        <div className={`min-h-screen bg-[#080A0E] text-white selection:bg-emerald-500/30 overflow-x-hidden flex flex-col ${isRtl ? 'font-arabic' : ''}`} dir={isRtl ? 'rtl' : 'ltr'}>
-            <style jsx global>{`
-                @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@100..900&display=swap');
-                .font-arabic { font-family: 'Noto Sans Arabic', sans-serif !important; }
-            `}</style>
-
-            {/* Top Navigation */}
-            <div className={`fixed top-0 left-0 right-0 h-28 bg-[#080A0E]/80 backdrop-blur-2xl z-50 border-b border-white/5 flex items-center justify-between px-6 md:px-12 ${isRtl ? 'flex-row-reverse' : ''}`}>
-                <div className="flex items-center gap-6">
-                    <Link href={`/projects/${projectSlug}`} className="group flex items-center gap-4 text-neutral-400 hover:text-white transition-colors">
-                        <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-emerald-500 group-hover:border-emerald-500 group-hover:text-black transition-all">
-                            <FaArrowLeft className={isRtl ? 'rotate-180 text-xl' : 'text-xl'} />
-                        </div>
-                        <span className="font-bold text-sm md:text-base">{current.backToProject}</span>
-                    </Link>
-                </div>
-
-                {/* Language Switcher */}
-                <div dir="ltr" className="flex items-center gap-2 bg-white/5 p-2 rounded-2xl border border-white/10 backdrop-blur-md">
-                    {(['en', 'ar', 'fr'] as Language[]).map((l) => (
-                        <button
-                            key={l}
-                            onClick={() => setLang(l)}
-                            className={`px-4 py-2 rounded-xl text-xs md:text-sm font-black transition-all uppercase tracking-wider ${lang === l
-                                ? 'bg-emerald-500 text-[#080A0E] shadow-[0_0_20px_rgba(16,185,129,0.3)] scale-105'
-                                : 'hover:bg-white/5 text-neutral-500 hover:text-white'
-                                }`}
-                        >
-                            {l}
-                        </button>
-                    ))}
-                </div>
-            </div>
-
-            <main className="flex-grow pt-44 pb-32 px-6 md:px-12">
-                <div className="max-w-5xl mx-auto space-y-12">
-                    <AnimatePresence mode="wait">
-                        <motion.div
-                            key={lang}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -20 }}
-                            transition={{ duration: 0.4 }}
-                            className="space-y-12"
-                        >
-                            {/* Header Card */}
-                            <div className="bg-gradient-to-br from-[#0D1117] to-[#080A0E] border border-white/5 p-8 md:p-16 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
-                                <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-                                <div className="relative z-10 space-y-6">
-                                    <div className="inline-flex items-center gap-3 bg-emerald-500/10 border border-emerald-500/20 px-5 py-2 rounded-full">
-                                        <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                                        <span className="text-emerald-400 font-bold uppercase tracking-widest text-xs">
-                                            {current.badge}
-                                        </span>
-                                    </div>
-                                    <h1 className="text-4xl md:text-6xl font-black text-white tracking-tight">
-                                        {current.title}
-                                    </h1>
-                                    <p className="text-emerald-400 font-mono text-sm">
-                                        {current.lastUpdated}
-                                    </p>
-                                    <p className="text-lg md:text-xl text-neutral-300 leading-relaxed font-normal">
-                                        {current.intro}
-                                    </p>
-                                </div>
-                            </div>
-
-                            {/* Policy Sections */}
-                            <div className="space-y-8">
-                                {current.sections.map((section, idx) => {
-                                    const IconComponent = section.icon;
-                                    return (
-                                        <div
-                                            key={idx}
-                                            className="bg-[#0A0C10] border border-white/5 p-8 md:p-12 rounded-[2rem] hover:border-emerald-500/30 transition-all duration-300 space-y-6"
-                                        >
-                                            <div className={`flex items-center gap-4 ${isRtl ? 'flex-row-reverse text-right' : 'text-left'}`}>
-                                                <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-2xl flex-shrink-0">
-                                                    <IconComponent />
-                                                </div>
-                                                <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
-                                                    {section.title}
-                                                </h2>
-                                            </div>
-                                            <ul className={`space-y-4 ${isRtl ? 'text-right' : 'text-left'}`}>
-                                                {section.body.map((item, itemIdx) => (
-                                                    <li key={itemIdx} className={`flex items-start gap-3 text-neutral-300 text-base md:text-lg leading-relaxed ${isRtl ? 'flex-row-reverse' : ''}`}>
-                                                        <span className="text-emerald-500 font-bold mt-1">▪</span>
-                                                        <span>{item}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                    );
-                                })}
-                            </div>
-
-                            {/* Account Deletion Callout Card */}
-                            <div className="bg-gradient-to-r from-red-500/10 via-red-500/5 to-transparent border border-red-500/20 p-8 md:p-12 rounded-[2rem] space-y-4">
-                                <div className={`flex items-center gap-4 ${isRtl ? 'flex-row-reverse' : ''}`}>
-                                    <FaTrashAlt className="text-red-400 text-2xl" />
-                                    <h3 className="text-2xl font-bold text-white">
-                                        {lang === 'ar' ? 'طلب حذف الحساب والبيانات' : (lang === 'fr' ? 'Suppression Immédiate du Compte' : 'Account & Data Deletion Guarantee')}
-                                    </h3>
-                                </div>
-                                <p className="text-neutral-300 text-base md:text-lg leading-relaxed">
-                                    {lang === 'ar'
-                                        ? 'نلتزم تماماً بحقك في حذف بياناتك. يمكنك حذف حسابك مباشرة من التطبيق عبر: الملف الشخصي > الأمان > حذف الحساب، أو بمراسلتنا على tidjanizitouni@gmail.com وسنقوم بمسح كافة بياناتك بالكامل.'
-                                        : (lang === 'fr'
-                                            ? 'Vous disposez d’un droit absolu à l’effacement de vos données. Supprimez votre compte directement dans l’application (Profil > Sécurité > Supprimer le compte) ou contactez-nous à tidjanizitouni@gmail.com.'
-                                            : 'You have full sovereignty over your data. Delete your account directly in the app (Profile > Security > Delete Account) or request instant deletion via tidjanizitouni@gmail.com.')}
-                                </p>
-                            </div>
-                        </motion.div>
-                    </AnimatePresence>
-                </div>
-            </main>
-
-            {/* Footer */}
-            <footer className="py-16 border-t border-white/5 text-center space-y-4">
-                <div className="text-sm font-black tracking-widest text-emerald-500 uppercase">{brandName} Ecosystem</div>
-                <p className="text-sm text-neutral-500">© {new Date().getFullYear()} {brandName}. All rights reserved.</p>
-            </footer>
+      <header className="fixed top-0 left-0 right-0 z-50 h-20 border-b border-white/10 bg-[#080A0E]/90 backdrop-blur-xl">
+        <div className="mx-auto flex h-full max-w-5xl items-center justify-between px-4 md:px-8">
+          <Link
+            href={`/projects/${projectSlug}`}
+            className="inline-flex items-center gap-3 text-sm md:text-base font-bold text-neutral-300 hover:text-emerald-400 transition-colors"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5">
+              <FaArrowLeft className={isRtl ? 'rotate-180' : ''} />
+            </span>
+            <span>{ui.back}</span>
+          </Link>
+          <LanguageSwitcher compact />
         </div>
-    );
+      </header>
+
+      <main className="flex-grow mx-auto w-full max-w-5xl px-4 md:px-8 pt-28 pb-20 space-y-8">
+        <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#0D1117] to-[#080A0E] p-8 md:p-12 space-y-4">
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-4 py-1.5 text-xs font-bold text-emerald-400">
+            <FaShieldAlt />
+            <span>{ui.badge}</span>
+          </div>
+          <h1 className="text-3xl md:text-5xl font-black tracking-tight">{ui.title}</h1>
+          <p className="text-xs font-mono text-emerald-400">{ui.updated}</p>
+          <p className="text-base md:text-lg text-neutral-300 leading-relaxed">{ui.intro}</p>
+        </div>
+
+        <div className="space-y-6">
+          {blocks.map((block, idx) => {
+            const Icon = block.icon;
+            return (
+              <section
+                key={idx}
+                className="rounded-3xl border border-white/10 bg-[#0D1117] p-8 space-y-4"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400">
+                    <Icon />
+                  </div>
+                  <h2 className="text-xl md:text-2xl font-bold text-white">{block.title}</h2>
+                </div>
+                <ul className="space-y-3">
+                  {block.items.map((item, ii) => (
+                    <li key={ii} className="flex items-start gap-3 text-sm md:text-base text-neutral-300 leading-relaxed">
+                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-emerald-400 flex-shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
+        </div>
+      </main>
+
+      <footer className="border-t border-white/10 py-8 text-center text-xs text-neutral-500">
+        © {new Date().getFullYear()} {brandName}. {ui.rights}
+      </footer>
+    </div>
+  );
 }

@@ -1,0 +1,188 @@
+{
+  "slug": "maydi3ch",
+  "name": "Ma Ydi3ch",
+  "brand": "Taedj Dev",
+  "category": { "en": "Zero-Waste Marketplace", "fr": "Marketplace Anti-Gaspi", "ar": "سوق محاربة التبذير" },
+  "status": "live",
+  "badge": { "en": "58 Wilayas • Free Tier", "fr": "58 Wilayas • Gratuit", "ar": "58 ولاية • مجاني" },
+  "archetype": "mobile-marketplace",
+  "privacyProfile": "maydi3ch",
+  "platforms": ["Android", "Firebase Spark", "Arabic / French / English"],
+  "techStack": ["Flutter BLoC", "Firebase Auth", "Cloud Firestore", "Client Image Compression", "FCM Notifications"],
+  "capabilities": {
+    "hasRegister": false,
+    "hasDashboard": false,
+    "hasPricing": true,
+    "hasFeatures": true,
+    "playStoreUrl": "https://play.google.com/store/apps/details?id=com.taedj.maydi3ch",
+    "repoUrl": "https://github.com/Taedj/Maydi3ch"
+  },
+  "card": {
+    "description": {
+      "en": "Algeria's zero-waste marketplace: discover discounted surplus food across 58 Wilayas, share 100% free donations, and chat securely.",
+      "fr": "La marketplace anti-gaspillage en Algérie : surplus alimentaires dans les 58 Wilayas, dons 100% gratuits et chat sécurisé.",
+      "ar": "منصة الجزائر لمحاربة التبذير: عروض فائض الطعام بأسعار مخفضة عبر 58 ولاية، تبرعات مجانية 100%، ومحادثة فورية."
+    },
+    "image": "/assets/projects/maydi3ch/card.png",
+    "videoPreview": "/assets/projects/maydi3ch/cover.webm",
+    "logo": "/assets/projects/maydi3ch/logo.png"
+  },
+  "hero": {
+    "title": { "en": "Ma Ydi3ch", "fr": "Ma Ydi3ch", "ar": "ما يضيعش" },
+    "subtitle": {
+      "en": "Algeria's premier zero-waste mobile marketplace. Save surplus food, donate essentials for free, and earn community karma points.",
+      "fr": "La première application anti-gaspillage en Algérie. Sauvez les surplus alimentaires, donnez gratuitement et gagnez des points.",
+      "ar": "التطبيق الجزائري الأول لمحاربة التبذير الغذائي. أنقذ الفائض بأسعار مخفضة، تبرع مجاناً، واكسب نقاط المجتمع."
+    },
+    "heroType": "mobile",
+    "media": "/assets/projects/maydi3ch/cover.webm",
+    "poster": "/assets/projects/maydi3ch/cover.png",
+    "primaryCta": {
+      "label": { "en": "Get on Google Play", "fr": "Télécharger sur Google Play", "ar": "حمّل من Google Play" },
+      "link": "https://play.google.com/store/apps/details?id=com.taedj.maydi3ch",
+      "external": true
+    },
+    "secondaryCta": {
+      "label": { "en": "Technical Manual", "fr": "Manuel Technique", "ar": "الدليل التقني" },
+      "link": "/projects/maydi3ch/features"
+    },
+    "tertiaryCta": {
+      "label": { "en": "Privacy Policy", "fr": "Confidentialité", "ar": "سياسة الخصوصية" },
+      "link": "/projects/maydi3ch/privacy-policy"
+    }
+  },
+  "metrics": [
+    { "value": "58 Wilayas", "label": { "en": "Normalized Geo-Filtering", "fr": "Filtrage 58 Wilayas", "ar": "تغطية 58 ولاية" } },
+    { "value": "0 Points", "label": { "en": "Free Food Donations", "fr": "Dons 100% Gratuits", "ar": "تبرعات مجانية 100%" } },
+    { "value": "-70%", "label": { "en": "Client Image Compression", "fr": "Compression Image Client", "ar": "ضغط ذكي للصور" } },
+    { "value": "0 Ads", "label": { "en": "No Ad Tracking SDKs", "fr": "Zéro Publicité ni Traceur", "ar": "خالٍ من الإعلانات" } }
+  ],
+  "chapters": [
+    {
+      "id": "surplus",
+      "title": { "en": "Surplus Discovery Across 58 Wilayas", "fr": "Découverte des Surplus (58 Wilayas)", "ar": "اكتشاف الفائض عبر 58 ولاية" },
+      "description": {
+        "en": "Browse bakery leftovers, fresh produce, and restaurant surplus filtered by Wilaya, category, and price with light and dark adaptive themes.",
+        "fr": "Parcourez les surplus de boulangeries et restaurants filtrés par Wilaya, catégorie et prix en mode clair ou sombre.",
+        "ar": "تصفح فائض المخابز والمطاعم والسلع الطازجة مع فلترة دقيقة حسب الولاية والصنف والسعر."
+      },
+      "highlights": {
+        "en": ["Wilaya & category instant filters", "Light/Dark adaptive Material UI", "Trilingual EN / FR / AR (RTL)"],
+        "fr": ["Filtres instantanés par Wilaya", "Thème clair/sombre adaptatif", "Interface trilingue FR / AR / EN"],
+        "ar": ["فلترة فورية حسب الولاية والصنف", "وضع نهاري وليلي مريح", "واجهة عربية RTL وفرنسية وإنجليزية"]
+      },
+      "media": "/assets/projects/maydi3ch/feature1.png"
+    },
+    {
+      "id": "points",
+      "title": { "en": "Points-Based Anti-Spam Economy", "fr": "Économie Anti-Spam par Points", "ar": "اقتصاد النقاط العادل" },
+      "description": {
+        "en": "Commercial listings and contact unlocks use a balanced points economy that keeps listings genuine without charging real money.",
+        "fr": "Les annonces commerciales et déblocages utilisent un système de points équilibré qui élimine le spam.",
+        "ar": "تعتمد العروض التجارية وفتح بيانات التواصل على نظام نقاط يحمي المنصة من الإعلانات الوهمية."
+      },
+      "highlights": {
+        "en": ["10-point commercial listing gate", "Verified seller contact unlock", "Admin & Manager points audit dashboards"],
+        "fr": ["Publication commerciale régulée par points", "Déblocage vérifié des contacts", "Tableaux de bord Admin & Manager"],
+        "ar": ["نشر العروض التجارية بنظام النقاط", "فتح فوري لبيانات البائع الموثوق", "لوحة تحكم للإدارة والمشرفين"]
+      },
+      "media": "/assets/projects/maydi3ch/feature2.png"
+    },
+    {
+      "id": "donations",
+      "title": { "en": "100% Free Donations & Karma Rewards", "fr": "Dons Gratuits & Bonus Karma", "ar": "تبرعات مجانية ومكافآت الخير" },
+      "description": {
+        "en": "Sharing free food consumes zero points for both donor and recipient—and awards +2 bonus karma points upon verified completion.",
+        "fr": "Donner gratuitement consomme 0 point et récompense le donateur de +2 points bonus après confirmation.",
+        "ar": "التبرع لا يستهلك أي نقاط من المتبرع أو المستفيد، ويمنح المتبرع +2 نقطة مكافأة عند إتمام التبرع."
+      },
+      "highlights": {
+        "en": ["Zero-cost donation flow", "+2 karma points on completed donations", "Dedicated donation badge & feed"],
+        "fr": ["Dons sans aucun coût", "+2 points bonus par don réussi", "Flux dédié aux dons gratuits"],
+        "ar": ["تبرع مجاني تماماً", "+2 نقطة مكافأة تلقائية", "قسم خاص بالتبرعات المجانية"]
+      },
+      "media": "/assets/projects/maydi3ch/feature3.png"
+    },
+    {
+      "id": "privacy-chat",
+      "title": { "en": "Live Chat & Auto-Purge Privacy", "fr": "Chat Direct & Suppression Auto", "ar": "محادثة فورية وحذف تلقائي" },
+      "description": {
+        "en": "Coordinate pickups via real-time Firestore chat. Once a deal finishes, product photos are automatically purged from Cloud Storage.",
+        "fr": "Coordonnez les retraits par chat temps réel. Les photos sont automatiquement supprimées après la transaction.",
+        "ar": "نسق الاستلام عبر محادثة فورية، ويتم حذف صور المنتج تلقائياً فور إتمام الصفقة حفاظاً على الخصوصية."
+      },
+      "highlights": {
+        "en": ["Real-time Firestore messaging", "Automatic storage purge after deal completion", "One-tap in-app account deletion"],
+        "fr": ["Messagerie Firestore temps réel", "Purge automatique des photos", "Suppression de compte en un clic"],
+        "ar": ["محادثة لحظية عبر Firestore", "تنظيف تلقائي للصور بعد إتمام الصفقة", "حذف الحساب بضغطة زر"]
+      },
+      "media": "/assets/projects/maydi3ch/feature4.png"
+    }
+  ],
+  "vision": {
+    "en": "Ma Ydi3ch turns surplus into shared value across Algerian cities, helping families save money and ending daily food waste.",
+    "fr": "Ma Ydi3ch transforme les surplus en valeur partagée dans les villes algériennes, aidant les familles et réduisant le gaspillage.",
+    "ar": "ما يضيعش يحول الفائض إلى قيمة مشتركة في المدن الجزائرية، يساعد العائلات وينهي التبذير الغذائي يومياً."
+  },
+  "pricing": {
+    "showCurrencyToggle": false,
+    "showDurationToggle": false,
+    "plans": [
+      {
+        "id": "community",
+        "name": { "en": "Community Free", "fr": "Communauté Gratuit", "ar": "مجتمعي مجاني" },
+        "subtitle": { "en": "Donors & Consumers", "fr": "Donateurs & Consommateurs", "ar": "للجميع والمتبرعين" },
+        "highlighted": true,
+        "price": { "en": "Free", "fr": "Gratuit", "ar": "مجاني" },
+        "features": {
+          "en": ["Browse all 58 Wilaya feeds", "100% Free food donations", "Real-time in-app chat", "+2 karma points per verified donation"],
+          "fr": ["Parcourir les 58 Wilayas", "Dons alimentaires 100% gratuits", "Chat temps réel intégré", "+2 points bonus par don"],
+          "ar": ["تصفح عروض 58 ولاية", "تبرعات مجانية 100%", "محادثة فورية داخل التطبيق", "+2 نقطة مكافأة عند كل تبرع"]
+        },
+        "ctaLabel": { "en": "Download on Google Play", "fr": "Télécharger sur Play Store", "ar": "حمّل من Google Play" },
+        "ctaAction": "playstore",
+        "ctaLink": "https://play.google.com/store/apps/details?id=com.taedj.maydi3ch"
+      },
+      {
+        "id": "active-seller",
+        "name": { "en": "Active Trader", "fr": "Vendeur Actif", "ar": "البائع النشط" },
+        "subtitle": { "en": "Points-Based Economy", "fr": "Système par Points", "ar": "بنظام النقاط" },
+        "price": { "en": "Points Based", "fr": "Par Points", "ar": "بالنقاط" },
+        "features": {
+          "en": ["List discounted surplus items", "Unlock verified buyer/seller contacts", "Zero ads & auto-purged deal media"],
+          "fr": ["Publier des surplus à prix réduit", "Déblocage vérifié des contacts", "Zéro pub & purge auto des médias"],
+          "ar": ["نشر عروض البيع المخفضة", "فتح بيانات التواصل الموثوقة", "بدون إعلانات وحذف تلقائي للصور"]
+        },
+        "ctaLabel": { "en": "Explore Features", "fr": "Voir les Fonctionnalités", "ar": "اكتشف الميزات" },
+        "ctaAction": "web",
+        "ctaLink": "/projects/maydi3ch/features"
+      }
+    ]
+  },
+  "specs": {
+    "requirements": [
+      { "label": { "en": "Platform", "fr": "Plateforme", "ar": "المنصة" }, "value": "Android (Google Play)" },
+      { "label": { "en": "Package ID", "fr": "Identifiant", "ar": "معرف التطبيق" }, "value": "com.taedj.maydi3ch" },
+      { "label": { "en": "Backend", "fr": "Infrastructure", "ar": "البنية الخلفية" }, "value": "Firebase Spark (Zero-Cost)" },
+      { "label": { "en": "Languages", "fr": "Langues", "ar": "اللغات" }, "value": "العربية (RTL), Français, English" }
+    ],
+    "faq": [
+      {
+        "q": { "en": "Does Ma Ydi3ch show third-party ads?", "fr": "L'application affiche-t-elle des publicités ?", "ar": "هل يحتوي التطبيق على إعلانات؟" },
+        "a": { "en": "No. Ma Ydi3ch is 100% ad-free with zero ad tracking SDKs.", "fr": "Non. Ma Ydi3ch est 100% sans publicité et sans traceur.", "ar": "لا، التطبيق خالٍ تماماً من الإعلانات وأدوات التتبع." }
+      }
+    ]
+  },
+  "finalCta": {
+    "title": { "en": "Don't Let Good Food Go to Waste", "fr": "Ne Laissons Rien Se Perdre", "ar": "ما تخليش النعمة تضيع" },
+    "subtitle": { "en": "Join the Algerian zero-waste community on Google Play.", "fr": "Rejoignez le mouvement anti-gaspillage en Algérie sur Google Play.", "ar": "انضم إلى مجتمع محاربة التبذير في الجزائر عبر Google Play." },
+    "buttonLabel": { "en": "Get Ma Ydi3ch", "fr": "Télécharger Ma Ydi3ch", "ar": "حمّل ما يضيعش" },
+    "buttonLink": "https://play.google.com/store/apps/details?id=com.taedj.maydi3ch",
+    "external": true
+  },
+  "report": {
+    "en": "# Zero-Cost Firebase Spark Architecture\nMa Ydi3ch runs within **Firebase Spark Free Tier** using `.count()` aggregations and client-side image compression (-70% payload).\n\n# Four-Role Ecosystem\n- **Consumer**: Browse 58 Wilayas, unlock seller contacts, reserve deals, rate sellers.\n- **Seller**: Publish discounted surplus or 100% free donations with +2 karma rewards.\n- **Manager & Admin**: Monitor KPIs, points ledger, and storage health.\n\n# Privacy & Auto-Purge\n- **Auto-Delete Media**: Product photos are purged from Cloud Storage upon deal completion.\n- **One-Tap Account Deletion**: Full sovereignty over user data inside Profile > Security.",
+    "fr": "# Architecture Firebase Spark Zéro Coût\nMa Ydi3ch fonctionne sur le **plan gratuit Spark** grâce aux agrégations `.count()` et à la compression image côté client (-70%).\n\n# Écosystème à 4 Rôles\n- **Consommateur** : Filtrage 58 Wilayas, déblocage de contacts, réservations.\n- **Vendeur** : Ventes à prix réduit ou dons 100% gratuits (+2 points bonus).\n- **Manager & Admin** : Suivi KPIs, points et santé du stockage.\n\n# Confidentialité & Purge Automatique\n- **Suppression Auto des Photos** : Nettoyage automatique après chaque transaction.\n- **Suppression de Compte** : Accessible en un clic dans Profil > Sécurité.",
+    "ar": "# بنية Firebase المجانية بالكامل\nيعمل ما يضيعش ضمن **الباقة المجانية Spark** عبر استعلامات `.count()` وضغط الصور بنسبة 70% قبل الرفع.\n\n# منظومة بأربعة أدوار\n- **المستهلك**: تصفح 58 ولاية، فتح بيانات البائع، حجز العروض، وتقييم البائعين.\n- **البائع**: نشر الفائض بأسعار مخفضة أو التبرع مجاناً مع ربح +2 نقطة مكافأة.\n- **المشرف والمدير**: لوحات قياس النقاط والصفقات وسلامة التخزين.\n\n# الخصوصية والحذف التلقائي\n- **حذف تلقائي للصور**: تُمسح صور السلع فور إتمام الصفقة.\n- **حذف الحساب بضغطة زر**: تحكم كامل بالبيانات من الملف الشخصي."
+  }
+}

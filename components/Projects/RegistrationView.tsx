@@ -2,208 +2,453 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { FaClinicMedical, FaUserMd, FaPhone, FaEnvelope, FaLock, FaEye, FaEyeSlash, FaCheckCircle, FaDownload, FaIdCard, FaMapMarkerAlt, FaGlobe, FaMap } from 'react-icons/fa';
+import {
+  FaArrowLeft,
+  FaCheckCircle,
+  FaClinicMedical,
+  FaDownload,
+  FaEnvelope,
+  FaEye,
+  FaEyeSlash,
+  FaGlobe,
+  FaIdCard,
+  FaLock,
+  FaMap,
+  FaMapMarkerAlt,
+  FaPhone,
+  FaRocket,
+  FaUserMd,
+  FaWhatsapp,
+} from 'react-icons/fa';
 import { ProjectDetails } from '@/lib/github';
 import { auth, db } from '@/lib/firebase';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { doc, setDoc } from 'firebase/firestore';
 import { v4 as uuidv4 } from 'uuid';
+import { LanguageSwitcher, useEcosystemLocale } from './EcosystemLocaleProvider';
+
+const WHATSAPP_NUMBER = '213657293332';
 
 export default function RegistrationView({ data }: { data: ProjectDetails }) {
-    const { config, hero } = data;
-    
-    // State for all Windows App fields
-    const [clinicName, setClinicName] = useState('');
-    const [dentistName, setDentistName] = useState('');
-    const [phone, setPhone] = useState('');
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [licenseNumber, setLicenseNumber] = useState('');
-    const [province, setProvince] = useState('');
-    const [country, setCountry] = useState('Algeria');
-    const [address, setAddress] = useState('');
-    const [acceptTerms, setAcceptTerms] = useState(false);
-    
-    // UI State
-    const [showPassword, setShowPassword] = useState(false);
-    const [isRegistered, setIsRegistered] = useState(false);
-    const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState('');
+  const { config, hero, manifest } = data;
+  const { lang, isRtl, t } = useEcosystemLocale();
+  const slugLower = config.slug.toLowerCase();
+  const isDental = slugLower === 'dentaltid';
+  const isLicenseInquiry = slugLower === 'zta_mechanical' || slugLower === 'smartrad';
 
-    const handleRegister = async (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!acceptTerms) {
-            setError("You must accept the terms and conditions.");
-            return;
-        }
-        setIsLoading(true);
-        setError('');
+  // DentalTid Cloud Registration State
+  const [clinicName, setClinicName] = useState('');
+  const [dentistName, setDentistName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [licenseNumber, setLicenseNumber] = useState('');
+  const [province, setProvince] = useState('');
+  const [country, setCountry] = useState('Algeria');
+  const [address, setAddress] = useState('');
+  const [acceptTerms, setAcceptTerms] = useState(false);
 
-        try {
-            // 1. Create Firebase Auth User
-            const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-            const user = userCredential.user;
+  // License Inquiry State (for ZTA Mechanical / SMARTRAD)
+  const [fullName, setFullName] = useState('');
+  const [orgName, setOrgName] = useState('');
+  const [inquiryNotes, setInquiryNotes] = useState('');
 
-            // 2. Prepare Data to match Flutter UserProfile Model exactly
-            const now = new Date().toISOString();
-            const licenseKey = uuidv4();
-            const licenseExpiry = new Date();
-            licenseExpiry.setFullYear(licenseExpiry.getFullYear() + 100); 
+  const [showPassword, setShowPassword] = useState(false);
+  const [isRegistered, setIsRegistered] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
 
-            const userProfileData = {
-                uid: user.uid,
-                email: email,
-                licenseKey: licenseKey,
-                plan: "SubscriptionPlan.trial",
-                status: "SubscriptionStatus.active",
-                licenseExpiry: licenseExpiry.toISOString(),
-                createdAt: now,
-                lastLogin: now,
-                lastSync: now,
-                clinicName: clinicName,
-                dentistName: dentistName,
-                fullName: dentistName,
-                phoneNumber: phone,
-                medicalLicenseNumber: licenseNumber,
-                trialStartDate: now,
-                isPremium: 0,
-                premiumExpiryDate: null,
-                cumulativePatients: 0,
-                cumulativeAppointments: 0,
-                cumulativeInventory: 0,
-                isManagedUser: 0,
-                managedByDentistId: null,
-                role: "UserRole.dentist",
-                username: null,
-                pin: null,
-                province: province,
-                country: country,
-                clinicAddress: address,
-                lastPrescriptionNumber: 0
-            };
+  const ui = {
+    en: {
+      back: `Back to ${config.name}`,
+      dentalTitle: 'Clinic Onboarding',
+      dentalSub: 'Create your DentalTid cloud clinic profile and start your 30-day evaluation.',
+      successTitle: 'Registration Complete',
+      successSub: 'Your profile is now active. Sign in from the desktop app using your email and password.',
+      downloadApp: 'Download Installer',
+      returnPortal: 'Return to Official Page',
+      terms: 'I accept the license agreement and privacy policy.',
+      termsErr: 'Please accept the terms and privacy policy.',
+      submitDental: isLoading ? 'Creating Clinic Profile...' : 'Register Clinic',
+      licenseTitle: `${config.name} — License & Access Request`,
+      licenseSub: 'Request a trial extension, academic license, or commercial activation key.',
+      sendWhatsapp: 'Send Request via WhatsApp',
+      directTitle: `Get Started with ${config.name}`,
+      directSub: `${config.name} accounts are created directly inside the application.`,
+      launchPrimary: manifest ? t(manifest.hero.primaryCta.label) : hero.ctaPrimaryLabel,
+    },
+    fr: {
+      back: `Retour à ${config.name}`,
+      dentalTitle: 'Inscription Clinique',
+      dentalSub: 'Créez votre profil clinique DentalTid et démarrez votre essai de 30 jours.',
+      successTitle: 'Inscription Réussie',
+      successSub: 'Votre profil est actif. Connectez-vous dans l’application Windows avec votre e-mail et mot de passe.',
+      downloadApp: 'Télécharger l’installateur',
+      returnPortal: 'Retour à la Page Officielle',
+      terms: 'J’accepte le contrat de licence et la politique de confidentialité.',
+      termsErr: 'Veuillez accepter les conditions et la politique de confidentialité.',
+      submitDental: isLoading ? 'Création du profil...' : 'Inscrire la Clinique',
+      licenseTitle: `${config.name} — Demande de Licence & Accès`,
+      licenseSub: 'Demandez une clé d’activation académique, professionnelle ou un accès anticipé.',
+      sendWhatsapp: 'Envoyer via WhatsApp',
+      directTitle: `Démarrer avec ${config.name}`,
+      directSub: `Les comptes ${config.name} se créent directement dans l’application.`,
+      launchPrimary: manifest ? t(manifest.hero.primaryCta.label) : hero.ctaPrimaryLabel,
+    },
+    ar: {
+      back: `العودة إلى ${config.name}`,
+      dentalTitle: 'تسجيل العيادة السحابي',
+      dentalSub: 'أنشئ ملف عيادتك على DentalTid وابدأ الفترة التجريبية لمدة 30 يوماً.',
+      successTitle: 'تم التسجيل بنجاح',
+      successSub: 'ملفك نشط الآن. قم بتسجيل الدخول في تطبيق ويندوز عبر البريد الإلكتروني وكلمة المرور.',
+      downloadApp: 'تحميل برنامج التثبيت',
+      returnPortal: 'العودة إلى الصفحة الرسمية',
+      terms: 'أوافق على اتفاقية الترخيص وسياسة الخصوصية.',
+      termsErr: 'يرجى الموافقة على الشروط وسياسة الخصوصية.',
+      submitDental: isLoading ? 'جاري إنشاء الملف...' : 'تسجيل العيادة الآن',
+      licenseTitle: `${config.name} — طلب ترخيص أو وصول`,
+      licenseSub: 'اطلب مفتاح تفعيل احترافي أو ترخيصاً بحثياً أو وصولاً مباشراً.',
+      sendWhatsapp: 'إرسال الطلب عبر واتساب',
+      directTitle: `ابدأ مع ${config.name}`,
+      directSub: `يتم إنشاء الحسابات مباشرة داخل تطبيق ${config.name}.`,
+      launchPrimary: manifest ? t(manifest.hero.primaryCta.label) : hero.ctaPrimaryLabel,
+    },
+  }[lang];
 
-            // 3. Save to Firestore following exact App Path and Security Rules
-            // Fixed: New users start with Trial plan.
-            await setDoc(doc(db, "users", user.uid, "profile", "info"), userProfileData);
-
-            setIsRegistered(true);
-        } catch (err: unknown) {
-            console.error("Registration Error:", err);
-            const errorMessage = err instanceof Error ? err.message : "An unexpected error occurred.";
-            setError(errorMessage);
-        } finally {
-            setIsLoading(false);
-        }
-    };
-
-    if (isRegistered) {
-        return (
-            <div className="min-h-screen bg-[#080A0E] text-white selection:bg-emerald-500/30 flex flex-col items-center justify-center p-6 text-center">
-                <div className="max-w-2xl w-full bg-[#0A0C10] border border-emerald-500/20 p-12 md:p-20 rounded-[3rem] shadow-[0_0_100px_rgba(16,185,129,0.1)] space-y-10 relative overflow-hidden">
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1 bg-gradient-to-r from-transparent via-emerald-500 to-transparent" />
-                    <div className="w-24 h-24 bg-emerald-500 rounded-full flex items-center justify-center mx-auto shadow-[0_0_50px_rgba(16,185,129,0.4)] animate-bounce"><FaCheckCircle size={40} className="text-[#080A0E]" /></div>
-                    <div className="space-y-4">
-                        <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic text-white">ONBOARDING <span className="text-emerald-500">SUCCESS</span></h1>
-                        <p className="text-xl text-neutral-400 font-medium">Your professional profile is now live.</p>
-                    </div>
-                    <div className="pt-10 space-y-6">
-                        <Link href={hero.ctaPrimaryLink} className="w-full bg-white text-black font-black py-6 rounded-2xl hover:scale-105 active:scale-95 transition-all text-2xl flex items-center justify-center gap-4 shadow-[0_30px_100px_rgba(255,255,255,0.1)]"><FaDownload /> Download App</Link>
-                        <p className="text-neutral-500 text-sm">Log in to the Windows App using your email and password.</p>
-                    </div>
-                    <div className="pt-10 border-t border-white/5"><Link href={`/projects/${config.slug}`} className="text-neutral-400 hover:text-white transition-all font-bold italic underline decoration-emerald-500/30 underline-offset-8">Return to Portal</Link></div>
-                </div>
-            </div>
-        );
+  const handleDentalRegister = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!acceptTerms) {
+      setError(ui.termsErr);
+      return;
     }
+    setIsLoading(true);
+    setError('');
 
-    return (
-        <div className="min-h-screen bg-[#080A0E] text-white selection:bg-emerald-500/30 overflow-x-hidden relative flex flex-col">
-            <div className="fixed top-0 left-0 right-0 h-24 bg-[#080A0E]/90 backdrop-blur-2xl z-40 border-b border-white/5 flex items-center px-10">
-                <Link href={`/projects/${config.slug}`} className="text-4xl font-black tracking-tighter text-white/90 underline decoration-emerald-500 decoration-4 underline-offset-8">{config.brand}</Link>
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+      const now = new Date().toISOString();
+      const licenseKey = uuidv4();
+      const licenseExpiry = new Date();
+      licenseExpiry.setFullYear(licenseExpiry.getFullYear() + 100);
+
+      await setDoc(doc(db, 'users', user.uid, 'profile', 'info'), {
+        uid: user.uid,
+        email,
+        licenseKey,
+        plan: 'SubscriptionPlan.trial',
+        status: 'SubscriptionStatus.active',
+        licenseExpiry: licenseExpiry.toISOString(),
+        createdAt: now,
+        lastLogin: now,
+        lastSync: now,
+        clinicName,
+        dentistName,
+        fullName: dentistName,
+        phoneNumber: phone,
+        medicalLicenseNumber: licenseNumber,
+        trialStartDate: now,
+        isPremium: 0,
+        premiumExpiryDate: null,
+        cumulativePatients: 0,
+        cumulativeAppointments: 0,
+        cumulativeInventory: 0,
+        isManagedUser: 0,
+        managedByDentistId: null,
+        role: 'UserRole.dentist',
+        username: null,
+        pin: null,
+        province,
+        country,
+        clinicAddress: address,
+        lastPrescriptionNumber: 0,
+      });
+
+      setIsRegistered(true);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Registration failed.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleLicenseInquiry = (e: React.FormEvent) => {
+    e.preventDefault();
+    const msg = encodeURIComponent(
+      `[${config.name} License / Access Request]\nName: ${fullName}\nOrganization: ${orgName}\nEmail: ${email}\nNotes: ${inquiryNotes}`
+    );
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
+  };
+
+  const primaryHref = manifest?.hero.primaryCta.link || hero.ctaPrimaryLink || `/projects/${config.slug}`;
+
+  return (
+    <div
+      className={`min-h-screen bg-[#080A0E] text-white selection:bg-emerald-500/30 flex flex-col ${isRtl ? 'font-arabic' : ''}`}
+      dir={isRtl ? 'rtl' : 'ltr'}
+    >
+      <header className="fixed top-0 left-0 right-0 z-50 h-20 border-b border-white/10 bg-[#080A0E]/90 backdrop-blur-xl">
+        <div className="mx-auto flex h-full max-w-5xl items-center justify-between px-4 md:px-8">
+          <Link
+            href={`/projects/${config.slug}`}
+            className="inline-flex items-center gap-3 text-sm md:text-base font-bold text-neutral-300 hover:text-emerald-400 transition-colors"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5">
+              <FaArrowLeft className={isRtl ? 'rotate-180' : ''} />
+            </span>
+            <span>{ui.back}</span>
+          </Link>
+          <LanguageSwitcher compact />
+        </div>
+      </header>
+
+      <main className="flex-grow mx-auto w-full max-w-4xl px-4 md:px-8 pt-28 pb-20">
+        {isDental ? (
+          isRegistered ? (
+            <div className="rounded-3xl border border-emerald-500/30 bg-[#0D1117] p-10 md:p-14 text-center space-y-6">
+              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500 text-black">
+                <FaCheckCircle size={36} />
+              </div>
+              <h1 className="text-3xl md:text-5xl font-black">{ui.successTitle}</h1>
+              <p className="text-neutral-300 text-base md:text-lg max-w-xl mx-auto">{ui.successSub}</p>
+              <div className="flex flex-wrap justify-center gap-4 pt-4">
+                <a
+                  href={primaryHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 rounded-2xl bg-emerald-500 px-8 py-4 font-black text-black hover:bg-emerald-400 transition-colors"
+                >
+                  <FaDownload />
+                  <span>{ui.downloadApp}</span>
+                </a>
+                <Link
+                  href={`/projects/${config.slug}`}
+                  className="inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-white/5 px-8 py-4 font-bold text-white hover:bg-white/10 transition-colors"
+                >
+                  {ui.returnPortal}
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-8">
+              <div className="text-center space-y-3">
+                <h1 className="text-3xl md:text-5xl font-black">{ui.dentalTitle}</h1>
+                <p className="text-neutral-400 text-base md:text-lg">{ui.dentalSub}</p>
+              </div>
+
+              <form
+                onSubmit={handleDentalRegister}
+                className="rounded-3xl border border-white/10 bg-[#0D1117] p-6 md:p-10 space-y-6"
+              >
+                {error && (
+                  <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-sm font-semibold text-red-400">
+                    {error}
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="relative">
+                    <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500" />
+                    <input
+                      required
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="Email"
+                      className="w-full rounded-xl border border-white/10 bg-white/5 pl-11 pr-4 py-3.5 text-sm outline-none focus:border-emerald-500"
+                    />
+                  </div>
+                  <div className="relative">
+                    <FaLock className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500" />
+                    <input
+                      required
+                      type={showPassword ? 'text' : 'password'}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Password"
+                      className="w-full rounded-xl border border-white/10 bg-white/5 pl-11 pr-11 py-3.5 text-sm outline-none focus:border-emerald-500"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white cursor-pointer"
+                    >
+                      {showPassword ? <FaEyeSlash /> : <FaEye />}
+                    </button>
+                  </div>
+                  <div className="relative">
+                    <FaClinicMedical className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500" />
+                    <input
+                      required
+                      type="text"
+                      value={clinicName}
+                      onChange={(e) => setClinicName(e.target.value)}
+                      placeholder="Clinic Name"
+                      className="w-full rounded-xl border border-white/10 bg-white/5 pl-11 pr-4 py-3.5 text-sm outline-none focus:border-emerald-500"
+                    />
+                  </div>
+                  <div className="relative">
+                    <FaUserMd className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500" />
+                    <input
+                      required
+                      type="text"
+                      value={dentistName}
+                      onChange={(e) => setDentistName(e.target.value)}
+                      placeholder="Dentist Full Name"
+                      className="w-full rounded-xl border border-white/10 bg-white/5 pl-11 pr-4 py-3.5 text-sm outline-none focus:border-emerald-500"
+                    />
+                  </div>
+                  <div className="relative">
+                    <FaPhone className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500" />
+                    <input
+                      required
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="Phone"
+                      className="w-full rounded-xl border border-white/10 bg-white/5 pl-11 pr-4 py-3.5 text-sm outline-none focus:border-emerald-500"
+                    />
+                  </div>
+                  <div className="relative">
+                    <FaIdCard className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500" />
+                    <input
+                      required
+                      type="text"
+                      value={licenseNumber}
+                      onChange={(e) => setLicenseNumber(e.target.value)}
+                      placeholder="Medical License #"
+                      className="w-full rounded-xl border border-white/10 bg-white/5 pl-11 pr-4 py-3.5 text-sm outline-none focus:border-emerald-500"
+                    />
+                  </div>
+                  <div className="relative">
+                    <FaMap className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500" />
+                    <input
+                      required
+                      type="text"
+                      value={province}
+                      onChange={(e) => setProvince(e.target.value)}
+                      placeholder="Province / Wilaya"
+                      className="w-full rounded-xl border border-white/10 bg-white/5 pl-11 pr-4 py-3.5 text-sm outline-none focus:border-emerald-500"
+                    />
+                  </div>
+                  <div className="relative">
+                    <FaGlobe className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500" />
+                    <input
+                      required
+                      type="text"
+                      value={country}
+                      onChange={(e) => setCountry(e.target.value)}
+                      placeholder="Country"
+                      className="w-full rounded-xl border border-white/10 bg-white/5 pl-11 pr-4 py-3.5 text-sm outline-none focus:border-emerald-500"
+                    />
+                  </div>
+                </div>
+
+                <div className="relative">
+                  <FaMapMarkerAlt className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500" />
+                  <input
+                    required
+                    type="text"
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
+                    placeholder="Clinic Address"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 pl-11 pr-4 py-3.5 text-sm outline-none focus:border-emerald-500"
+                  />
+                </div>
+
+                <label className="flex items-center gap-3 text-sm text-neutral-300 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={acceptTerms}
+                    onChange={(e) => setAcceptTerms(e.target.checked)}
+                    className="h-4 w-4 accent-emerald-500"
+                  />
+                  <span>{ui.terms}</span>
+                </label>
+
+                <button
+                  type="submit"
+                  disabled={isLoading}
+                  className="w-full rounded-2xl bg-emerald-500 py-4 text-base font-black text-black hover:bg-emerald-400 transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  {ui.submitDental}
+                </button>
+              </form>
+            </div>
+          )
+        ) : isLicenseInquiry ? (
+          <div className="space-y-8">
+            <div className="text-center space-y-3">
+              <h1 className="text-3xl md:text-5xl font-black">{ui.licenseTitle}</h1>
+              <p className="text-neutral-400 text-base md:text-lg">{ui.licenseSub}</p>
             </div>
 
-            <main className="flex-grow pt-40 pb-20 px-6">
-                <div className="max-w-4xl mx-auto space-y-16 text-center">
-                    <div className="space-y-4">
-                        <h1 className="text-6xl md:text-8xl font-black tracking-tighter italic uppercase text-white leading-none">DENTIST <span className="text-emerald-500">SIGNUP</span></h1>
-                        <p className="text-2xl text-neutral-400 font-medium">Deploy your professional clinic workspace in seconds.</p>
-                    </div>
-
-                    <form onSubmit={handleRegister} className="bg-[#0A0C10] border border-white/5 p-8 md:p-16 rounded-[3.5rem] shadow-2xl text-left relative overflow-hidden group">
-                        <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
-                        
-                        {error && (<div className="mb-10 bg-red-500/10 border border-red-500/20 text-red-500 px-8 py-5 rounded-2xl font-bold text-sm">{error}</div>)}
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8 relative z-10">
-                            <div className="space-y-2 md:col-span-2 border-b border-white/5 pb-8 mb-4">
-                                <label className="text-xs font-black text-emerald-500 uppercase tracking-[0.3em] ml-1">Account Credentials</label>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
-                                    <div className="relative group/input">
-                                        <div className="absolute left-6 top-1/2 -translate-y-1/2 text-neutral-500 group-focus-within/input:text-emerald-500 transition-colors"><FaEnvelope /></div>
-                                        <input required value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="Professional Email" className="w-full bg-white/5 border border-white/10 rounded-2xl px-14 py-5 outline-none focus:border-emerald-500/50 focus:bg-emerald-500/5 transition-all text-lg font-medium" />
-                                    </div>
-                                    <div className="relative group/input">
-                                        <div className="absolute left-6 top-1/2 -translate-y-1/2 text-neutral-500 group-focus-within/input:text-emerald-500 transition-colors"><FaLock /></div>
-                                        <input required value={password} onChange={(e) => setPassword(e.target.value)} type={showPassword ? "text" : "password"} placeholder="Secure Password" className="w-full bg-white/5 border border-white/10 rounded-2xl px-14 py-5 outline-none focus:border-emerald-500/50 focus:bg-emerald-500/5 transition-all text-lg font-medium" />
-                                        <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-6 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-white transition-colors">{showPassword ? <FaEyeSlash /> : <FaEye />}</button>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="space-y-6">
-                                <label className="text-xs font-black text-neutral-500 uppercase tracking-[0.3em] ml-1">Professional Identity</label>
-                                <div className="relative group/input">
-                                    <div className="absolute left-6 top-1/2 -translate-y-1/2 text-neutral-500 group-focus-within/input:text-emerald-500 transition-colors"><FaClinicMedical /></div>
-                                    <input required value={clinicName} onChange={(e) => setClinicName(e.target.value)} type="text" placeholder="Clinic Name" className="w-full bg-white/5 border border-white/10 rounded-2xl px-14 py-5 outline-none focus:border-emerald-500/50 transition-all text-lg font-medium" />
-                                </div>
-                                <div className="relative group/input">
-                                    <div className="absolute left-6 top-1/2 -translate-y-1/2 text-neutral-500 group-focus-within/input:text-emerald-500 transition-colors"><FaUserMd /></div>
-                                    <input required value={dentistName} onChange={(e) => setDentistName(e.target.value)} type="text" placeholder="Dentist Full Name" className="w-full bg-white/5 border border-white/10 rounded-2xl px-14 py-5 outline-none focus:border-emerald-500/50 transition-all text-lg font-medium" />
-                                </div>
-                                <div className="relative group/input">
-                                    <div className="absolute left-6 top-1/2 -translate-y-1/2 text-neutral-500 group-focus-within/input:text-emerald-500 transition-colors"><FaPhone /></div>
-                                    <input required value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" placeholder="Phone Number" className="w-full bg-white/5 border border-white/10 rounded-2xl px-14 py-5 outline-none focus:border-emerald-500/50 transition-all text-lg font-medium" />
-                                </div>
-                            </div>
-
-                            <div className="space-y-6">
-                                <label className="text-xs font-black text-neutral-500 uppercase tracking-[0.3em] ml-1">Location & Licensing</label>
-                                <div className="relative group/input">
-                                    <div className="absolute left-6 top-1/2 -translate-y-1/2 text-neutral-500 group-focus-within/input:text-emerald-500 transition-colors"><FaIdCard /></div>
-                                    <input required value={licenseNumber} onChange={(e) => setLicenseNumber(e.target.value)} type="text" placeholder="Medical License #" className="w-full bg-white/5 border border-white/10 rounded-2xl px-14 py-5 outline-none focus:border-emerald-500/50 transition-all text-lg font-medium" />
-                                </div>
-                                <div className="relative group/input">
-                                    <div className="absolute left-6 top-1/2 -translate-y-1/2 text-neutral-500 group-focus-within/input:text-emerald-500 transition-colors"><FaMap /></div>
-                                    <input required value={province} onChange={(e) => setProvince(e.target.value)} type="text" placeholder="Province" className="w-full bg-white/5 border border-white/10 rounded-2xl px-14 py-5 outline-none focus:border-emerald-500/50 transition-all text-lg font-medium" />
-                                </div>
-                                <div className="relative group/input">
-                                    <div className="absolute left-6 top-1/2 -translate-y-1/2 text-neutral-500 group-focus-within/input:text-emerald-500 transition-colors"><FaGlobe /></div>
-                                    <input required value={country} onChange={(e) => setCountry(e.target.value)} type="text" placeholder="Country" className="w-full bg-white/5 border border-white/10 rounded-2xl px-14 py-5 outline-none focus:border-emerald-500/50 transition-all text-lg font-medium" />
-                                </div>
-                            </div>
-
-                            <div className="md:col-span-2 mt-4 relative group/input">
-                                <div className="absolute left-6 top-1/2 -translate-y-1/2 text-neutral-500 group-focus-within/input:text-emerald-500 transition-colors"><FaMapMarkerAlt /></div>
-                                <input required value={address} onChange={(e) => setAddress(e.target.value)} type="text" placeholder="Full Clinic Address" className="w-full bg-white/5 border border-white/10 rounded-2xl px-14 py-5 outline-none focus:border-emerald-500/50 transition-all text-lg font-medium" />
-                            </div>
-                        </div>
-
-                        <div className="mt-12 space-y-8 relative z-10">
-                            <label className="flex items-center gap-4 cursor-pointer group/check">
-                                <div className="relative flex items-center justify-center">
-                                    <input type="checkbox" checked={acceptTerms} onChange={(e) => setAcceptTerms(e.target.checked)} className="peer appearance-none w-8 h-8 border-2 border-white/10 rounded-lg checked:bg-emerald-500 checked:border-emerald-500 transition-all cursor-pointer" />
-                                    <FaCheckCircle className="absolute text-[#080A0E] opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" />
-                                </div>
-                                <span className="text-neutral-400 font-medium select-none group-hover/check:text-white transition-colors">I accept the professional license agreement and terms of service.</span>
-                            </label>
-
-                            <button type="submit" disabled={isLoading} className="w-full bg-emerald-500 hover:bg-emerald-400 text-[#080A0E] font-black py-8 rounded-[2rem] hover:scale-[1.01] active:scale-[0.99] transition-all text-2xl shadow-[0_30px_100px_rgba(16,185,129,0.2)] disabled:opacity-50 disabled:cursor-not-allowed uppercase italic tracking-tighter">{isLoading ? "Deploying Clinic Cloud..." : "REGISTER CLINIC NOW"}</button>
-                        </div>
-                    </form>
-                </div>
-            </main>
-
-            <footer className="py-12 text-center text-neutral-600 font-bold uppercase tracking-[0.5em] text-xs">© {new Date().getFullYear()} Taedj Dev • Professional Dental Infrastructure</footer>
-        </div>
-    );
+            <form
+              onSubmit={handleLicenseInquiry}
+              className="rounded-3xl border border-white/10 bg-[#0D1117] p-6 md:p-10 space-y-5"
+            >
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <input
+                  required
+                  type="text"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="Full Name"
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm outline-none focus:border-emerald-500"
+                />
+                <input
+                  type="text"
+                  value={orgName}
+                  onChange={(e) => setOrgName(e.target.value)}
+                  placeholder="Organization / University / Desk"
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm outline-none focus:border-emerald-500"
+                />
+              </div>
+              <input
+                required
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Email"
+                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm outline-none focus:border-emerald-500"
+              />
+              <textarea
+                rows={4}
+                value={inquiryNotes}
+                onChange={(e) => setInquiryNotes(e.target.value)}
+                placeholder="Tell us your use case or license tier..."
+                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm outline-none focus:border-emerald-500"
+              />
+              <button
+                type="submit"
+                className="w-full inline-flex items-center justify-center gap-3 rounded-2xl bg-emerald-500 py-4 text-base font-black text-black hover:bg-emerald-400 transition-colors cursor-pointer"
+              >
+                <FaWhatsapp size={20} />
+                <span>{ui.sendWhatsapp}</span>
+              </button>
+            </form>
+          </div>
+        ) : (
+          <div className="rounded-3xl border border-white/10 bg-[#0D1117] p-10 md:p-14 text-center space-y-6">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-400">
+              <FaRocket size={28} />
+            </div>
+            <h1 className="text-3xl md:text-5xl font-black">{ui.directTitle}</h1>
+            <p className="text-neutral-300 text-base md:text-lg max-w-xl mx-auto">{ui.directSub}</p>
+            <div className="pt-2">
+              <a
+                href={primaryHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 rounded-2xl bg-emerald-500 px-8 py-4 font-black text-black hover:bg-emerald-400 transition-colors"
+              >
+                <FaRocket />
+                <span>{ui.launchPrimary}</span>
+              </a>
+            </div>
+          </div>
+        )}
+      </main>
+    </div>
+  );
 }
