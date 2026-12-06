@@ -17,13 +17,13 @@ const getValueDescription = (
   if (config)
     return [
       [config.experience_years, "Years Experience"],
-      [config.awards_count, "Happy Clients"],
+      ["7+", "Ecosystem Products"],
       [worksLen, "Projects Done"],
       [config.awards_count, "Get Awards"],
     ];
   return [
     ["", "Years Experience"],
-    ["", "Happy Clients"],
+    ["7+", "Ecosystem Products"],
     [worksLen, "Projects Done"],
     ["", "Get Awards"],
   ];

@@ -34,7 +34,7 @@ const Home = () => {
           )}
         </div>
         <p className="text-4xl sm:text-3xl md:text-4xl lg:text-5xl font-medium leading-[1.3] z-10 mb-12 text-center">
-          based on Khroub, Constantine
+          based in Khroub, Constantine
         </p>
         <Button
           color={colors.primaryColor}

@@ -22,7 +22,7 @@ function App() {
   clientLogger.info(isMobile ? "Mobile|Tablet Client" : "Desktop Client");
 
   return (
-    <div className="flex overflow-x-hidden">
+    <div className="portfolio-shell flex overflow-x-hidden">
       {/* Sidebar */}
       {!isMobile && !modalOpen && (
         <aside className="hidden lg:block fixed top-0 left-0 h-full w-sidebar">

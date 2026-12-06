@@ -5,14 +5,23 @@ const useIsLogged = () => {
   const [isLogged, setIsLogged] = useState(false);
 
   useEffect(() => {
+    let active = true;
     const check = async () => {
-      const authClient = new AuthClient("/core/signin/");
-      const response = await authClient.checkLogin();
-      const data = await response.data;
-      if (data["detail"] === "Authenticated") return setIsLogged(true);
-      return setIsLogged(false);
+      try {
+        const authClient = new AuthClient("/core/signin/");
+        const response = await authClient.checkLogin();
+        const data = response.data;
+        if (active) {
+          setIsLogged(data?.["detail"] === "Authenticated");
+        }
+      } catch {
+        if (active) setIsLogged(false);
+      }
     };
     check();
+    return () => {
+      active = false;
+    };
   }, []);
   return { isLogged };
 };

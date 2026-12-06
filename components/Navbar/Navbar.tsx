@@ -1,3 +1,4 @@
+"use client";
 import { useState } from "react";
 import { MdMenu } from "react-icons/md";
 import { RxCross1 } from "react-icons/rx";
@@ -18,27 +19,29 @@ const Navbar = () => {
     <>
       <div className="fixed w-full top-0 left-0 z-50">
         <div className="flex justify-between align-center items-center text-white px-6 h-26 font-semibold bg-navbar">
-          {config?.profile_image && (
-            <img
-              src={config.profile_image}
-              alt="Profile"
-              className="w-10 h-10 rounded-full mr-2"
-            />
-          )}
-          <h1 className="text-xl md:text-2xl lg:text-3xl">{config?.fullname}</h1>
+          <div className="flex items-center">
+            {config?.profile_image && (
+              <img
+                src={config.profile_image}
+                alt="Profile"
+                className="w-10 h-10 rounded-full mr-3 object-cover"
+              />
+            )}
+            <h1 className="text-xl md:text-2xl lg:text-3xl">{config?.fullname}</h1>
+          </div>
           <div className="flex items-center">
             <SocialMedias className="!mb-0" />
             {!menuClicked && (
               <MdMenu
                 size={30}
-                className="ml-6"
+                className="ml-6 cursor-pointer"
                 onClick={() => setMenuClicked(!menuClicked)}
               />
             )}
             {menuClicked && (
               <RxCross1
                 size={30}
-                className="ml-6"
+                className="ml-6 cursor-pointer"
                 onClick={() => setMenuClicked(!menuClicked)}
               />
             )}
@@ -63,30 +66,25 @@ const Navbar = () => {
                 >
                   <a
                     href={`#${section}`}
-                    className="text-inherit no-underline"
+                    onClick={() => setMenuClicked(false)}
+                    className="text-inherit no-underline block"
                   >
                     {section.replaceAll("-", " ")}
                   </a>
                 </li>
               ))}
-              {!isLogged && (
-                <>
-                  <li
-                    key={sections.length}
-                    className="hover:text-primary p-3 border-b border-menu-item-border"
-                  >
-                    <Link href="/signin">Sign in</Link>
-                  </li>
-                  <li
-                    key={sections.length + 1}
-                    className="hover:text-primary p-3"
-                  >
-                    <Link href="/signup">Sign up</Link>
-                  </li>
-                </>
-              )}
+              <li className="hover:text-primary p-3 border-b border-menu-item-border">
+                <Link href="/projects" onClick={() => setMenuClicked(false)} className="block text-primary">
+                  Taedj Dev Hub
+                </Link>
+              </li>
+              <li className="hover:text-primary p-3 border-b border-menu-item-border">
+                <a href="#Contact" onClick={() => setMenuClicked(false)} className="block">
+                  Hire Me
+                </a>
+              </li>
               {isLogged && (
-                <li key={sections.length} className="hover:text-primary p-3">
+                <li className="hover:text-primary p-3">
                   <a href="/" onClick={() => mutate()}>
                     Logout
                   </a>

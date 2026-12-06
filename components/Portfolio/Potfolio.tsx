@@ -78,26 +78,44 @@ const Potfolio = ({ handleModalOpen }: Props) => {
               selectedData?.map((work, index) => (
                 <motion.div
                   key={work.id}
+                  role="button"
+                  tabIndex={0}
                   className="masonry-item"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: index * 0.1 }}
-                >
-                  <Image
-                    src={work.images.length > 0 ? work.images[0].image : "/assets/placeholder.png"}
-                    width={500}
-                    height={300}
-                    alt={`Masonry item ${work.id}`}
-                    className="w-full h-auto object-cover"
-                    loading="lazy"
-                  />
-                  <div className="overlay" onClick={() => {
+                  onClick={() => {
                     setOpen(true);
                     handleModalOpen(true);
                     setSelectedWork(work);
-                  }}>
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setOpen(true);
+                      handleModalOpen(true);
+                      setSelectedWork(work);
+                    }
+                  }}
+                >
+                  {work.images && work.images.length > 0 ? (
+                    <Image
+                      src={work.images[0].image}
+                      width={500}
+                      height={300}
+                      alt={work.title || `Portfolio item ${work.id}`}
+                      className="w-full h-auto object-cover"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="w-full h-60 bg-[#1a1f26] border border-white/10 rounded-lg flex flex-col items-center justify-center p-6 text-center">
+                      <span className="text-lg font-bold text-white">{work.title}</span>
+                      <span className="text-sm text-primary mt-1">{work.service?.category}</span>
+                    </div>
+                  )}
+                  <div className="overlay">
                     <h3>{work.title}</h3>
-                    <a className="view-button">View</a>
+                    <span className="view-button">View</span>
                   </div>
                 </motion.div>
               ))
