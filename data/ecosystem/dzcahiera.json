@@ -123,6 +123,7 @@
   ],
   "chapters": [
     {
+      "id": "wizard",
       "title": {
         "en": "8-Step Guided Tender Wizard",
         "fr": "Assistant Guidé en 8 Étapes",
@@ -136,6 +137,7 @@
       "media": "/assets/projects/dzcahiera/feature1.png"
     },
     {
+      "id": "bpu-dqe",
       "title": {
         "en": "Multi-Lot BPU / DQE & Estimation Firewall",
         "fr": "BPU / DQE Multi-Lots & Pare-Feu Financier",
@@ -149,6 +151,7 @@
       "media": "/assets/projects/dzcahiera/feature2.png"
     },
     {
+      "id": "clauses-guardrails",
       "title": {
         "en": "Zero-Invention Clauses & 25 V-xxx Guardrails",
         "fr": "Clauses Sans Invention & 25 Garde-Fous V-xxx",
@@ -162,6 +165,7 @@
       "media": "/assets/projects/dzcahiera/feature3.png"
     },
     {
+      "id": "docx-pdf-archive",
       "title": {
         "en": "< 3s Editable DOCX + PDF & SHA-256 Archive",
         "fr": "Export DOCX + PDF < 3s & Archive SHA-256",
@@ -185,6 +189,7 @@
     "showDurationToggle": false,
     "plans": [
       {
+        "id": "sandbox",
         "name": {
           "en": "Live Cloud Sandbox",
           "fr": "Démo Cloud en Ligne",
@@ -229,6 +234,7 @@
         "ctaLink": "https://dzcahiera.onrender.com/"
       },
       {
+        "id": "institutional",
         "name": {
           "en": "Institutional Intranet Edition",
           "fr": "Édition Intranet Établissement",
@@ -244,7 +250,7 @@
           "fr": "Sur Devis",
           "ar": "حسب الطلب"
         },
-        "featured": true,
+        "highlighted": true,
         "badge": {
           "en": "Most Requested",
           "fr": "Plus Demandé",
@@ -286,6 +292,7 @@
         "secondaryCtaLink": "mailto:tidjanizitouni@gmail.com?subject=DZCAHIERA%20Institutional%20Intranet%20Adaptation"
       },
       {
+        "id": "enterprise",
         "name": {
           "en": "Enterprise Custom Adaptation",
           "fr": "Adaptation Sur-Mesure Entreprise",
@@ -341,28 +348,36 @@
   "specs": {
     "requirements": [
       {
-        "platform": {
+        "label": {
           "en": "Live Cloud Sandbox",
           "fr": "Démo Cloud en Ligne",
           "ar": "النسخة السحابية التجريبية"
         },
-        "spec": {
-          "en": "Any modern browser (Chrome, Edge, Firefox) • Login: agent_demo / DemoAgent!2026# • Free Render instance (first wake ~30s)",
-          "fr": "Tout navigateur moderne • Identifiants : agent_demo / DemoAgent!2026# • Instance gratuite (premier réveil ~30 s)",
-          "ar": "أي متصفح حديث • الدخول: agent_demo / DemoAgent!2026# • خادم تجريبي مجاني (يستغرق التشغيل الأول ~30 ثانية)"
-        }
+        "value": "Modern Browser • Login: agent_demo / DemoAgent!2026# • Free Render host (~30s first wake)"
       },
       {
-        "platform": {
+        "label": {
           "en": "On-Premise Intranet / Server",
           "fr": "Intranet Local / Serveur Dédié",
           "ar": "الشبكة الداخلية / خادم محلي"
         },
-        "spec": {
-          "en": "Windows Server or Linux (Docker / Python 3.11+) • 100% offline capable • SQLite or PostgreSQL • Optional LibreOffice for PDF",
-          "fr": "Windows Server ou Linux (Docker / Python 3.11+) • 100% hors-ligne • SQLite ou PostgreSQL • LibreOffice optionnel pour PDF",
-          "ar": "Windows Server أو Linux (Docker / Python 3.11+) • يعمل 100% دون إنترنت • SQLite أو PostgreSQL"
-        }
+        "value": "Windows Server / Linux (Docker or Python 3.11+) • 100% offline • SQLite / PostgreSQL • LibreOffice PDF"
+      },
+      {
+        "label": {
+          "en": "Legal Compliance Baseline",
+          "fr": "Référentiel Réglementaire",
+          "ar": "المرجع القانوني"
+        },
+        "value": "Algerian Law 23-12 • Presidential Decrees 15-247 & 21-219 • 92 Clauses & 25 V-xxx Rules"
+      },
+      {
+        "label": {
+          "en": "Custom Organization Adaptation",
+          "fr": "Adaptation Entreprise / Établissement",
+          "ar": "تخصيص للمؤسسات والشركات"
+        },
+        "value": "Email: tidjanizitouni@gmail.com • WhatsApp: +213 657 29 33 32"
       }
     ],
     "faq": [
