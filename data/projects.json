@@ -34,5 +34,17 @@
     "image": "/assets/projects/smartrad/card.png",
     "thumbnail": "/assets/projects/smartrad/card.png",
     "imageUrl": "/assets/projects/smartrad/card.png"
+  },
+  {
+    "name": "Stepcrolio",
+    "slug": "stepcrolio",
+    "category": "Web Portfolio Builder",
+    "brand": "Taedj Dev",
+    "status": "active",
+    "lastUpdated": "2026-12-14T15:30:00.000Z",
+    "description": "Turn your background and work into a live, zero-JS GitHub Pages portfolio in 4 guided steps—with 6 templates, EN/AR RTL output, JSON Resume, and PDF/ZIP export.",
+    "image": "/assets/projects/stepcrolio/card.png",
+    "thumbnail": "/assets/projects/stepcrolio/card.png",
+    "imageUrl": "/assets/projects/stepcrolio/card.png"
   }
 ]

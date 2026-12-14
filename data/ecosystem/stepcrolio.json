@@ -2,13 +2,29 @@
   "slug": "stepcrolio",
   "name": "Stepcrolio",
   "brand": "Taedj Dev",
-  "category": { "en": "Web Portfolio Builder", "fr": "Créateur de Portfolio Web", "ar": "منشئ مواقع الأعمال" },
+  "category": {
+    "en": "Web Portfolio Builder",
+    "fr": "Créateur de Portfolio Web",
+    "ar": "منشئ مواقع الأعمال"
+  },
   "status": "live",
-  "badge": { "en": "Zero-Code • GitHub Pages", "fr": "Sans Code • GitHub Pages", "ar": "بدون برمجة • GitHub Pages" },
+  "badge": {
+    "en": "Zero-Code • GitHub Pages",
+    "fr": "Sans Code • GitHub Pages",
+    "ar": "بدون برمجة • GitHub Pages"
+  },
   "archetype": "web-builder",
   "privacyProfile": "stepcrolio",
   "platforms": ["Web App", "GitHub Pages", "Local-First PWA"],
-  "techStack": ["React 19", "TypeScript", "Vite 8", "Tailwind CSS v4", "Firebase Auth & Firestore", "GitHub Git Data API", "JSON Resume"],
+  "techStack": [
+    "React 19",
+    "TypeScript",
+    "Vite 8",
+    "Tailwind CSS v4",
+    "Firebase Auth & Firestore",
+    "GitHub Git Data API",
+    "JSON Resume"
+  ],
   "capabilities": {
     "hasRegister": false,
     "hasDashboard": false,
@@ -18,87 +34,210 @@
   },
   "card": {
     "description": {
-      "en": "Turn your background and work into a live, zero-JS GitHub Pages portfolio in 4 steps—with 6 templates, JSON Resume, PDF/ZIP export, and local-first backups.",
-      "fr": "Transformez votre parcours et vos réalisations en un portfolio GitHub Pages en 4 étapes : 6 modèles, JSON Resume, export PDF/ZIP et sauvegardes locales.",
-      "ar": "حوّل مسارك المهني أو الأكاديمي وأعمالك إلى موقع بورتفوليو احترافي على GitHub Pages في 4 خطوات بدون برمجة وبـ 6 قوالب جاهزة."
+      "en": "Turn your background and work into a live, zero-JS GitHub Pages portfolio in 4 guided steps—with 6 templates, EN/AR RTL output, JSON Resume, and PDF/ZIP export.",
+      "fr": "Transformez votre parcours en un portfolio GitHub Pages en 4 étapes guidées : 6 modèles, sortie EN/AR RTL/FR, JSON Resume et export PDF/ZIP.",
+      "ar": "حوّل مسارك المهني أو الأكاديمي وأعمالك إلى موقع بورتفوليو احترافي على GitHub Pages في 4 خطوات موجهة بدون برمجة، مع 6 قوالب ودعم كامل للعربية RTL."
     },
     "image": "/assets/projects/stepcrolio/card.png",
     "videoPreview": "/assets/projects/stepcrolio/cover.webm",
     "logo": "/assets/projects/stepcrolio/logo.png"
   },
   "hero": {
-    "title": { "en": "Stepcrolio", "fr": "Stepcrolio", "ar": "ستيبكروليو (Stepcrolio)" },
+    "title": {
+      "en": "Stepcrolio",
+      "fr": "Stepcrolio",
+      "ar": "ستيبكروليو (Stepcrolio)"
+    },
     "subtitle": {
-      "en": "A gentle 4-step portfolio builder for everyone—developers, researchers, freelancers, creatives, and students: Information -> Content -> Design -> Publish directly to GitHub Pages with zero hosting fees.",
-      "fr": "Un créateur de portfolio en 4 étapes pour tous — développeurs, chercheurs, freelances, créatifs et étudiants : Informations -> Contenu -> Design -> Publication sur GitHub Pages, gratuitement et sans code.",
-      "ar": "منشئ بورتفوليو في 4 خطوات للجميع — للمطورين والباحثين والمستقلين والمبدعين والطلاب: المعلومات -> المحتوى -> التصميم -> النشر المباشر على GitHub Pages مجاناً وبدون برمجة."
+      "en": "A gentle 4-step portfolio builder by Taedj Dev for developers, researchers, freelancers, creatives, and students: Create free GitHub -> Sign in -> Fill & Design -> Connect GitHub & get your live URL forever.",
+      "fr": "Un créateur de portfolio en 4 étapes par Taedj Dev pour développeurs, chercheurs, freelances, créatifs et étudiants : Créer un compte GitHub -> Se connecter -> Remplir & Designer -> Publier votre lien en direct.",
+      "ar": "منشئ بورتفوليو في 4 خطوات من تطوير Taedj Dev للجميع: أنشئ حساب GitHub مجاني -> سجّل الدخول -> أضف معلوماتك واختر التصميم -> اربط حسابك واحصل على رابطك المباشر للأبد."
     },
     "heroType": "web",
     "media": "/assets/projects/stepcrolio/cover.webm",
     "poster": "/assets/projects/stepcrolio/cover.png",
     "primaryCta": {
-      "label": { "en": "Launch Stepcrolio Free", "fr": "Lancer Stepcrolio Gratuit", "ar": "ابدأ مجاناً على الويب" },
+      "label": {
+        "en": "Launch Stepcrolio Free",
+        "fr": "Lancer Stepcrolio Gratuit",
+        "ar": "ابدأ مجاناً على الويب"
+      },
       "link": "https://stepcrolio.web.app",
       "external": true
     },
     "secondaryCta": {
-      "label": { "en": "Architecture & Templates", "fr": "Modèles & Architecture", "ar": "القوالب والدليل التقني" },
+      "label": {
+        "en": "4-Step Guide & Specs",
+        "fr": "Guide 4 Étapes & Specs",
+        "ar": "الدليل التقني وخطوات الاستخدام"
+      },
       "link": "/projects/stepcrolio/features"
     },
     "tertiaryCta": {
-      "label": { "en": "Privacy Policy", "fr": "Confidentialité", "ar": "سياسة الخصوصية" },
+      "label": {
+        "en": "Privacy Policy",
+        "fr": "Confidentialité",
+        "ar": "سياسة الخصوصية"
+      },
       "link": "/projects/stepcrolio/privacy-policy"
     }
   },
   "metrics": [
-    { "value": "6", "label": { "en": "Curated Static Templates", "fr": "Modèles Professionnels", "ar": "قوالب احترافية" } },
-    { "value": "4 Steps", "label": { "en": "Guided Portfolio Workflow", "fr": "Parcours Guidé en 4 Étapes", "ar": "مسار موجه من 4 خطوات" } },
-    { "value": "0 JS", "label": { "en": "Pure Hardened HTML/CSS Output", "fr": "Sortie HTML/CSS Pure", "ar": "مخرجات HTML/CSS صافية" } },
-    { "value": "10x", "label": { "en": "Rotating IndexedDB Backups", "fr": "Sauvegardes IndexedDB Auto", "ar": "نسخ احتياطية تلقائية" } }
+    {
+      "value": "4 Steps",
+      "label": {
+        "en": "Guided Launch Workflow",
+        "fr": "Parcours Guidé en 4 Étapes",
+        "ar": "مسار موجه من 4 خطوات"
+      }
+    },
+    {
+      "value": "6",
+      "label": {
+        "en": "Curated Static Templates",
+        "fr": "Modèles Professionnels",
+        "ar": "قوالب احترافية"
+      }
+    },
+    {
+      "value": "EN·AR·FR",
+      "label": {
+        "en": "True RTL & LTR Output",
+        "fr": "Sortie RTL & LTR Native",
+        "ar": "دعم كامل للعربية RTL"
+      }
+    },
+    {
+      "value": "0 JS",
+      "label": {
+        "en": "Pure Hardened HTML/CSS",
+        "fr": "Sortie HTML/CSS Pure",
+        "ar": "مخرجات HTML/CSS صافية"
+      }
+    }
   ],
   "chapters": [
     {
-      "id": "guided-flow",
-      "title": { "en": "4-Step Guided Flow & Multi-Workspace", "fr": "Parcours 4 Étapes & Multi-Espaces", "ar": "مسار 4 خطوات ومساحات عمل متعددة" },
+      "id": "step-1-github-host",
+      "title": {
+        "en": "Step 1 · Prepare Your Free GitHub Host",
+        "fr": "Étape 1 · Préparez Votre Hébergement GitHub Gratuit",
+        "ar": "الخطوة 1 · جهّز استضافتك المجانية على GitHub"
+      },
       "description": {
-        "en": "Fill in your profile, education, skills, projects, publications, and certifications with drag-free reordering, photo resize, and instant sample data.",
-        "fr": "Renseignez profil, études, compétences, projets et certificats avec réorganisation fluide, recadrage photo et données d'exemple.",
-        "ar": "أدخل معلوماتك وتعليمك ومهاراتك ومشاريعك وشهاداتك بسهولة مع إعادة ترتيب سلسة وبيانات تجريبية فورية."
+        "en": "Before publishing, create a free GitHub account (or use your existing one). GitHub Pages hosts your finished portfolio at yourname.github.io forever with zero server bills.",
+        "fr": "Avant de publier, créez un compte GitHub gratuit (ou utilisez le vôtre). GitHub Pages héberge votre portfolio sur votre-nom.github.io gratuitement et à vie.",
+        "ar": "قبل النشر، أنشئ حساب GitHub مجانياً (أو استخدم حسابك الحالي). يمنحك GitHub Pages استضافة دائمة لملف أعمالك على رابطك الخاص مجاناً للأبد."
       },
       "highlights": {
-        "en": ["Import repositories directly from GitHub", "10 rotating local IndexedDB backups", "Optional Firestore cross-device sync"],
-        "fr": ["Import direct de dépôts GitHub", "10 sauvegardes locales IndexedDB", "Sync cloud Firestore optionnelle"],
-        "ar": ["استيراد المشاريع مباشرة من GitHub", "10 نسخ احتياطية محلية تلقائية", "مزامنة سحابية اختيارية عبر Firestore"]
+        "en": [
+          "100% free hosting — no credit card or server fees",
+          "Interactive 4-scene pre-login splash tour built in",
+          "Direct 1-click link to GitHub signup if you are new"
+        ],
+        "fr": [
+          "Hébergement 100% gratuit sans carte bancaire",
+          "Visite guidée animée en 4 scènes avant connexion",
+          "Lien direct vers l'inscription GitHub pour les débutants"
+        ],
+        "ar": [
+          "استضافة مجانية 100% بدون بطاقة بنكية أو رسوم خوادم",
+          "جولة تعريفية تفاعلية قبل تسجيل الدخول تشرح المسار بالكامل",
+          "رابط مباشر لإنشاء حساب GitHub للمستخدمين الجدد"
+        ]
       },
       "media": "/assets/projects/stepcrolio/feature1.png"
     },
     {
-      "id": "templates-design",
-      "title": { "en": "6 Templates × 10 Colors × 5 Fonts × 6 Backgrounds", "fr": "6 Modèles × 10 Couleurs × 5 Polices", "ar": "6 قوالب × 10 ألوان × 5 خطوط" },
+      "id": "step-2-sign-in",
+      "title": {
+        "en": "Step 2 · Sign In With GitHub, Gmail, or Email",
+        "fr": "Étape 2 · Connectez-Vous via GitHub, Gmail ou Email",
+        "ar": "الخطوة 2 · سجّل الدخول عبر GitHub أو Gmail أو البريد"
+      },
       "description": {
-        "en": "Preview Minimal, Modern Developer, Academic, Creative Studio, Bento, and Editorial templates live with light/dark mode and CSS-only scroll reveals.",
-        "fr": "Prévisualisez en direct les modèles Minimal, Modern, Academic, Creative, Bento et Editorial en mode clair ou sombre.",
-        "ar": "عاين القوالب الستة (البسيط، المطور، الأكاديمي، الإبداعي، Bento، والتحريري) مباشرة مع الوضع النهاري والليلي."
+        "en": "Enter Stepcrolio Studio using GitHub, Google (Gmail), or Email & Password. Your drafts save locally on your device and sync safely while you build.",
+        "fr": "Accédez à Stepcrolio Studio avec GitHub, Google (Gmail) ou Email. Vos brouillons sont sauvegardés localement et synchronisés en toute sécurité.",
+        "ar": "ادخل إلى استوديو Stepcrolio عبر GitHub أو Google (Gmail) أو البريد الإلكتروني. تُحفظ مسوداتك محلياً وتُزامن بأمان أثناء العمل."
       },
       "highlights": {
-        "en": ["Live inline & full-size preview drawer", "Glow, Mesh, Dots, Grid & Waves backgrounds", "JSON-LD Person & OG/Twitter SEO tags"],
-        "fr": ["Aperçu en direct et plein écran", "Fonds Glow, Mesh, Dots, Grid et Waves", "Balises SEO JSON-LD & OpenGraph"],
-        "ar": ["معاينة حية ومباشرة للتصميم", "خلفيات هندسية وتفاعلية متعددة", "تحسين محركات البحث JSON-LD وOpenGraph"]
+        "en": [
+          "Flexible login: Gmail, GitHub, or Email/Password",
+          "Clear TAEDJ DEV branding & return link to this official page",
+          "10 rotating IndexedDB backups + Firestore cloud sync"
+        ],
+        "fr": [
+          "Connexion flexible : Gmail, GitHub ou Email/Mot de passe",
+          "Identité TAEDJ DEV et lien direct vers cette page officielle",
+          "10 sauvegardes locales IndexedDB + sync cloud Firestore"
+        ],
+        "ar": [
+          "دخول مرن: عبر Gmail أو GitHub أو البريد وكلمة المرور",
+          "توقيع TAEDJ DEV مع رابط مباشر للعودة إلى هذه الصفحة الرسمية",
+          "10 نسخ احتياطية تلقائية محلية + مزامنة سحابية آمنة"
+        ]
+      },
+      "media": "/assets/projects/stepcrolio/feature2.png"
+    },
+    {
+      "id": "step-3-fill-design",
+      "title": {
+        "en": "Step 3 · Fill Your Story & Pick 1 of 6 Designs",
+        "fr": "Étape 3 · Remplissez Vos Infos & Choisissez 1 des 6 Modèles",
+        "ar": "الخطوة 3 · أضف بياناتك واختر من بين 6 تصاميم"
+      },
+      "description": {
+        "en": "Add your bio, skills, projects, publications, and CV details—then customize colors, fonts, Light/Dark mode, and output language (English, العربية RTL, or Français) with live desktop & phone preview.",
+        "fr": "Ajoutez bio, compétences, projets et CV — puis personnalisez couleurs, polices, mode clair/sombre et langue de sortie (EN, AR RTL, FR) avec aperçu bureau et mobile.",
+        "ar": "أدخل نبذتك ومهاراتك ومشاريعك وشهاداتك، ثم خصّص الألوان والخطوط والوضع الداكن ولغة الموقع النهائي (العربية RTL أو الإنجليزية أو الفرنسية) مع معاينة فورية."
+      },
+      "highlights": {
+        "en": [
+          "Minimal, Modern, Bento, Academic, Creative & Editorial templates",
+          "True Arabic RTL HTML/CSS generation + Cairo typography",
+          "Desktop & Mobile live preview + JSON-LD & SEO tags"
+        ],
+        "fr": [
+          "6 modèles : Minimal, Modern, Bento, Academic, Creative & Editorial",
+          "Génération HTML/CSS RTL native pour l'arabe + police Cairo",
+          "Aperçu bureau/mobile en direct + balises SEO JSON-LD"
+        ],
+        "ar": [
+          "6 قوالب احترافية متجاوبة تناسب المطورين والباحثين والمبدعين",
+          "توليد مواقع عربية حقيقية من اليمين لليسار (RTL) بخط Cairo",
+          "معاينة حية للحاسوب والهاتف + تحسين محركات البحث SEO"
+        ]
       },
       "media": "/assets/projects/stepcrolio/feature3.png"
     },
     {
-      "id": "publish-export",
-      "title": { "en": "One-Click GitHub Pages, JSON Resume & ZIP", "fr": "Publication GitHub Pages, JSON Resume & ZIP", "ar": "نشر فوري على GitHub Pages وتصدير PDF/ZIP" },
+      "id": "step-4-publish-live",
+      "title": {
+        "en": "Step 4 · Connect Personal GitHub & Launch Live URL",
+        "fr": "Étape 4 · Liez Votre GitHub & Publiez Votre Lien Direct",
+        "ar": "الخطوة 4 · اربط حسابك على GitHub واحصل على رابطك المباشر"
+      },
       "description": {
-        "en": "Publish straight to GitHub Pages with SHA conflict detection and memory-only OAuth tokens, or export as PDF, JSON Resume, QR code, and static ZIP.",
-        "fr": "Publiez sur GitHub Pages avec détection de conflit SHA et jeton uniquement en mémoire, ou exportez en PDF, JSON Resume et ZIP.",
-        "ar": "انشر مباشرة على GitHub Pages مع حماية الرمز في الذاكرة فقط، أو صدّر كملف PDF أو JSON Resume أو أرشيف ZIP."
+        "en": "Head to Publish, connect your personal GitHub once (keep the popup open until it closes), and Stepcrolio creates your repo, deploys GitHub Pages, and hands you a live URL + QR code.",
+        "fr": "Dans Publier, connectez votre GitHub personnel une fois et Stepcrolio crée le dépôt, active GitHub Pages et génère votre lien en direct + QR code.",
+        "ar": "في صفحة النشر، اربط حسابك الشخصي على GitHub مرة واحدة وسينشئ Stepcrolio المستودع ويفعّل GitHub Pages ويمنحك رابطاً مباشراً مع رمز QR."
       },
       "highlights": {
-        "en": ["Memory-only GitHub token (zero localStorage secrets)", "SHA conflict detection on updates", "Instant ZIP, PDF print, SVG OG card & QR export"],
-        "fr": ["Jeton GitHub en mémoire uniquement", "Détection des conflits SHA", "Exports ZIP, PDF, carte OG et QR"],
-        "ar": ["رمز GitHub في الذاكرة فقط بأمان تام", "اكتشاف تعارض التحديثات تلقائياً", "تصدير فوري لـ ZIP وPDF ورمز QR"]
+        "en": [
+          "Memory-only GitHub OAuth token (zero stored secrets)",
+          "Version history with 1-click Git rollback & SHA safety",
+          "Export anytime as static ZIP, print-ready PDF, or JSON Resume"
+        ],
+        "fr": [
+          "Jeton GitHub en mémoire uniquement (aucun secret stocké)",
+          "Historique des versions avec restauration en 1 clic",
+          "Export ZIP statique, PDF imprimable ou JSON Resume"
+        ],
+        "ar": [
+          "رمز GitHub يبقى في الذاكرة المؤقتة فقط بأمان تام",
+          "سجل إصدارات كامل مع إمكانية استرجاع أي نسخة سابقة",
+          "تصدير فوري كملف ZIP أو PDF للطباعة أو JSON Resume"
+        ]
       },
       "media": "/assets/projects/stepcrolio/feature4.png"
     }
@@ -114,16 +253,47 @@
     "plans": [
       {
         "id": "free-builder",
-        "name": { "en": "Free Forever", "fr": "Gratuit Pour Tous", "ar": "مجاني للجميع" },
-        "subtitle": { "en": "Full Builder & GitHub Pages", "fr": "Créateur Complet & GitHub Pages", "ar": "المنشئ الكامل + النشر المجاني" },
-        "highlighted": true,
-        "price": { "en": "100% Free", "fr": "100% Gratuit", "ar": "مجاني 100%" },
-        "features": {
-          "en": ["All 6 templates & full customization", "Unlimited ZIP, PDF & JSON Resume exports", "Direct GitHub Pages publishing", "Local IndexedDB + optional Firebase sync"],
-          "fr": ["Tous les 6 modèles & personnalisation", "Exports illimités ZIP, PDF & JSON Resume", "Publication directe GitHub Pages", "IndexedDB local + sync Firebase optionnelle"],
-          "ar": ["جميع القوالب الستة والتخصيص الكامل", "تصدير غير محدود لـ ZIP وPDF وJSON Resume", "نشر مباشر على GitHub Pages", "حفظ محلي ومزامنة سحابية اختيارية"]
+        "name": {
+          "en": "Free Forever",
+          "fr": "Gratuit Pour Tous",
+          "ar": "مجاني للجميع"
         },
-        "ctaLabel": { "en": "Open Stepcrolio", "fr": "Ouvrir Stepcrolio", "ar": "افتح Stepcrolio الآن" },
+        "subtitle": {
+          "en": "Full Builder & GitHub Pages",
+          "fr": "Créateur Complet & GitHub Pages",
+          "ar": "المنشئ الكامل + النشر المجاني"
+        },
+        "highlighted": true,
+        "price": {
+          "en": "100% Free",
+          "fr": "100% Gratuit",
+          "ar": "مجاني 100%"
+        },
+        "features": {
+          "en": [
+            "All 6 templates & EN/AR RTL/FR output",
+            "Unlimited ZIP, PDF & JSON Resume exports",
+            "Direct GitHub Pages publishing + QR code",
+            "Local IndexedDB + optional Firebase sync"
+          ],
+          "fr": [
+            "Tous les 6 modèles & sortie EN/AR RTL/FR",
+            "Exports illimités ZIP, PDF & JSON Resume",
+            "Publication directe GitHub Pages + QR code",
+            "IndexedDB local + sync Firebase optionnelle"
+          ],
+          "ar": [
+            "جميع القوالب الستة مع دعم العربية RTL والإنجليزية والفرنسية",
+            "تصدير غير محدود لـ ZIP وPDF وJSON Resume",
+            "نشر مباشر على GitHub Pages مع رمز QR",
+            "حفظ محلي ومزامنة سحابية اختيارية"
+          ]
+        },
+        "ctaLabel": {
+          "en": "Open Stepcrolio",
+          "fr": "Ouvrir Stepcrolio",
+          "ar": "افتح Stepcrolio الآن"
+        },
         "ctaAction": "web",
         "ctaLink": "https://stepcrolio.web.app"
       }
@@ -131,28 +301,72 @@
   },
   "specs": {
     "requirements": [
-      { "label": { "en": "Live Web App", "fr": "Application Web", "ar": "رابط التطبيق" }, "value": "https://stepcrolio.web.app" },
-      { "label": { "en": "Generated Output", "fr": "Code Généré", "ar": "المخرجات" }, "value": "Pure HTML/CSS (0 KB JS, CSP-safe)" },
-      { "label": { "en": "Local Storage", "fr": "Stockage Local", "ar": "التخزين المحلي" }, "value": "Per-User IndexedDB + 10 Auto-Backups" },
-      { "label": { "en": "Exports", "fr": "Exports", "ar": "التصدير" }, "value": "GitHub Pages, ZIP, PDF, JSON Resume, QR" }
+      {
+        "label": { "en": "Live Web App", "fr": "Application Web", "ar": "رابط التطبيق" },
+        "value": "https://stepcrolio.web.app"
+      },
+      {
+        "label": { "en": "Generated Output", "fr": "Code Généré", "ar": "المخرجات" },
+        "value": "Pure HTML/CSS (0 KB JS, EN/AR-RTL/FR)"
+      },
+      {
+        "label": { "en": "Local Storage", "fr": "Stockage Local", "ar": "التخزين المحلي" },
+        "value": "Per-User IndexedDB + 10 Auto-Backups"
+      },
+      {
+        "label": { "en": "Exports", "fr": "Exports", "ar": "التصدير" },
+        "value": "GitHub Pages, ZIP, PDF, JSON Resume, QR"
+      }
     ],
     "faq": [
       {
-        "q": { "en": "Do I need to pay for hosting?", "fr": "Dois-je payer pour l'hébergement ?", "ar": "هل أحتاج لدفع رسوم استضافة؟" },
-        "a": { "en": "No. Stepcrolio publishes your static portfolio directly to your free GitHub Pages repository.", "fr": "Non. Stepcrolio publie votre portfolio statique gratuitement sur votre dépôt GitHub Pages.", "ar": "لا، ينشر Stepcrolio موقعك الثابت مجاناً مباشرة على حسابك في GitHub Pages." }
+        "q": {
+          "en": "Do I need to pay for hosting?",
+          "fr": "Dois-je payer pour l'hébergement ?",
+          "ar": "هل أحتاج لدفع رسوم استضافة؟"
+        },
+        "a": {
+          "en": "No. Stepcrolio publishes your static portfolio directly to your free GitHub Pages repository.",
+          "fr": "Non. Stepcrolio publie votre portfolio statique gratuitement sur votre dépôt GitHub Pages.",
+          "ar": "لا، ينشر Stepcrolio موقعك الثابت مجاناً مباشرة على حسابك في GitHub Pages."
+        }
+      },
+      {
+        "q": {
+          "en": "Can I sign in with Google (Gmail) or Email and still publish to GitHub?",
+          "fr": "Puis-je me connecter avec Gmail ou Email et publier sur GitHub ?",
+          "ar": "هل يمكنني التسجيل بـ Gmail أو البريد ثم النشر على GitHub؟"
+        },
+        "a": {
+          "en": "Yes! Sign in with Google, GitHub, or Email to save your drafts, then connect your personal GitHub on Step 4 (Publish) to deploy your live site.",
+          "fr": "Oui ! Connectez-vous avec Google, GitHub ou Email pour sauvegarder vos brouillons, puis liez votre GitHub à l'étape 4 pour publier.",
+          "ar": "نعم! سجّل الدخول بـ Google أو GitHub أو البريد لحفظ مسوداتك، ثم اربط حسابك الشخصي في GitHub في الخطوة الرابعة (النشر)."
+        }
       }
     ]
   },
   "finalCta": {
-    "title": { "en": "Build Your Portfolio in Minutes", "fr": "Créez Votre Portfolio en Minutes", "ar": "أنشئ موقع أعمالك في دقائق" },
-    "subtitle": { "en": "Start with sample data or import your GitHub repositories right in your browser.", "fr": "Démarrez avec des données d'exemple ou importez vos dépôts GitHub directement.", "ar": "ابدأ ببيانات تجريبية أو استورد مشاريعك من GitHub مباشرة من المتصفح." },
-    "buttonLabel": { "en": "Launch Stepcrolio", "fr": "Lancer Stepcrolio", "ar": "تشغيل Stepcrolio" },
+    "title": {
+      "en": "Build Your Portfolio in 4 Clear Steps",
+      "fr": "Créez Votre Portfolio en 4 Étapes Claires",
+      "ar": "أنشئ موقع أعمالك في 4 خطوات واضحة"
+    },
+    "subtitle": {
+      "en": "Guided splash tour, 6 responsive designs, EN/AR RTL output, and instant GitHub Pages publishing.",
+      "fr": "Visite guidée, 6 modèles réactifs, sortie EN/AR RTL et publication GitHub Pages instantanée.",
+      "ar": "جولة مرئية تفاعلية، 6 تصاميم متجاوبة، دعم كامل للعربية RTL، ونشر فوري على GitHub Pages."
+    },
+    "buttonLabel": {
+      "en": "Launch Stepcrolio",
+      "fr": "Lancer Stepcrolio",
+      "ar": "تشغيل Stepcrolio"
+    },
     "buttonLink": "https://stepcrolio.web.app",
     "external": true
   },
   "report": {
-    "en": "# 4-Step Portfolio Engine for Everyone\nStepcrolio guides developers, researchers, freelancers, creatives, and students through **Information -> Content -> Design -> Publish** with zero coding required.\n\n# 6 Pure-CSS Templates & SEO\n- **Templates**: Minimal Professional, Modern Developer, Academic Portfolio, Creative Studio, Bento Grid, and Editorial Writer.\n- **Zero-JS Output**: Generated sites have 0 KB JavaScript, built-in JSON-LD `Person` schema, OpenGraph/Twitter tags, and SVG OG card.\n\n# Local-First Privacy & GitHub Security\n- **IndexedDB**: Stores workspaces locally with 10 rotating automatic backups.\n- **Memory-Only GitHub Token**: Never persisted in `localStorage` or Firestore.",
-    "fr": "# Moteur Portfolio en 4 Étapes pour Tous\nStepcrolio guide développeurs, chercheurs, freelances, créatifs et étudiants de **Informations -> Contenu -> Design -> Publication** sans aucune ligne de code.\n\n# 6 Modèles HTML/CSS Purs & SEO\n- **Modèles** : Minimal, Modern Developer, Academic, Creative Studio, Bento et Editorial.\n- **Sortie Zéro-JS** : Sites statiques sans JavaScript avec schéma JSON-LD `Person` et balises OpenGraph.\n\n# Confidentialité Locale & Sécurité GitHub\n- **IndexedDB** : 10 sauvegardes automatiques locales.\n- **Jeton en Mémoire** : Aucun secret enregistré dans `localStorage`.",
-    "ar": "# محرك إنشاء البورتفوليو في 4 خطوات للجميع\nيرشد Stepcrolio المطورين والباحثين والمستقلين والمبدعين والطلاب عبر **المعلومات -> المحتوى -> التصميم -> النشر** دون أي برمجة.\n\n# 6 قوالب صافية وتحسين محركات البحث\n- **القوالب**: البسيط، المطور الحديث، الأكاديمي، الإبداعي، Bento، والتحريري.\n- **مخرجات بدون جافاسكريبت**: مواقع سريعة وآمنة مع دعم JSON-LD وOpenGraph.\n\n# الخصوصية المحلية وأمان GitHub\n- **IndexedDB**: حفظ محلي مع 10 نسخ احتياطية متجددة.\n- **أمان الرموز**: رمز GitHub يبقى في الذاكرة المؤقتة فقط."
+    "en": "# 4-Step Portfolio Journey (GitHub -> Studio -> Design -> Live URL)\nStepcrolio guides every creator—developers, researchers, freelancers, creatives, and students—through four clear stages:\n1. **Prepare Free GitHub Host**: Create a free GitHub account so your site lives at `yourname.github.io` with zero hosting bills.\n2. **Sign In Your Way**: Enter Stepcrolio Studio with GitHub, Google (Gmail), or Email & Password.\n3. **Fill & Style Without Code**: Add bio, skills, projects, and CV details, then pick 1 of 6 templates in English, Arabic (RTL), or French.\n4. **Connect GitHub & Publish**: Link your personal GitHub once on Step 4 to push static files and receive your live URL + QR code.\n\n# 6 Pure-CSS Templates, RTL & Print-Ready PDF\n- **Templates**: Minimal Professional, Modern Developer, Academic Portfolio, Creative Studio, Bento Grid, and Editorial Writer.\n- **True Multilingual Output**: Emits `<html lang dir>` with CSS logical properties (`padding-inline-start`, `border-inline-start`) and Cairo Arabic typography.\n\n# Local-First Privacy & TAEDJ DEV Ecosystem\n- **IndexedDB**: Stores workspaces locally with 10 rotating automatic backups.\n- **Memory-Only GitHub Token**: Never persisted in `localStorage` or Firestore.",
+    "fr": "# Parcours Portfolio en 4 Étapes (GitHub -> Studio -> Design -> Lien Direct)\nStepcrolio guide chaque créateur — développeurs, chercheurs, freelances, créatifs et étudiants — en quatre étapes simples :\n1. **Compte GitHub Gratuit** : Créez un compte GitHub gratuit pour héberger votre site sur `votre-nom.github.io` sans frais.\n2. **Connexion Flexible** : Entrez dans Stepcrolio Studio via GitHub, Google (Gmail) ou Email.\n3. **Contenu & Design Sans Code** : Choisissez 1 des 6 modèles en anglais, arabe (RTL) ou français.\n4. **Publication GitHub Pages** : Liez votre GitHub personnel à l'étape 4 pour obtenir votre lien en direct + QR code.\n\n# 6 Modèles Purs CSS, RTL & Export PDF\n- **Modèles** : Minimal, Modern Developer, Academic, Creative Studio, Bento et Editorial.\n- **Sortie Multilingue** : Génération RTL/LTR native avec propriétés CSS logiques et typographie Cairo.\n\n# Confidentialité Locale & Écosystème TAEDJ DEV\n- **IndexedDB** : 10 sauvegardes automatiques locales.\n- **Jeton en Mémoire** : Aucun secret enregistré dans `localStorage`.",
+    "ar": "# مسار إنشاء البورتفوليو في 4 خطوات (GitHub -> الدخول -> التصميم -> الرابط المباشر)\nيرشد Stepcrolio كل مستخدم — مطورين، باحثين، مستقلين، مبدعين، وطلاباً — عبر أربع مراحل واضحة:\n1. **تجهيز استضافة GitHub المجانية**: أنشئ حساب GitHub مجاني ليعيش موقعك على `yourname.github.io` بدون أي تكاليف.\n2. **تسجيل الدخول بمرونة**: ادخل إلى الاستوديو عبر GitHub أو Google (Gmail) أو البريد الإلكتروني.\n3. **التعبئة والتصميم بدون برمجة**: أضف معلوماتك واختر من 6 قوالب بالعربية (RTL) أو الإنجليزية أو الفرنسية.\n4. **الربط والنشر الفوري**: اربط حسابك الشخصي على GitHub في الخطوة الرابعة لتحصل على رابطك المباشر ورمز QR.\n\n# 6 قوالب صافية ودعم كامل للعربية RTL\n- **القوالب**: البسيط، المطور الحديث، الأكاديمي، الإبداعي، Bento، والتحريري.\n- **مخرجات RTL حقيقية**: توليد `<html lang=\"ar\" dir=\"rtl\">` مع خط Cairo وتنسيق طباعة PDF احترافي.\n\n# الخصوصية المحلية ومنظومة TAEDJ DEV\n- **IndexedDB**: حفظ محلي مع 10 نسخ احتياطية متجددة.\n- **أمان الرموز**: رمز GitHub يبقى في الذاكرة المؤقتة فقط."
   }
 }
