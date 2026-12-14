@@ -6,7 +6,8 @@ export type ProjectArchetype =
   | 'quant-terminal'
   | 'cae-engineering'
   | 'academic-platform'
-  | 'web-builder';
+  | 'web-builder'
+  | 'govtech-enterprise';
 
 export type PrivacyProfile =
   | 'dentaltid'
@@ -14,7 +15,8 @@ export type PrivacyProfile =
   | 'smartrad'
   | 'zta_mechanical'
   | 'ztap'
-  | 'stepcrolio';
+  | 'stepcrolio'
+  | 'dzcahiera';
 
 export interface LocalizedText {
   en: string;
@@ -62,8 +64,11 @@ export interface ProjectPricingTier {
   };
   features: LocalizedList;
   ctaLabel: LocalizedText;
-  ctaAction: 'download' | 'web' | 'whatsapp' | 'register' | 'playstore' | 'contact';
+  ctaAction: 'download' | 'web' | 'whatsapp' | 'email' | 'register' | 'playstore' | 'contact';
   ctaLink?: string;
+  secondaryCtaLabel?: LocalizedText;
+  secondaryCtaAction?: 'whatsapp' | 'email' | 'web' | 'contact';
+  secondaryCtaLink?: string;
   highlighted?: boolean;
 }
 

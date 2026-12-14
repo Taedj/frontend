@@ -311,6 +311,51 @@ const PROFILES: Record<string, PolicyProfile> = {
       ],
     },
   },
+  dzcahiera: {
+    appId: 'org.taedj.dzcahiera',
+    dataCollected: {
+      en: [
+        'Public Sandbox Usage: Visitors testing the live demo interact only with pre-seeded sample procurement projects (UTMB Béchar / USTHB Algiers) and synthetic BPU/DQE rows.',
+        'Institutional / Enterprise Deployments: User accounts, 6-role RBAC permissions, procurement dossiers, clauses, attachments, and SHA-256 audit trails reside 100% on the organization’s own server or private intranet.',
+        'Zero External Tracking: Zero advertising SDKs, zero third-party CDNs, and zero external API data sharing.',
+      ],
+      fr: [
+        'Utilisation Bac à Sable : Les visiteurs testant la démo en ligne interagissent uniquement avec des marchés fictifs préchargés (UTMB Béchar / USTHB Alger).',
+        'Déploiements Institutionnels : Comptes RBAC (6 rôles), cahiers des charges, clauses, pièces jointes et journaux SHA-256 restent à 100 % sur le serveur ou intranet de l’établissement.',
+        'Zéro Traceur Externe : Aucune publicité, aucun CDN tiers et aucun partage externe.',
+      ],
+      ar: [
+        'النسخة التجريبية العامة: يتفاعل الزوار مع مشاريع نموذجية افتراضية فقط دون أي بيانات حقيقية.',
+        'النشر المؤسساتي والخاص: تبقى حسابات الصلاحيات (6 أدوار)، دفاتر الشروط، البنود، المرفقات، وسجلات التدقيق SHA-256 بنسبة 100% داخل خادم المؤسسة أو شبكتها الداخلية.',
+        'انعدام التتبع الخارجي: خالٍ من أي شبكات إعلانية أو ملفات CDN خارجية.',
+      ],
+    },
+    storageAndSecurity: {
+      en: [
+        'Strict Public/Internal Firewall: Confidential administrative estimates never enter public tender document rendering contexts.',
+        'Tamper-Evident Archives: Generated .docx/.pdf releases and audit snapshots are hashed with SHA-256 and backed up securely.',
+      ],
+      fr: [
+        'Pare-feu Public/Interne Strict : Les estimations confidentielles n’entrent jamais dans les documents publics.',
+        'Archives Infalsifiables : Chaque dossier généré (.docx/.pdf) est scellé par empreinte SHA-256.',
+      ],
+      ar: [
+        'جدار حماية صارم بين البيانات العامة والداخلية: لا تدخل التقديرات الإدارية السرية أبداً في ملفات المناقصة العامة.',
+        'أرشفة محمية ببصمة SHA-256: كل ملف Word/PDF مُولّد ومرفقاته موثقة ضد التلاعب.',
+      ],
+    },
+    deletionSteps: {
+      en: [
+        'On institutional deployments, local administrators manage user deactivation and audit backups via Django Admin or backup scripts. For live sandbox or adaptation inquiries, contact tidjanizitouni@gmail.com.',
+      ],
+      fr: [
+        'Sur les instances privées, l’administrateur local gère les comptes et sauvegardes. Pour la démo ou une adaptation, contactez tidjanizitouni@gmail.com.',
+      ],
+      ar: [
+        'في النسخ المؤسساتية الخاصة يتحكم المدير المحلي بالحسابات والنسخ الاحتياطي. للاستفسار عن النسخة التجريبية أو التكييف راسل tidjanizitouni@gmail.com.',
+      ],
+    },
+  },
 };
 
 export default function PrivacyPolicyView({

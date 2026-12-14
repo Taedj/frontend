@@ -46,5 +46,17 @@
     "image": "/assets/projects/stepcrolio/card.png",
     "thumbnail": "/assets/projects/stepcrolio/card.png",
     "imageUrl": "/assets/projects/stepcrolio/card.png"
+  },
+  {
+    "name": "DZCAHIERA",
+    "slug": "dzcahiera",
+    "category": "GovTech & Procurement Automation",
+    "brand": "Taedj Dev",
+    "status": "active",
+    "lastUpdated": "2026-12-15T00:30:00.000Z",
+    "description": "Algerian public procurement & Cahier des Charges automation (Law 23-12): 8-step wizard, multi-lot BPU/DQE, 25 compliance guardrails, and < 3s editable DOCX/PDF export.",
+    "image": "/assets/projects/dzcahiera/card.png",
+    "thumbnail": "/assets/projects/dzcahiera/card.png",
+    "imageUrl": "/assets/projects/dzcahiera/card.png"
   }
 ]

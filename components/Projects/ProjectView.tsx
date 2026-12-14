@@ -8,6 +8,7 @@ import {
   FaCheck,
   FaChevronDown,
   FaDownload,
+  FaEnvelope,
   FaExternalLinkAlt,
   FaGlobe,
   FaGooglePlay,
@@ -266,27 +267,46 @@ export default function ProjectView({ data }: { data: ProjectDetails }) {
     return t(plan.price);
   };
 
-  const handlePlanClick = (plan: ProjectPricingTier) => {
-    const link = plan.ctaLink;
-    if (plan.ctaAction === 'download' && link) {
+  const handleAction = (
+    action: string,
+    plan: ProjectPricingTier,
+    link?: string
+  ) => {
+    if ((action === 'download' || action === 'web' || action === 'playstore') && link) {
       window.open(link, '_blank', 'noopener,noreferrer');
       return;
     }
-    if ((plan.ctaAction === 'web' || plan.ctaAction === 'playstore') && link) {
-      window.open(link, '_blank', 'noopener,noreferrer');
+    if (action === 'email') {
+      if (link && link.startsWith('mailto:')) {
+        window.location.href = link;
+        return;
+      }
+      const subject = encodeURIComponent(
+        lang === 'fr'
+          ? `Demande d'adaptation ${data.config.name} — ${t(plan.name)}`
+          : lang === 'ar'
+            ? `طلب تكييف ${data.config.name} — ${t(plan.name)}`
+            : `${data.config.name} Custom Adaptation Inquiry — ${t(plan.name)}`
+      );
+      const body = encodeURIComponent(ui.whatsappMsg(t(plan.name), resolvePlanPrice(plan)));
+      window.location.href = `mailto:tidjanizitouni@gmail.com?subject=${subject}&body=${body}`;
       return;
     }
-    if (plan.ctaAction === 'register') {
+    if (action === 'register') {
       window.location.href = link || `/projects/${data.config.slug}/register`;
       return;
     }
-    if (plan.ctaAction === 'contact') {
+    if (action === 'contact') {
       window.location.href = link || '/#Contact';
       return;
     }
     const price = resolvePlanPrice(plan);
     const msg = encodeURIComponent(ui.whatsappMsg(t(plan.name), price));
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
+  };
+
+  const handlePlanClick = (plan: ProjectPricingTier) => {
+    handleAction(plan.ctaAction, plan, plan.ctaLink);
   };
 
   const renderCtaLink = (
@@ -624,18 +644,39 @@ export default function ProjectView({ data }: { data: ProjectDetails }) {
                           </li>
                         ))}
                       </ul>
-                      <button
-                        type="button"
-                        onClick={() => handlePlanClick(plan)}
-                        className={`w-full rounded-xl py-3.5 px-5 text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-2 ${
-                          plan.highlighted
-                            ? 'bg-emerald-500 text-black hover:bg-emerald-400'
-                            : 'bg-white/10 text-white hover:bg-emerald-500 hover:text-black'
-                        }`}
-                      >
-                        {plan.ctaAction === 'whatsapp' && <FaWhatsapp />}
-                        <span>{t(plan.ctaLabel)}</span>
-                      </button>
+                      <div className="space-y-2.5">
+                        <button
+                          type="button"
+                          onClick={() => handlePlanClick(plan)}
+                          className={`w-full rounded-xl py-3.5 px-5 text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                            plan.highlighted
+                              ? 'bg-emerald-500 text-black hover:bg-emerald-400'
+                              : 'bg-white/10 text-white hover:bg-emerald-500 hover:text-black'
+                          }`}
+                        >
+                          {plan.ctaAction === 'whatsapp' && <FaWhatsapp />}
+                          {plan.ctaAction === 'email' && <FaEnvelope />}
+                          <span>{t(plan.ctaLabel)}</span>
+                        </button>
+
+                        {plan.secondaryCtaLabel && plan.secondaryCtaAction && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleAction(
+                                plan.secondaryCtaAction!,
+                                plan,
+                                plan.secondaryCtaLink
+                              )
+                            }
+                            className="w-full rounded-xl border border-white/15 bg-white/5 py-3 px-5 text-xs font-bold text-neutral-200 hover:border-emerald-500/40 hover:text-emerald-300 transition-all cursor-pointer flex items-center justify-center gap-2"
+                          >
+                            {plan.secondaryCtaAction === 'email' && <FaEnvelope />}
+                            {plan.secondaryCtaAction === 'whatsapp' && <FaWhatsapp />}
+                            <span>{t(plan.secondaryCtaLabel)}</span>
+                          </button>
+                        )}
+                      </div>
                     </div>
                   ))
                 : data.pricing.map((plan, pi) => {

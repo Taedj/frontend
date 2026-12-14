@@ -1,0 +1,527 @@
+{
+  "slug": "dzcahiera",
+  "name": "DZCAHIERA",
+  "brand": "Taedj Dev",
+  "category": {
+    "en": "GovTech & Procurement Automation",
+    "fr": "GovTech & Marchés Publics",
+    "ar": "تقنيات الحكومة والصفقات العمومية"
+  },
+  "status": "live",
+  "badge": {
+    "en": "Live Sandbox + Enterprise",
+    "fr": "Démo Live + Entreprise",
+    "ar": "نسخة تجريبية + مخصصة للمؤسسات"
+  },
+  "archetype": "govtech-enterprise",
+  "privacyProfile": "dzcahiera",
+  "platforms": [
+    "Web App (Live Demo)",
+    "On-Premise Intranet",
+    "Docker / Windows"
+  ],
+  "techStack": [
+    "Django 5",
+    "Python",
+    "python-docx",
+    "LibreOffice",
+    "SQLite / PostgreSQL",
+    "Zero-CDN Offline"
+  ],
+  "capabilities": {
+    "hasRegister": false,
+    "hasDashboard": false,
+    "hasPricing": true,
+    "hasFeatures": true,
+    "demoUrl": "https://dzcahiera.onrender.com/"
+  },
+  "card": {
+    "description": {
+      "en": "Algerian public procurement & Cahier des Charges automation (Law 23-12): 8-step wizard, multi-lot BPU/DQE, 25 compliance guardrails, and < 3s editable DOCX/PDF export.",
+      "fr": "Automatisation des Cahiers des Charges (Loi 23-12) : assistant 8 étapes, BPU/DQE multi-lots, 25 garde-fous réglementaires et export DOCX/PDF modifiable en < 3 s.",
+      "ar": "أتمتة دفاتر الشروط والصفقات العمومية (القانون 23-12): معالج من 8 مراحل، جداول BPU/DQE متعددة الحصص، 25 قاعدة تدقيق قانونية، وتصدير DOCX/PDF قابل للتعديل في أقل من 3 ثوانٍ."
+    },
+    "image": "/assets/projects/dzcahiera/card.png",
+    "videoPreview": "/assets/projects/dzcahiera/cover.webm",
+    "logo": "/assets/projects/dzcahiera/logo.png"
+  },
+  "hero": {
+    "title": {
+      "en": "DZCAHIERA (CDC-Auto)",
+      "fr": "DZCAHIERA (CDC-Auto)",
+      "ar": "DZCAHIERA — أتمتة دفاتر الشروط"
+    },
+    "subtitle": {
+      "en": "Build compliant Algerian Cahiers des Charges in minutes—not weeks. Built for Law 23-12 and Decrees 15-247 / 21-219 with 92 validated clauses, 25 V-xxx guardrails, public/internal BPU firewall, and < 3s modifiable DOCX + PDF export. Try the live sandbox (agent_demo / DemoAgent!2026#) or request a tailored deployment for your company or establishment.",
+      "fr": "Rédigez des Cahiers des Charges conformes en quelques minutes (Loi 23-12, Décrets 15-247 / 21-219) : 92 clauses validées sans invention, 25 garde-fous V-xxx, pare-feu estimation confidentielle/publique et export DOCX + PDF modifiable en < 3 s. Testez la démo en ligne (agent_demo / DemoAgent!2026#) ou demandez une adaptation pour votre entreprise ou établissement.",
+      "ar": "أنشئ دفاتر شروط مطابقة للتشريع الجزائري في دقائق (القانون 23-12 والمراسيم 15-247 و21-219): 92 بنداً قانونياً معتمداً دون ارتجال، 25 قاعدة حماية V-xxx، جدار فصل للتقديرات المالية، وتصدير ملفات DOCX وPDF قابلة للتعديل في أقل من 3 ثوانٍ. جرّب النسخة الحية (agent_demo / DemoAgent!2026#) أو اطلب نسخة مخصصة لمؤسستك."
+    },
+    "heroType": "web",
+    "media": "/assets/projects/dzcahiera/cover.webm",
+    "poster": "/assets/projects/dzcahiera/cover.png",
+    "primaryCta": {
+      "label": {
+        "en": "Test Live App Free",
+        "fr": "Tester l'App en Ligne",
+        "ar": "جرّب التطبيق مجاناً"
+      },
+      "action": "web",
+      "link": "https://dzcahiera.onrender.com/"
+    },
+    "secondaryCta": {
+      "label": {
+        "en": "Request Custom Adaptation",
+        "fr": "Demander Adaptation Entreprise",
+        "ar": "طلب تخصيص لمؤسستك"
+      },
+      "action": "whatsapp",
+      "link": "https://wa.me/213657293332?text=Hello%20Taedj%20Dev%2C%20we%20would%20like%20to%20adapt%20DZCAHIERA%20for%20our%20company%20or%20establishment."
+    },
+    "tertiaryCta": {
+      "label": {
+        "en": "Architecture & Features",
+        "fr": "Architecture & Fonctions",
+        "ar": "البنية والمميزات"
+      },
+      "action": "features",
+      "link": "/projects/dzcahiera/features"
+    }
+  },
+  "metrics": [
+    {
+      "value": "92",
+      "label": {
+        "en": "Validated Legal Clauses",
+        "fr": "Clauses Juridiques Validées",
+        "ar": "بند قانوني معتمد"
+      }
+    },
+    {
+      "value": "25",
+      "label": {
+        "en": "V-xxx Compliance Guardrails",
+        "fr": "Garde-Fous V-xxx",
+        "ar": "قاعدة تدقيق V-xxx"
+      }
+    },
+    {
+      "value": "< 3s",
+      "label": {
+        "en": "Editable DOCX + PDF Export",
+        "fr": "Export DOCX + PDF Modifiable",
+        "ar": "تصدير DOCX + PDF قابل للتعديل"
+      }
+    },
+    {
+      "value": "100%",
+      "label": {
+        "en": "Offline Intranet Ready",
+        "fr": "100% Intranet Hors-Ligne",
+        "ar": "يعمل 100% على الشبكة الداخلية"
+      }
+    }
+  ],
+  "chapters": [
+    {
+      "title": {
+        "en": "8-Step Guided Tender Wizard",
+        "fr": "Assistant Guidé en 8 Étapes",
+        "ar": "معالج إرشادي من 8 مراحل"
+      },
+      "description": {
+        "en": "Move cleanly from contracting authority metadata, procedure selection (Open, Restricted, Consultation), and lot structuring through technical specs, eligibility, and evaluation weights—without losing draft state.",
+        "fr": "Passez des informations de l'organisme contractant et du mode de passation (Ouvert, Restreint, Consultation) jusqu'aux critères d'évaluation et clauses techniques sans perdre aucune saisie.",
+        "ar": "انتقل بسلاسة من بيانات المصلحة المتعاقدة واختيار نمط الإبرام وتقسيم الحصص وصولاً إلى المواصفات التقنية ومعايير التقييم دون فقدان أي معطيات."
+      },
+      "media": "/assets/projects/dzcahiera/feature1.png"
+    },
+    {
+      "title": {
+        "en": "Multi-Lot BPU / DQE & Estimation Firewall",
+        "fr": "BPU / DQE Multi-Lots & Pare-Feu Financier",
+        "ar": "جداول BPU/DQE وجدار فصل التقديرات"
+      },
+      "description": {
+        "en": "Manage unit price schedules (BPU) and quantitative estimates (DQE) across multiple lots with automatic VAT/TTC calculations and a strict architectural firewall that never leaks internal administrative estimates into public tender documents.",
+        "fr": "Gérez les bordereaux des prix unitaires (BPU) et devis estimatifs (DQE) multi-lots avec calcul automatique HT/TVA/TTC et pare-feu strict séparant l'estimation confidentielle du dossier public.",
+        "ar": "أدر جداول الأسعار الوحدوية والكمية التقديرية لعدة حصص مع حساب تلقائي للرسوم وجدار فصل صارم يمنع تسرب التقدير الإداري السري إلى دفتر الشروط العام."
+      },
+      "media": "/assets/projects/dzcahiera/feature2.png"
+    },
+    {
+      "title": {
+        "en": "Zero-Invention Clauses & 25 V-xxx Guardrails",
+        "fr": "Clauses Sans Invention & 25 Garde-Fous V-xxx",
+        "ar": "بنود معتمدة دون ارتجال و25 قاعدة حماية"
+      },
+      "description": {
+        "en": "Every article is backed by an auditable legal library mapped to Law 23-12 and Decrees 15-247 / 21-219. 25 automated V-xxx validators catch missing durations, invalid guarantee percentages, or threshold conflicts before generation.",
+        "fr": "Chaque article provient d'une bibliothèque validée (Loi 23-12, Décrets 15-247 / 21-219). 25 validateurs V-xxx détectent délais manquants, taux de caution invalides ou conflits de seuils avant génération.",
+        "ar": "كل مادة مستمدة من مكتبة قانونية موثقة وفق القانون 23-12 والمراسيم 15-247 و21-219، مع 25 قاعدة تدقيق V-xxx تكتشف الأخطاء وتناقض الآجال والنسب قبل التوليد."
+      },
+      "media": "/assets/projects/dzcahiera/feature3.png"
+    },
+    {
+      "title": {
+        "en": "< 3s Editable DOCX + PDF & SHA-256 Archive",
+        "fr": "Export DOCX + PDF < 3s & Archive SHA-256",
+        "ar": "تصدير DOCX وPDF في 3 ثوانٍ وأرشفة SHA-256"
+      },
+      "description": {
+        "en": "Generate clean, structured, fully modifiable Word (.docx) dossiers—never locked images—alongside instant PDF previews, cryptographic SHA-256 revision hashes, and tamper-evident audit logs.",
+        "fr": "Générez des dossiers Word (.docx) propres et entièrement modifiables en moins de 3 secondes, accompagnés d'aperçus PDF, d'empreintes SHA-256 et d'un journal d'audit complet.",
+        "ar": "توليد ملفات Word (.docx) منظمة وقابلة للتعديل الكامل في أقل من 3 ثوانٍ، مع معاينة PDF وتوقيع رقمي SHA-256 وسجل تدقيق شامل."
+      },
+      "media": "/assets/projects/dzcahiera/feature4.png"
+    }
+  ],
+  "vision": {
+    "en": "Public procurement teams shouldn't spend weeks copy-pasting fragile Word templates and worrying about missing legal thresholds. DZCAHIERA turns regulatory rigor into a repeatable, auditable 10-minute workflow—customizable to every institution's internal rules.",
+    "fr": "Les services des marchés ne devraient plus passer des semaines à copier-coller des modèles Word fragiles. DZCAHIERA transforme la rigueur réglementaire en un flux rapide, auditable et adaptable aux procédures internes de chaque établissement.",
+    "ar": "لا ينبغي لفرق الصفقات العمومية قضاء أسابيع في نسخ وتعديل قوالب وورد معرضة للأخطاء. يحوّل DZCAHIERA الصرامة القانونية إلى مسار عمل سريع وموثوق قابل للتخصيص حسب إجراءات كل مؤسسة."
+  },
+  "pricing": {
+    "showCurrencyToggle": false,
+    "showDurationToggle": false,
+    "plans": [
+      {
+        "name": {
+          "en": "Live Cloud Sandbox",
+          "fr": "Démo Cloud en Ligne",
+          "ar": "النسخة التجريبية السحابية"
+        },
+        "subtitle": {
+          "en": "Try DZCAHIERA instantly — Demo user: agent_demo",
+          "fr": "Testez immédiatement — Compte : agent_demo",
+          "ar": "اختبر النظام فوراً — حساب التجربة: agent_demo"
+        },
+        "price": {
+          "en": "Free Test",
+          "fr": "Test Gratuit",
+          "ar": "تجربة مجانية"
+        },
+        "features": {
+          "en": [
+            "Full 8-step tender wizard & multi-city demo data",
+            "Login: agent_demo / DemoAgent!2026#",
+            "BPU / DQE multi-lot calculator & V-xxx guardrails",
+            "Instant editable DOCX dossier download"
+          ],
+          "fr": [
+            "Assistant 8 étapes complet avec données multi-villes",
+            "Identifiants : agent_demo / DemoAgent!2026#",
+            "Calculateur BPU / DQE & 25 garde-fous V-xxx",
+            "Téléchargement immédiat du DOCX modifiable"
+          ],
+          "ar": [
+            "معالج 8 مراحل كامل مع بيانات تجريبية متعددة الولايات",
+            "بيانات الدخول: agent_demo / DemoAgent!2026#",
+            "حاسبة BPU/DQE وقواعد التدقيق V-xxx",
+            "تحميل فوري لملف DOCX قابل للتعديل"
+          ]
+        },
+        "ctaLabel": {
+          "en": "Test Live App Free",
+          "fr": "Tester l'App en Ligne",
+          "ar": "جرّب التطبيق مجاناً"
+        },
+        "ctaAction": "web",
+        "ctaLink": "https://dzcahiera.onrender.com/"
+      },
+      {
+        "name": {
+          "en": "Institutional Intranet Edition",
+          "fr": "Édition Intranet Établissement",
+          "ar": "نسخة الشبكة الداخلية للمؤسسات"
+        },
+        "subtitle": {
+          "en": "Adapted for your university, hospital, or public entity",
+          "fr": "Adaptée à votre université, CHU, APC ou direction",
+          "ar": "مخصصة للجامعات والمستشفيات والإدارات العمومية"
+        },
+        "price": {
+          "en": "Custom Quote",
+          "fr": "Sur Devis",
+          "ar": "حسب الطلب"
+        },
+        "featured": true,
+        "badge": {
+          "en": "Most Requested",
+          "fr": "Plus Demandé",
+          "ar": "الأكثر طلباً"
+        },
+        "features": {
+          "en": [
+            "100% offline intranet or private server deployment",
+            "Your official headers, stamps, signatories & templates",
+            "Role-based access (Admin, Procurement Agent, Reviewer)",
+            "Staff onboarding, training & maintenance support"
+          ],
+          "fr": [
+            "Déploiement 100% hors-ligne sur votre intranet ou serveur",
+            "Intégration de vos en-têtes, cachets et modèles officiels",
+            "Gestion des rôles (Admin, Agent Marchés, Contrôle)",
+            "Formation des équipes et support technique dédié"
+          ],
+          "ar": [
+            "تثبيت محلي 100% على شبكتكم الداخلية أو خادم خاص",
+            "تخصيص الترويسات والأختام والقوالب الرسمية للمؤسسة",
+            "صلاحيات متعددة (مدير، عون صفقات، مراجع)",
+            "تكوين الفرق ودعم فني مستمر"
+          ]
+        },
+        "ctaLabel": {
+          "en": "Request via WhatsApp",
+          "fr": "Demander par WhatsApp",
+          "ar": "اطلب عبر واتساب"
+        },
+        "ctaAction": "whatsapp",
+        "ctaLink": "https://wa.me/213657293332?text=Hello%20Taedj%20Dev%2C%20we%20want%20to%20adapt%20DZCAHIERA%20Institutional%20Edition%20for%20our%20organization.",
+        "secondaryCtaLabel": {
+          "en": "Email Inquiry",
+          "fr": "Demander par Email",
+          "ar": "مراسلة عبر البريد"
+        },
+        "secondaryCtaAction": "email",
+        "secondaryCtaLink": "mailto:tidjanizitouni@gmail.com?subject=DZCAHIERA%20Institutional%20Intranet%20Adaptation"
+      },
+      {
+        "name": {
+          "en": "Enterprise Custom Adaptation",
+          "fr": "Adaptation Sur-Mesure Entreprise",
+          "ar": "تطوير مخصص للشركات والمجمعات"
+        },
+        "subtitle": {
+          "en": "Tailored workflows, custom clauses & ERP integration",
+          "fr": "Flux dédiés, clauses internes & intégration ERP",
+          "ar": "مسارات خاصة، بنود داخلية وربط مع أنظمة الشركة"
+        },
+        "price": {
+          "en": "Tailored",
+          "fr": "Sur Mesure",
+          "ar": "حل مخصص"
+        },
+        "features": {
+          "en": [
+            "Custom internal procurement rules & multi-branch routing",
+            "Bilingual FR/AR templates & custom DOCX layouts",
+            "PostgreSQL, Active Directory / LDAP or ERP connectors",
+            "Dedicated SLA & direct engineering with Taedj Dev"
+          ],
+          "fr": [
+            "Règles internes sur mesure & validation multi-directions",
+            "Modèles bilingues FR/AR & mise en page DOCX dédiée",
+            "Connecteurs PostgreSQL, Active Directory / LDAP ou ERP",
+            "SLA dédié et accompagnement direct avec Taedj Dev"
+          ],
+          "ar": [
+            "قواعد صفقات خاصة بالشركة ومصادقة متعددة الفروع",
+            "قوالب ثنائية اللغة فرنسية/عربية وتصميم DOCX مخصص",
+            "ربط مع PostgreSQL أو Active Directory أو أنظمة ERP",
+            "اتفاقية خدمة ومرافقة هندسية مباشرة من Taedj Dev"
+          ]
+        },
+        "ctaLabel": {
+          "en": "Email Taedj Dev",
+          "fr": "Contacter par Email",
+          "ar": "راسلنا عبر البريد"
+        },
+        "ctaAction": "email",
+        "ctaLink": "mailto:tidjanizitouni@gmail.com?subject=DZCAHIERA%20Enterprise%20Custom%20Adaptation",
+        "secondaryCtaLabel": {
+          "en": "WhatsApp Direct",
+          "fr": "WhatsApp Direct",
+          "ar": "واتساب مباشر"
+        },
+        "secondaryCtaAction": "whatsapp",
+        "secondaryCtaLink": "https://wa.me/213657293332?text=Hello%20Taedj%20Dev%2C%20we%20need%20a%20custom%20enterprise%20adaptation%20of%20DZCAHIERA."
+      }
+    ]
+  },
+  "specs": {
+    "requirements": [
+      {
+        "platform": {
+          "en": "Live Cloud Sandbox",
+          "fr": "Démo Cloud en Ligne",
+          "ar": "النسخة السحابية التجريبية"
+        },
+        "spec": {
+          "en": "Any modern browser (Chrome, Edge, Firefox) • Login: agent_demo / DemoAgent!2026# • Free Render instance (first wake ~30s)",
+          "fr": "Tout navigateur moderne • Identifiants : agent_demo / DemoAgent!2026# • Instance gratuite (premier réveil ~30 s)",
+          "ar": "أي متصفح حديث • الدخول: agent_demo / DemoAgent!2026# • خادم تجريبي مجاني (يستغرق التشغيل الأول ~30 ثانية)"
+        }
+      },
+      {
+        "platform": {
+          "en": "On-Premise Intranet / Server",
+          "fr": "Intranet Local / Serveur Dédié",
+          "ar": "الشبكة الداخلية / خادم محلي"
+        },
+        "spec": {
+          "en": "Windows Server or Linux (Docker / Python 3.11+) • 100% offline capable • SQLite or PostgreSQL • Optional LibreOffice for PDF",
+          "fr": "Windows Server ou Linux (Docker / Python 3.11+) • 100% hors-ligne • SQLite ou PostgreSQL • LibreOffice optionnel pour PDF",
+          "ar": "Windows Server أو Linux (Docker / Python 3.11+) • يعمل 100% دون إنترنت • SQLite أو PostgreSQL"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "q": {
+          "en": "Can I test DZCAHIERA right now without installing anything?",
+          "fr": "Puis-je tester DZCAHIERA immédiatement sans rien installer ?",
+          "ar": "هل يمكنني تجربة DZCAHIERA الآن دون أي تثبيت؟"
+        },
+        "a": {
+          "en": "Yes! Click 'Test Live App Free' to open the live Render sandbox and sign in with the non-privileged demo account (agent_demo / DemoAgent!2026#). Note that the free cloud host sleeps after inactivity and takes ~30 seconds on the very first load.",
+          "fr": "Oui ! Cliquez sur « Tester l'App en Ligne » et connectez-vous avec le compte de démonstration (agent_demo / DemoAgent!2026#). L'hébergement gratuit se met en veille après inactivité et nécessite ~30 s au premier chargement.",
+          "ar": "نعم! اضغط على «جرّب التطبيق مجاناً» وسجل الدخول بحساب التجربة (agent_demo / DemoAgent!2026#). قد يستغرق الخادم المجاني نحو 30 ثانية في أول فتح بعد التوقف."
+        }
+      },
+      {
+        "q": {
+          "en": "How do companies or public establishments request a custom adaptation?",
+          "fr": "Comment une entreprise ou un établissement demande-t-il une adaptation ?",
+          "ar": "كيف تطلب الشركات والمؤسسات نسخة مخصصة لاحتياجاتها؟"
+        },
+        "a": {
+          "en": "Contact Taedj Dev directly by Email (tidjanizitouni@gmail.com) or WhatsApp (+213 657 293 332). We tailor DZCAHIERA to your institution's official headers, procurement thresholds, internal clauses, user roles, and on-premise server.",
+          "fr": "Contactez directement Taedj Dev par Email (tidjanizitouni@gmail.com) ou WhatsApp (+213 657 293 332). Nous adaptons DZCAHIERA à vos en-têtes officiels, seuils internes, clauses spécifiques, rôles et serveur local.",
+          "ar": "تواصل مباشرة مع Taedj Dev عبر البريد الإلكتروني (tidjanizitouni@gmail.com) أو واتساب (+213 657 293 332). نقوم بتكييف النظام حسب ترويسات مؤسستكم، بنودكم الداخلية، صلاحيات الموظفين، وتثبيته على خادمكم الداخلي."
+        }
+      },
+      {
+        "q": {
+          "en": "Are the generated Word (.docx) files fully editable?",
+          "fr": "Les fichiers Word (.docx) générés sont-ils modifiables ?",
+          "ar": "هل ملفات Word (.docx) الناتجة قابلة للتعديل بالكامل؟"
+        },
+        "a": {
+          "en": "Yes, 100%. DZCAHIERA generates native structured Word tables, headings, styles, and paragraphs via python-docx—never flattened images—so your legal and technical teams can review and fine-tune every line in Microsoft Word or LibreOffice.",
+          "fr": "Oui, à 100 %. DZCAHIERA génère de véritables tableaux, titres et paragraphes Word natifs via python-docx (jamais d'images figées), modifiables librement sous Word ou LibreOffice.",
+          "ar": "نعم 100%. يُنشئ النظام جداول وعناوين وفقرات Word أصلية عبر python-docx وليست صوراً جامدة، مما يتيح تعديل كل تفصيل في Microsoft Word أو LibreOffice."
+        }
+      },
+      {
+        "q": {
+          "en": "Does it require an internet connection when deployed in our establishment?",
+          "fr": "L'application nécessite-t-elle Internet une fois déployée chez nous ?",
+          "ar": "هل يحتاج النظام إلى اتصال بالإنترنت عند تثبيته في مؤسستنا؟"
+        },
+        "a": {
+          "en": "No. DZCAHIERA is engineered with zero external CDN dependencies (all fonts, CSS, and scripts are bundled locally), keeping sensitive tender estimates and procurement files strictly inside your establishment's intranet.",
+          "fr": "Non. DZCAHIERA est conçu sans aucune dépendance CDN externe : toutes les polices, styles et scripts sont embarqués localement pour garantir la souveraineté totale de vos données sur votre intranet.",
+          "ar": "لا. تم تصميم DZCAHIERA للعمل دون أي روابط خارجية (CDN)، حيث تُحفظ جميع البيانات والتقديرات المالية حصرياً داخل الشبكة المحلية لمؤسستكم."
+        }
+      }
+    ]
+  },
+  "finalCta": {
+    "title": {
+      "en": "Ready to Modernize Your Procurement Workflow?",
+      "fr": "Prêt à Moderniser Vos Cahiers des Charges ?",
+      "ar": "هل أنتم مستعدون لتحديث مسار دفاتر الشروط؟"
+    },
+    "subtitle": {
+      "en": "Test the live sandbox now or contact Taedj Dev via Email or WhatsApp to adapt DZCAHIERA for your company or public establishment.",
+      "fr": "Testez la démo en ligne dès maintenant ou contactez Taedj Dev par Email ou WhatsApp pour adapter DZCAHIERA à votre entreprise ou établissement.",
+      "ar": "جرّب النسخة الحية الآن أو تواصل مع Taedj Dev عبر البريد الإلكتروني أو واتساب لتكييف DZCAHIERA لمؤسستكم."
+    },
+    "primaryLabel": {
+      "en": "Test Live App Free",
+      "fr": "Tester l'App en Ligne",
+      "ar": "جرّب التطبيق مجاناً"
+    },
+    "primaryLink": "https://dzcahiera.onrender.com/",
+    "secondaryLabel": {
+      "en": "WhatsApp Adaptation Inquiry",
+      "fr": "Demander Adaptation (WhatsApp)",
+      "ar": "استفسار التخصيص (واتساب)"
+    },
+    "secondaryLink": "https://wa.me/213657293332?text=Hello%20Taedj%20Dev%2C%20we%20would%20like%20to%20adapt%20DZCAHIERA%20for%20our%20organization."
+  },
+  "report": {
+    "overview": {
+      "en": "DZCAHIERA (CDC-Auto) is an Algerian public procurement engineering platform built to eliminate manual copy-paste errors when preparing Cahiers des Charges under Law 23-12 and Decrees 15-247 / 21-219. It combines an 8-step structured wizard, a 92-clause zero-invention legal catalog, 25 automated V-xxx compliance guardrails, a strict financial firewall separating internal estimates from public tender documents, and sub-3-second native DOCX + PDF generation.",
+      "fr": "DZCAHIERA (CDC-Auto) est une plateforme d'ingénierie des marchés publics algériens conçue pour éliminer les erreurs de copier-coller lors de la rédaction des Cahiers des Charges (Loi 23-12, Décrets 15-247 / 21-219). Elle combine un assistant en 8 étapes, un catalogue de 92 clauses validées, 25 garde-fous V-xxx, un pare-feu financier strict et une génération DOCX + PDF native en moins de 3 secondes.",
+      "ar": "منصة DZCAHIERA (CDC-Auto) هي نظام هندسي لإعداد دفاتر الشروط والصفقات العمومية في الجزائر وفق القانون 23-12 والمراسيم 15-247 و21-219، يجمع بين معالج من 8 مراحل، مكتبة تضم 92 بنداً قانونياً معتمداً، 25 قاعدة تدقيق V-xxx، جدار فصل مالي صارم، وتوليد ملفات DOCX وPDF أصلية في أقل من 3 ثوانٍ."
+    },
+    "architecture": {
+      "en": "Built on Django 5 with modular domain apps (comptes, marches, formulaires, clauses, generation, parametres, audit), zero external CDN dependencies for 100% offline intranet sovereignty, python-docx native XML table/style generation, optional LibreOffice PDF conversion, and SHA-256 tamper-evident dossier snapshots.",
+      "fr": "Architecture Django 5 modulaire (comptes, marches, formulaires, clauses, generation, parametres, audit), zéro CDN externe pour un déploiement intranet 100% souverain, génération native python-docx, conversion PDF via LibreOffice et archivage cryptographique SHA-256.",
+      "ar": "مبني على Django 5 بهيكلية وحدات منفصلة (comptes, marches, formulaires, clauses, generation, parametres, audit)، خالٍ من أي روابط CDN للعمل الكامل داخل الشبكة المحلية، مع توليد ملفات Word عبر python-docx وأرشفة موثقة بتجزئة SHA-256."
+    },
+    "features": [
+      {
+        "title": {
+          "en": "Zero-Invention Legal Catalog",
+          "fr": "Catalogue Juridique Sans Invention",
+          "ar": "مكتبة بنود قانونية موثقة"
+        },
+        "detail": {
+          "en": "92 pre-validated legal clauses indexed by procedure type, contract nature (Works, Supplies, Services, Studies), and regulatory article.",
+          "fr": "92 clauses pré-validées indexées par mode de passation, nature du marché (Travaux, Fournitures, Services, Études) et référence réglementaire.",
+          "ar": "92 بنداً قانونياً معتمداً مصنفاً حسب نمط الإبرام وطبيعة الصفقة (أشغال، توريدات، خدمات، دراسات) والمرجع التنظيمي."
+        }
+      },
+      {
+        "title": {
+          "en": "25 Automated V-xxx Guardrails",
+          "fr": "25 Garde-Fous Automatiques V-xxx",
+          "ar": "25 قاعدة تدقيق آلية V-xxx"
+        },
+        "detail": {
+          "en": "Validates thresholds, guarantee percentages, submission deadlines, technical/financial weighting sums (100 pts), and missing fields before document export.",
+          "fr": "Vérifie seuils réglementaires, taux de caution, délais de préparation, sommes de pondération (100 pts) et champs obligatoires avant export.",
+          "ar": "تتحقق تلقائياً من السقوف المالية، نسب الكفالة، آجال التحضير، مجموع نقاط التقييم (100 نقطة) والحقول الإجبارية قبل التوليد."
+        }
+      },
+      {
+        "title": {
+          "en": "Estimation Firewall (Public vs Confidential)",
+          "fr": "Pare-Feu Estimation (Public vs Confidentiel)",
+          "ar": "جدار الفصل المالي (العام مقابل السري)"
+        },
+        "detail": {
+          "en": "Internal administrative unit-price estimates are isolated from public BPU/DQE exports so confidential cost ceilings are never exposed to bidders.",
+          "fr": "Les estimations administratives internes restent strictement isolées des bordereaux BPU/DQE publics remis aux soumissionnaires.",
+          "ar": "تبقى التقديرات الإدارية السرية معزولة تماماً عن جداول الأسعار الوحدوية والكمية الموجهة للمتعهدين."
+        }
+      },
+      {
+        "title": {
+          "en": "Organization-Specific Adaptation",
+          "fr": "Adaptation Sur-Mesure par Établissement",
+          "ar": "تخصيص كامل لكل مؤسسة أو شركة"
+        },
+        "detail": {
+          "en": "Companies, universities, hospitals, and public agencies can commission custom headers, internal validation workflows, ERP/LDAP connectors, and on-premise deployment.",
+          "fr": "Entreprises, universités, hôpitaux et directions publiques peuvent commander l'intégration de leurs en-têtes, circuits de validation, connecteurs ERP/LDAP et déploiement local.",
+          "ar": "يمكن للشركات والجامعات والمستشفيات والإدارات طلب تكييف النظام ليشمل ترويساتها الرسمية، مسارات المصادقة الداخلية، الربط البرمجي، والتثبيت المحلي."
+        }
+      }
+    ],
+    "security": {
+      "en": "Strict RBAC roles (Administrateur, Agent des Marchés, Contrôleur), CSRF & same-origin protection, no external telemetry or AI leakage of confidential procurement estimates, and SHA-256 integrity hashing on generated dossiers.",
+      "fr": "Contrôle d'accès par rôles (Administrateur, Agent des Marchés, Contrôleur), protection CSRF/same-origin, aucune fuite vers des services externes et hachage SHA-256 des dossiers générés.",
+      "ar": "تحكم صارم بالصلاحيات حسب الدور الوظيفي، حماية CSRF، انعدام أي تسرب للبيانات نحو خوادم خارجية، وتوثيق سلامة الملفات عبر SHA-256."
+    },
+    "roadmap": [
+      {
+        "en": "Custom Company & Establishment Adaptation Program (Email / WhatsApp onboarding)",
+        "fr": "Programme d'adaptation sur mesure pour entreprises et établissements (Email / WhatsApp)",
+        "ar": "برنامج التخصيص المخصص للشركات والمؤسسات (عبر البريد الإلكتروني أو واتساب)"
+      },
+      {
+        "en": "Multi-branch approval & electronic signature hooks",
+        "fr": "Circuits d'approbation multi-directions & signature électronique",
+        "ar": "مسارات مصادقة متعددة الفروع وتوقيع إلكتروني"
+      },
+      {
+        "en": "Arabic + French synchronized side-by-side tender exports",
+        "fr": "Exports synchronisés bilingues Arabe + Français",
+        "ar": "تصدير متزامن ثنائي اللغة (عربي / فرنسي)"
+      }
+    ]
+  }
+}

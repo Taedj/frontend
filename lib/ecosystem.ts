@@ -11,6 +11,7 @@ const LOCAL_PROJECT_ROOTS: Record<string, string[]> = {
   zta_mechanical: [path.join('D:\\work\\Dev', 'ZTA_Mechanical')],
   ztap: [path.join('D:\\work\\Dev', 'ZTAP')],
   stepcrolio: [path.join('D:\\work\\Dev', 'Stepcrolio')],
+  dzcahiera: [path.join('D:\\work\\Dev', 'DZCAHIERA')],
   zitora_ai: [path.join('D:\\work\\Dev', 'Zitora AI')],
 };
 
@@ -115,10 +116,12 @@ function isCustomBackendMedia(url: string | undefined, slug: string): boolean {
   const legacyDefaults = new Set([
     `/assets/projects/${s}/card.png`,
     `/assets/projects/${s}/cover.png`,
+    `/assets/projects/${s}/cover.webm`,
     `/assets/projects/${s}/logo.png`,
     `/assets/projects/${s}/feature1.png`,
     `/assets/projects/${s}/feature2.png`,
     `/assets/projects/${s}/feature3.png`,
+    `/assets/projects/${s}/feature4.png`,
   ]);
   return !legacyDefaults.has(url);
 }
