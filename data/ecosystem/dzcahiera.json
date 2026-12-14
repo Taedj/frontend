@@ -427,18 +427,12 @@
       "fr": "Testez la démo en ligne dès maintenant ou contactez Taedj Dev par Email ou WhatsApp pour adapter DZCAHIERA à votre entreprise ou établissement.",
       "ar": "جرّب النسخة الحية الآن أو تواصل مع Taedj Dev عبر البريد الإلكتروني أو واتساب لتكييف DZCAHIERA لمؤسستكم."
     },
-    "primaryLabel": {
+    "buttonLabel": {
       "en": "Test Live App Free",
       "fr": "Tester l'App en Ligne",
       "ar": "جرّب التطبيق مجاناً"
     },
-    "primaryLink": "https://dzcahiera.onrender.com/",
-    "secondaryLabel": {
-      "en": "WhatsApp Adaptation Inquiry",
-      "fr": "Demander Adaptation (WhatsApp)",
-      "ar": "استفسار التخصيص (واتساب)"
-    },
-    "secondaryLink": "https://wa.me/213657293332?text=Hello%20Taedj%20Dev%2C%20we%20would%20like%20to%20adapt%20DZCAHIERA%20for%20our%20organization."
+    "buttonLink": "https://dzcahiera.onrender.com/"
   },
   "report": {
     "overview": {
