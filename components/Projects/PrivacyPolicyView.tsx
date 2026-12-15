@@ -315,19 +315,19 @@ const PROFILES: Record<string, PolicyProfile> = {
     appId: 'org.taedj.dzcahiera',
     dataCollected: {
       en: [
-        'Public Sandbox Usage: Visitors testing the live demo interact only with pre-seeded sample procurement projects (UTMB Béchar / USTHB Algiers) and synthetic BPU/DQE rows.',
-        'Institutional / Enterprise Deployments: User accounts, 6-role RBAC permissions, procurement dossiers, clauses, attachments, and SHA-256 audit trails reside 100% on the organization’s own server or private intranet.',
-        'Zero External Tracking: Zero advertising SDKs, zero third-party CDNs, and zero external API data sharing.',
+        'Public Sandbox Usage: Visitors testing the live demo interact only with 100% fictional sample organizations (e.g. fictional university, company, hospital, and public agency) and synthetic BPU/DQE rows.',
+        'Institutional / Enterprise Deployments: User accounts, RBAC permissions, procurement dossiers, clauses, attachments, and SHA-256 audit trails reside 100% on the organization’s own server or private intranet.',
+        'Legal & Regulatory Disclaimer: DZCAHIERA is an independent drafting and workflow assistance tool by Taedj Dev (not an official government portal or legal advice). Final regulatory verification remains the responsibility of the contracting authority.',
       ],
       fr: [
-        'Utilisation Bac à Sable : Les visiteurs testant la démo en ligne interagissent uniquement avec des marchés fictifs préchargés (UTMB Béchar / USTHB Alger).',
-        'Déploiements Institutionnels : Comptes RBAC (6 rôles), cahiers des charges, clauses, pièces jointes et journaux SHA-256 restent à 100 % sur le serveur ou intranet de l’établissement.',
-        'Zéro Traceur Externe : Aucune publicité, aucun CDN tiers et aucun partage externe.',
+        'Utilisation Bac à Sable : Les visiteurs testant la démo en ligne interagissent uniquement avec des établissements 100 % fictifs (université, entreprise, hôpital et agence fictifs) et des données synthétiques.',
+        'Déploiements Institutionnels : Comptes RBAC, cahiers des charges, clauses, pièces jointes et journaux SHA-256 restent à 100 % sur le serveur ou intranet de l’établissement.',
+        'Mention Légale : DZCAHIERA est un outil indépendant d’aide à la rédaction édité par Taedj Dev (non affilié à un organisme officiel). La validation juridique finale incombe à l’organisme contractant.',
       ],
       ar: [
-        'النسخة التجريبية العامة: يتفاعل الزوار مع مشاريع نموذجية افتراضية فقط دون أي بيانات حقيقية.',
-        'النشر المؤسساتي والخاص: تبقى حسابات الصلاحيات (6 أدوار)، دفاتر الشروط، البنود، المرفقات، وسجلات التدقيق SHA-256 بنسبة 100% داخل خادم المؤسسة أو شبكتها الداخلية.',
-        'انعدام التتبع الخارجي: خالٍ من أي شبكات إعلانية أو ملفات CDN خارجية.',
+        'النسخة التجريبية العامة: يتفاعل الزوار مع مؤسسات افتراضية بالكامل (جامعة، شركة، مستشفى، ووكالة تجريبية) دون أي بيانات أو جهات حقيقية.',
+        'النشر المؤسساتي والخاص: تبقى حسابات الصلاحيات، دفاتر الشروط، البنود، المرفقات، وسجلات التدقيق SHA-256 بنسبة 100% داخل خادم المؤسسة أو شبكتها الداخلية.',
+        'تنبيه قانوني: DZCAHIERA أداة برمجية مستقلة للمساعدة في التحرير من تطوير Taedj Dev (ليست بوابة حكومية رسمية ولا استشارة قانونية)، وتبقى المراجعة القانونية النهائية من مسؤولية الجهة المتعاقدة.',
       ],
     },
     storageAndSecurity: {
